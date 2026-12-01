@@ -63,15 +63,15 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('ASESORÍA &amp; VENTAS');
   });
 
-  it('renderiza Inicio con Hero industrial interactivo y sin variables indefinidas', () => {
+  it('renderiza Inicio con Hero industrial editorial y sin variables indefinidas', () => {
     const html = renderToString(
       <CartProvider>
         <Inicio setApartadoActivo={() => {}} onVerFicha={() => {}} />
       </CartProvider>
     );
-    expect(html).toContain('SISTEMAS DE PULVERIZACIÓN AIRLESS');
-    expect(html).toContain('BANCO DE PRUEBAS INTERACTIVO');
-    expect(html).toContain('DELTA 1095 XP');
+    expect(html).toContain('SISTEMAS DE PULVERIZACIÓN AIRLESS Y ALTA PRESIÓN');
+    expect(html).toContain('SERIE PROFESIONAL 2027');
+    expect(html).toContain('DELTA ULTRA 1095 XP');
     expect(html).toContain('MÁQUINAS PULVERIZADORAS DESTACADAS');
   });
 

@@ -229,33 +229,27 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
             {maquinasFiltradas.map((m) => (
               <div
                 key={m.id}
-                className="card-industrial flex flex-col justify-between group overflow-hidden bg-white border border-line"
+                className="bg-white border border-line hover:border-navy transition-colors flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  {/* Top Badges & Status Strip */}
-                  <div className="p-5 pb-3 border-b border-line flex items-center justify-between">
-                    <span className="font-condensed font-bold text-xs bg-navy text-white px-2.5 py-0.5 uppercase tracking-wider">
-                      {m.tag2027}
+                  {/* Top Badges */}
+                  <div className="px-5 py-3 border-b border-line flex items-center justify-between">
+                    <span className="font-condensed font-bold text-xs text-navy uppercase tracking-wider">
+                      {m.potencia}
                     </span>
-                    <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-circle bg-emerald-500" />
-                      <span className="font-condensed font-bold text-xs text-blue uppercase tracking-wide">
-                        {m.presion}
-                      </span>
-                    </div>
+                    <span className="font-condensed font-bold text-xs text-blue uppercase tracking-wide">
+                      {m.presion}
+                    </span>
                   </div>
 
                   {/* Studio Product Stage para la Máquina */}
-                  <div className="studio-stage p-6 flex items-center justify-center h-56 sm:h-60 relative border-b border-line">
+                  <div className="bg-white p-4 flex items-center justify-center h-44 sm:h-48 relative border-b border-line">
                     <img
                       src={m.imagen}
                       alt={m.nombre}
                       loading="lazy"
-                      className="max-h-full max-w-full object-contain filter drop-shadow hover:scale-105 transition-transform duration-300 relative z-10"
+                      className="max-h-full max-w-full object-contain"
                     />
-                    <span className="absolute bottom-3 right-3 bg-navy text-white text-[10px] font-condensed font-bold px-2 py-0.5 uppercase tracking-wider z-20">
-                      {m.potencia}
-                    </span>
                   </div>
 
                   {/* Informacion de Producto */}
