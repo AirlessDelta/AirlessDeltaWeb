@@ -331,11 +331,6 @@ body {
   animation: shimmer 1.5s infinite ease-in-out;
 }
 
-/* Safe area bottom padding for Thumb Zone */
-.safe-bottom-pad {
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
-}
-
 /* Smooth Card Hover Elevation */
 .card-industrial {
   background-color: #FFFFFF;
