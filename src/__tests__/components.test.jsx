@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
+import App from '../App';
 import ToastSnackbar from '../components/ToastSnackbar';
 import SkeletonCard from '../components/SkeletonCard';
-import BottomNavMobile from '../components/BottomNavMobile';
 import Header from '../components/Header';
 import ModalCarritoCotizacion from '../components/ModalCarritoCotizacion';
 import Inicio from '../vistas/Inicio';
@@ -31,17 +31,11 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('animate-pulse');
   });
 
-  it('renderiza BottomNavMobile dentro de CartProvider con accesos táctiles', () => {
-    const html = renderToString(
-      <CartProvider>
-        <BottomNavMobile apartadoActivo="inicio" setApartadoActivo={() => {}} />
-      </CartProvider>
-    );
-    expect(html).toContain('Inicio');
-    expect(html).toContain('Catálogo');
-    expect(html).toContain('Repuestos');
-    expect(html).toContain('Cotizar');
-    expect(html).toContain('safe-bottom-pad');
+  it('conserva el menú y la lista de cotización del encabezado sin la barra inferior', () => {
+    const html = renderToString(<App />);
+    expect(html).toContain('aria-label="Abrir menú"');
+    expect(html).toContain('aria-label="Ver lista de cotización (0 productos)"');
+    expect(html).not.toContain('>Cotizar</span>');
   });
 
   it('el Carrito no se renderiza si isOpen es false', () => {

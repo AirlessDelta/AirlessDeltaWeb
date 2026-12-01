@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import BottomNavMobile from './components/BottomNavMobile';
 import ToastSnackbar from './components/ToastSnackbar';
 import ModalFichaTecnica from './components/ModalFichaTecnica';
 import ModalCarritoCotizacion from './components/ModalCarritoCotizacion';
@@ -20,7 +19,6 @@ import Contacto from './vistas/Contacto';
  * Aplicación Airless DELTA — Nexthezia Hallmark Architecture:
  * - 8 apartados sincronizados con URL Hash
  * - Carrito de Cotización Multiproducto con envío directo a WhatsApp
- * - Barra inferior ergonómica para zona del pulgar en móvil (BottomNavMobile)
  * - Modal / Bottom-sheet interactivo para fichas técnicas y carrito
  * - Toast / Snackbar no bloqueante para feedback instantáneo
  */
@@ -114,7 +112,7 @@ export default function App() {
 
   return (
     <CartProvider onMostrarToast={mostrarToast}>
-      <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-hidden selection:bg-blue selection:text-white pb-16 md:pb-0">
+      <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-hidden selection:bg-blue selection:text-white">
         {/* 1. Header sticky con navegación Hallmark y Carrito */}
         <Header
           apartadoActivo={apartadoActivo}
@@ -126,12 +124,6 @@ export default function App() {
 
         {/* 4. Footer corporativo institucional */}
         <Footer setApartadoActivo={setApartadoActivo} />
-
-        {/* 5. Barra de Navegación Inferior (Thumb Zone) para Móviles con Carrito */}
-        <BottomNavMobile
-          apartadoActivo={apartadoActivo}
-          setApartadoActivo={setApartadoActivo}
-        />
 
         {/* 6. Modal / Slide-over Drawer del Carrito de Cotización */}
         <ModalCarritoCotizacion

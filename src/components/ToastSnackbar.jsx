@@ -36,7 +36,7 @@ export default function ToastSnackbar({ mensaje, tipo = 'exito', onClose }) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-200"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] md:bottom-6 right-4 left-4 md:left-auto md:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-200"
     >
       <div
         className={`p-4 border border-line shadow-lg flex items-center justify-between gap-3 backdrop-blur-md ${getEstilos()}`}
