@@ -15,11 +15,15 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
 
   useEffect(() => {
     if (!mobileMenuOpen) return undefined;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   const handleNavClick = (id) => {
@@ -162,8 +166,8 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`text-left font-condensed font-bold text-2xl uppercase tracking-wider py-3 min-h-[48px] border-b border-white/10 flex items-center justify-between transition-colors focus:outline-none ${
-                    isActive ? 'text-white pl-2.5 font-extrabold bg-white/5' : 'text-slate-300 hover:text-white'
+                  className={`text-left font-condensed font-bold text-2xl uppercase tracking-wider py-3 px-3 min-h-[48px] border-b border-white/10 flex items-center justify-between transition-colors focus:outline-none ${
+                    isActive ? 'text-white font-extrabold bg-white/10' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   <span className="flex items-center gap-2.5">

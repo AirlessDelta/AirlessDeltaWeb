@@ -57,23 +57,20 @@ export default function Nosotros({ setApartadoActivo }) {
         <div className="bg-white border border-line shadow-sm mb-12 overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             
-            {/* Foto Real de la Bodega */}
-            <div className="relative min-h-[320px] lg:min-h-[420px] bg-navy">
+            {/* Fotografía de aplicación en obra */}
+            <div className="relative min-h-[300px] lg:min-h-[400px] bg-navy">
               <img
                 src={empresa.imagenBodega}
-                alt="Bodega Central Grupo Partes El Salvador"
+                alt="Aplicación en obra con equipo Airless DELTA"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="bg-blue text-white text-[11px] font-condensed font-bold px-2.5 py-0.5 uppercase tracking-wider block w-fit mb-1.5">
-                  FOTOGRAFÍA REAL · INSTALACIONES FÍSICAS
+                <span className="font-condensed font-bold text-lg uppercase block leading-tight">
+                  APLICACIÓN EN OBRA · TECNOLOGÍA AIRLESS DELTA
                 </span>
-                <span className="font-condensed font-bold text-xl uppercase block leading-tight">
-                  BODEGA CENTRAL EN LOURDES COLÓN, LA LIBERTAD
-                </span>
-                <span className="font-barlow text-xs text-line-soft">
-                  Complejo Pasatiempo Norte, Local C-4. Taller de pruebas hidráulicas y showroom.
+                <span className="font-barlow text-xs text-slate-200">
+                  Sede y taller técnico en Lourdes Colón, La Libertad, El Salvador.
                 </span>
               </div>
             </div>
@@ -81,28 +78,22 @@ export default function Nosotros({ setApartadoActivo }) {
             {/* Texto de Enfoque y Capacidades */}
             <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-condensed font-bold uppercase tracking-widest text-blue block mb-2">
-                  ENFOQUE ESTRATÉGICO
-                </span>
                 <h2 className="font-condensed font-bold text-2xl sm:text-3xl uppercase text-navy mb-4 leading-tight">
-                  "DAR A CONOCER PROCESOS MÁS EFICIENTES Y ECONÓMICOS AL MOMENTO DE RECUBRIR VARIEDAD DE MATERIALES."
+                  PROCESOS DE RECUBRIMIENTO MÁS RÁPIDOS Y UNIFORMES EN OBRA
                 </h2>
                 <p className="font-barlow text-sm text-muted leading-relaxed mb-6">
-                  Promovemos la transición hacia la tecnología Airless de alta presión para el sector de la construcción, remodelación y mantenimiento industrial en El Salvador. Ayudamos a constructoras y contratistas a recortar tiempos de entrega, reducir horas-hombre y elevar los estándares de acabado en pintura, masilla y mortero.
+                  Impulsamos la transición hacia la pulverización Airless de alta presión para constructoras, contratistas y plantas industriales en El Salvador. Nuestro enfoque reduce horas-hombre y desperdicio de material en pintura, masilla y mortero.
                 </p>
               </div>
 
-              {/* 4 Capacidades Operativas en Lista Limpia */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-line-soft pt-6">
+              {/* Lista editorial limpia de capacidades (Cero 4 cajitas idénticas) */}
+              <div className="divide-y divide-line border-t border-line">
                 {capacidades.map((cap, idx) => (
-                  <div key={idx} className="bg-panel p-3 border border-line-soft">
-                    <div className="flex items-start gap-2 mb-1">
-                      <Check className="w-4 h-4 text-blue flex-shrink-0 mt-0.5" />
-                      <strong className="font-condensed font-bold text-xs uppercase text-navy block leading-tight">
-                        {cap.titulo}
-                      </strong>
-                    </div>
-                    <p className="font-barlow text-[11px] text-muted leading-relaxed pl-6">
+                  <div key={idx} className="py-3">
+                    <strong className="font-condensed font-bold text-sm uppercase text-navy block">
+                      {cap.titulo}
+                    </strong>
+                    <p className="font-barlow text-xs text-muted leading-relaxed mt-0.5">
                       {cap.detalle}
                     </p>
                   </div>
