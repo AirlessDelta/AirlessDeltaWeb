@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowUp, Phone, Mail, MapPin } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
+import { esModuloEnDesarrollo } from '../config/featureFlags';
 
 export default function Footer({ setApartadoActivo }) {
   const { empresa } = deltaData;
@@ -55,7 +56,7 @@ export default function Footer({ setApartadoActivo }) {
             <h4 className="font-condensed font-bold text-lg uppercase tracking-wider text-white mb-4 border-b border-navy-card pb-2">
               APARTADOS DEL SITIO
             </h4>
-            <ul className="space-y-2.5 font-barlow text-sm">
+            <ul className="space-y-2.5 font-barlow text-sm text-slate-300">
               <li>
                 <button
                   type="button"
@@ -78,18 +79,28 @@ export default function Footer({ setApartadoActivo }) {
                 <button
                   type="button"
                   onClick={() => irApartado('accesorios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-2"
                 >
-                  Pistolas, Boquillas y Mangueras
+                  <span>Pistolas, Boquillas y Mangueras</span>
+                  {esModuloEnDesarrollo('accesorios') && (
+                    <span className="text-[10px] font-condensed uppercase px-1.5 py-0.5 bg-white/10 text-slate-300">
+                      Fase 2
+                    </span>
+                  )}
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => irApartado('repuestos')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-2"
                 >
-                  Repuestos y Despieces de Fábrica
+                  <span>Repuestos y Despieces de Fábrica</span>
+                  {esModuloEnDesarrollo('repuestos') && (
+                    <span className="text-[10px] font-condensed uppercase px-1.5 py-0.5 bg-white/10 text-slate-300">
+                      Fase 2
+                    </span>
+                  )}
                 </button>
               </li>
               <li>
@@ -105,9 +116,14 @@ export default function Footer({ setApartadoActivo }) {
                 <button
                   type="button"
                   onClick={() => irApartado('mantenimiento')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-2"
                 >
-                  Mantenimiento y Garantía de Taller
+                  <span>Mantenimiento y Garantía de Taller</span>
+                  {esModuloEnDesarrollo('mantenimiento') && (
+                    <span className="text-[10px] font-condensed uppercase px-1.5 py-0.5 bg-white/10 text-slate-300">
+                      Fase 2
+                    </span>
+                  )}
                 </button>
               </li>
             </ul>

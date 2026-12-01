@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import BottomNavMobile from './components/BottomNavMobile';
 import ToastSnackbar from './components/ToastSnackbar';
 import ModalFichaTecnica from './components/ModalFichaTecnica';
 import ModalCarritoCotizacion from './components/ModalCarritoCotizacion';
+import ModuloEnConstruccion from './components/ModuloEnConstruccion';
 import { CartProvider } from './context/CartContext';
+import { featureFlags } from './config/featureFlags';
 
 import Inicio from './vistas/Inicio';
 import Maquinaria from './vistas/Maquinaria';
@@ -18,10 +19,8 @@ import Contacto from './vistas/Contacto';
 
 /**
  * Aplicación Airless DELTA — Nexthezia Hallmark Architecture:
- * - 8 apartados sincronizados con URL Hash
- * - Carrito de Cotización Multiproducto con envío directo a WhatsApp
- * - Barra inferior ergonómica para zona del pulgar en móvil (BottomNavMobile)
- * - Modal / Bottom-sheet interactivo para fichas técnicas y carrito
+ * - 8 apartados sincronizados con URL Hash y rollout progresivo por fases
+ * - Modal / Bottom-sheet interactivo para fichas técnicas
  * - Toast / Snackbar no bloqueante para feedback instantáneo
  */
 export default function App() {
@@ -69,32 +68,50 @@ export default function App() {
     mostrarToast(`Modelo ${nombreModelo} preseleccionado para cotizar.`, 'info');
   };
 
+  const navegarApartado = (id) => {
+    setApartadoActivo(id);
+    window.location.hash = id;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const renderApartado = () => {
+    const moduloPendiente = featureFlags.modulosEnDesarrollo[apartadoActivo];
+    if (moduloPendiente) {
+      return (
+        <ModuloEnConstruccion
+          modulo={moduloPendiente}
+          setApartadoActivo={navegarApartado}
+        />
+      );
+    }
+
     switch (apartadoActivo) {
       case 'inicio':
         return (
           <Inicio
-            setApartadoActivo={setApartadoActivo}
+            setApartadoActivo={navegarApartado}
             onVerFicha={(m) => setMaquinaModal(m)}
+            onCotizar={handleCotizarModelo}
           />
         );
       case 'maquinaria':
         return (
           <Maquinaria
             onVerFicha={(m) => setMaquinaModal(m)}
-            setApartadoActivo={setApartadoActivo}
+            setApartadoActivo={navegarApartado}
+            onCotizar={handleCotizarModelo}
           />
         );
       case 'accesorios':
-        return <Accesorios setApartadoActivo={setApartadoActivo} />;
+        return <Accesorios setApartadoActivo={navegarApartado} />;
       case 'repuestos':
-        return <Repuestos setApartadoActivo={setApartadoActivo} />;
+        return <Repuestos setApartadoActivo={navegarApartado} />;
       case 'aplicaciones':
-        return <Aplicaciones setApartadoActivo={setApartadoActivo} />;
+        return <Aplicaciones setApartadoActivo={navegarApartado} />;
       case 'mantenimiento':
-        return <Mantenimiento setApartadoActivo={setApartadoActivo} />;
+        return <Mantenimiento setApartadoActivo={navegarApartado} />;
       case 'nosotros':
-        return <Nosotros setApartadoActivo={setApartadoActivo} />;
+        return <Nosotros setApartadoActivo={navegarApartado} />;
       case 'contacto':
         return (
           <Contacto
@@ -105,8 +122,9 @@ export default function App() {
       default:
         return (
           <Inicio
-            setApartadoActivo={setApartadoActivo}
+            setApartadoActivo={navegarApartado}
             onVerFicha={(m) => setMaquinaModal(m)}
+            onCotizar={handleCotizarModelo}
           />
         );
     }
@@ -114,36 +132,28 @@ export default function App() {
 
   return (
     <CartProvider onMostrarToast={mostrarToast}>
-      <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-hidden selection:bg-blue selection:text-white pb-16 md:pb-0">
-        {/* 1. Header sticky con navegación Hallmark y Carrito */}
+      <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-hidden selection:bg-blue selection:text-white">
+        {/* 1. Header sticky con navegación Hallmark */}
         <Header
           apartadoActivo={apartadoActivo}
           setApartadoActivo={setApartadoActivo}
         />
 
-        {/* 3. Contenido dinámico del apartado activo */}
+        {/* 2. Contenido dinámico del apartado activo */}
         <main className="flex-1">{renderApartado()}</main>
 
-        {/* 4. Footer corporativo institucional */}
+        {/* 3. Footer corporativo institucional */}
         <Footer setApartadoActivo={setApartadoActivo} />
 
-        {/* 5. Barra de Navegación Inferior (Thumb Zone) para Móviles con Carrito */}
-        <BottomNavMobile
-          apartadoActivo={apartadoActivo}
-          setApartadoActivo={setApartadoActivo}
-        />
+        {/* 4. Modal / Slide-over Drawer del Carrito (solo activo cuando el flag está encendido) */}
+        {featureFlags.carritoCotizacion && (
+          <ModalCarritoCotizacion
+            onNavegarApartado={navegarApartado}
+            onMostrarToast={mostrarToast}
+          />
+        )}
 
-        {/* 6. Modal / Slide-over Drawer del Carrito de Cotización */}
-        <ModalCarritoCotizacion
-          onNavegarApartado={(id) => {
-            setApartadoActivo(id);
-            window.location.hash = id;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          onMostrarToast={mostrarToast}
-        />
-
-        {/* 7. Modal / Bottom Sheet de Ficha Técnica */}
+        {/* 5. Modal / Bottom Sheet de Ficha Técnica */}
         {maquinaModal && (
           <ModalFichaTecnica
             maquina={maquinaModal}
@@ -152,7 +162,7 @@ export default function App() {
           />
         )}
 
-        {/* 8. Toast / Snackbar de Notificación no bloqueante */}
+        {/* 6. Toast / Snackbar de Notificación no bloqueante */}
         {toast && (
           <ToastSnackbar
             mensaje={toast.mensaje}

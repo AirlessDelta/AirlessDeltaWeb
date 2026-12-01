@@ -3,12 +3,13 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import ToastSnackbar from '../components/ToastSnackbar';
 import SkeletonCard from '../components/SkeletonCard';
-import BottomNavMobile from '../components/BottomNavMobile';
+import ModuloEnConstruccion from '../components/ModuloEnConstruccion';
 import Header from '../components/Header';
 import ModalCarritoCotizacion from '../components/ModalCarritoCotizacion';
 import Inicio from '../vistas/Inicio';
 import Maquinaria from '../vistas/Maquinaria';
 import { CartProvider, formatWhatsAppQuotation } from '../context/CartContext';
+import { featureFlags } from '../config/featureFlags';
 
 describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
   it('renderiza ToastSnackbar con mensaje y rol de accesibilidad polite', () => {
@@ -31,17 +32,16 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('animate-pulse');
   });
 
-  it('renderiza BottomNavMobile dentro de CartProvider con accesos táctiles', () => {
+  it('renderiza ModuloEnConstruccion con entregables de Fase 2 y botones accesibles', () => {
     const html = renderToString(
-      <CartProvider>
-        <BottomNavMobile apartadoActivo="inicio" setApartadoActivo={() => {}} />
-      </CartProvider>
+      <ModuloEnConstruccion
+        modulo={featureFlags.modulosEnDesarrollo.repuestos}
+        setApartadoActivo={() => {}}
+      />
     );
-    expect(html).toContain('Inicio');
-    expect(html).toContain('Catálogo');
-    expect(html).toContain('Repuestos');
-    expect(html).toContain('Cotizar');
-    expect(html).toContain('safe-bottom-pad');
+    expect(html).toContain('REPUESTOS OEM &amp; DESPIECES');
+    expect(html).toContain('FASE 2');
+    expect(html).toContain('VOLVER AL CATÁLOGO DE MAQUINARIA');
   });
 
   it('el Carrito no se renderiza si isOpen es false', () => {
@@ -53,14 +53,13 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toBe('');
   });
 
-  it('renderiza Header sin duplicado de COTIZAR y con acción clara de asesoría', () => {
+  it('renderiza Header limpio con acción principal de asesoría', () => {
     const html = renderToString(
       <CartProvider>
         <Header apartadoActivo="inicio" setApartadoActivo={() => {}} />
       </CartProvider>
     );
     expect(html).toContain('DELTA');
-    expect(html).toContain('COTIZACIÓN');
     expect(html).toContain('ASESORÍA &amp; VENTAS');
   });
 

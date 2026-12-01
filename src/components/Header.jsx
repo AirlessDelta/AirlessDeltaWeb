@@ -1,19 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
+import { featureFlags, esModuloEnDesarrollo } from '../config/featureFlags';
 
 /**
  * Cabecera Sticky con navegación Hallmark:
- * - Botón de Carrito con badge dinámico de cotización multiproducto
- * - Sin duplicado de "Cotizar" (se maneja exclusivamente en el botón de acción principal)
- * - Nombres concisos sin saltos de línea antiestéticos (whitespace-nowrap)
- * - Sin contornos negros por defecto del navegador (focus:outline-none)
- * - Menú móvil acoplado exactamente a la altura del header (top-20)
+ * - Botón de Carrito opcional según featureFlags de entrega
+ * - Menú móvil accesible con cierre por Escape y áreas táctiles >= 44x44px
  */
 export default function Header({ apartadoActivo, setApartadoActivo }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { totalItems, abrirCarrito } = useCart();
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (id) => {
     setApartadoActivo(id);
@@ -22,7 +29,7 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // En el menú desktop excluimos 'contacto' porque ya tiene su botón primario 'COTIZAR'
+  // En el menú desktop excluimos 'contacto' porque ya tiene su botón primario 'ASESORÍA & VENTAS'
   const navItemsDesktop = deltaData.apartados.filter((item) => item.id !== 'contacto');
 
   return (
@@ -78,57 +85,56 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
           })}
         </nav>
 
-        {/* Right Actions: Botón Carrito de Cotización y Botón Primario de Asesoría */}
-        <div className="hidden lg:flex items-center gap-1.5 xl:gap-2.5 flex-shrink-0">
-          {/* Botón Carrito de Cotización Multiproducto (Estilo Industrial Slate Navy) */}
-          <button
-            type="button"
-            onClick={abrirCarrito}
-            className="relative px-2.5 xl:px-3 py-2 bg-navy hover:bg-navy-deep text-white border border-navy transition-all flex items-center gap-1.5 xl:gap-2 cursor-pointer group shadow-sm select-none outline-none focus:outline-none min-h-[38px] xl:min-h-[40px]"
-            aria-label={`Ver lista de cotización (${totalItems} productos)`}
-            style={{ outline: 'none', boxShadow: 'none' }}
-          >
-            <ShoppingBag className="w-4 h-4 text-slate-300 group-hover:scale-110 transition-transform" />
-            <span className="font-condensed font-bold text-xs uppercase tracking-wider hidden xl:inline">
-              COTIZACIÓN
-            </span>
-            {totalItems > 0 && (
-              <span className="bg-blue text-white text-[11px] font-condensed font-bold px-1.5 py-0.2 rounded-full min-w-[18px] text-center shadow">
-                {totalItems}
+        {/* Right Actions: Botón Carrito (si está activo) y Botón Primario de Asesoría */}
+        <div className="hidden lg:flex items-center gap-2 xl:gap-3 flex-shrink-0">
+          {featureFlags.carritoCotizacion && (
+            <button
+              type="button"
+              onClick={abrirCarrito}
+              className="relative px-2.5 xl:px-3 py-2 bg-navy hover:bg-navy-deep text-white border border-navy transition-all flex items-center gap-1.5 xl:gap-2 cursor-pointer group shadow-sm select-none outline-none focus:outline-none min-h-[44px]"
+              aria-label={`Ver lista de cotización (${totalItems} productos)`}
+            >
+              <ShoppingBag className="w-4 h-4 text-slate-300 group-hover:scale-110 transition-transform" />
+              <span className="font-condensed font-bold text-xs uppercase tracking-wider hidden xl:inline">
+                COTIZACIÓN
               </span>
-            )}
-          </button>
+              {totalItems > 0 && (
+                <span className="bg-blue text-white text-[11px] font-condensed font-bold px-1.5 py-0.2 rounded-full min-w-[18px] text-center shadow">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+          )}
 
           {/* Botón Primario: Asesoría Técnica & Ventas */}
           <button
             type="button"
             onClick={() => handleNavClick('contacto')}
-            className="btn-primary py-2 px-2.5 xl:px-4 text-xs xl:text-sm tracking-wider select-none outline-none focus:outline-none whitespace-nowrap min-h-[38px] xl:min-h-[40px]"
-            style={{ outline: 'none', boxShadow: 'none' }}
+            className="btn-primary py-2 px-3 xl:px-4 text-xs xl:text-sm tracking-wider select-none outline-none focus:outline-none whitespace-nowrap min-h-[44px]"
           >
             <span className="hidden xl:inline">ASESORÍA & VENTAS</span>
             <span className="xl:hidden">ASESORÍA</span>
           </button>
         </div>
 
-        {/* Mobile Right Icons (Carrito + Menú Hamburguesa) */}
+        {/* Mobile Right Icons (Carrito condicional + Menú Hamburguesa >= 44px) */}
         <div className="lg:hidden flex items-center gap-1">
-          {/* Carrito Mobile Icon */}
-          <button
-            type="button"
-            onClick={abrirCarrito}
-            className="relative w-11 h-11 flex items-center justify-center text-navy hover:text-blue transition-colors focus:outline-none cursor-pointer"
-            aria-label={`Ver lista de cotización (${totalItems} productos)`}
-          >
-            <ShoppingBag className="w-6 h-6 text-blue" />
-            {totalItems > 0 && (
-              <span className="absolute top-1.5 right-1.5 bg-blue text-white text-[10px] font-condensed font-bold w-5 h-5 rounded-circle flex items-center justify-center shadow">
-                {totalItems}
-              </span>
-            )}
-          </button>
+          {featureFlags.carritoCotizacion && (
+            <button
+              type="button"
+              onClick={abrirCarrito}
+              className="relative w-11 h-11 flex items-center justify-center text-navy hover:text-blue transition-colors focus:outline-none cursor-pointer"
+              aria-label={`Ver lista de cotización (${totalItems} productos)`}
+            >
+              <ShoppingBag className="w-6 h-6 text-blue" />
+              {totalItems > 0 && (
+                <span className="absolute top-1.5 right-1.5 bg-blue text-white text-[10px] font-condensed font-bold w-5 h-5 rounded-circle flex items-center justify-center shadow">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+          )}
 
-          {/* Mobile Menu Button (min 44x44px) */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -150,16 +156,24 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
             </span>
             {deltaData.apartados.map((item, index) => {
               const isActive = apartadoActivo === item.id;
+              const enDesarrollo = esModuloEnDesarrollo(item.id);
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`text-left font-condensed font-bold text-2xl uppercase tracking-wider py-3 border-b border-white/10 flex items-center justify-between transition-colors focus:outline-none ${
+                  className={`text-left font-condensed font-bold text-2xl uppercase tracking-wider py-3 min-h-[48px] border-b border-white/10 flex items-center justify-between transition-colors focus:outline-none ${
                     isActive ? 'text-white pl-2.5 font-extrabold bg-white/5' : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span className="flex items-center gap-2.5">
+                    <span>{item.label}</span>
+                    {enDesarrollo && (
+                      <span className="text-[10px] font-condensed font-bold uppercase tracking-wider px-2 py-0.5 bg-white/10 text-slate-300 border border-white/15">
+                        Fase 2
+                      </span>
+                    )}
+                  </span>
                   <span className="text-xs font-normal text-muted-dark font-barlow">
                     0{index + 1}
                   </span>
@@ -169,25 +183,27 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
           </nav>
 
           <div className="pt-6 pb-4 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                abrirCarrito();
-              }}
-              className="btn-primary w-full py-3.5 px-4 text-base tracking-wider flex items-center justify-center gap-2"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              <span>VER MI LISTA DE COTIZACIÓN ({totalItems})</span>
-            </button>
+            {featureFlags.carritoCotizacion && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  abrirCarrito();
+                }}
+                className="btn-primary w-full py-3.5 px-4 text-base tracking-wider flex items-center justify-center gap-2"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                <span>VER MI LISTA DE COTIZACIÓN ({totalItems})</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => handleNavClick('contacto')}
-              className="btn-primary w-full text-center py-3 text-base"
+              className="btn-primary w-full text-center py-3 text-base min-h-[48px]"
             >
-              FORMULARIO DE CONTACTO
+              SOLICITAR ASESORÍA Y COTIZACIÓN
             </button>
-            <div className="text-center font-barlow text-xs text-slate-400">
+            <div className="text-center font-barlow text-xs text-slate-300">
               WhatsApp El Salvador: {deltaData.empresa.celularWhatsapp}
             </div>
           </div>
