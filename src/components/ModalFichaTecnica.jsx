@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { X, Check, Gauge, Zap, Weight, Disc, ArrowRight, ShieldCheck, Phone, Plus, ShoppingBag } from 'lucide-react';
+import { X, Check, Phone, Plus } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
+import { featureFlags } from '../config/featureFlags';
 
 /**
  * Ficha Técnica con diseño híbrido Modal / Bottom-Sheet según SkillNexthezia:
@@ -40,7 +41,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile Drag / Sheet Handle Indicator */}
-        <div className="sm:hidden w-12 h-1 bg-[#C3CBE0] rounded-circle mx-auto my-2 flex-shrink-0" />
+        <div className="sm:hidden w-12 h-1 bg-line-crisp rounded-circle mx-auto my-2 flex-shrink-0" />
 
         {/* Modal Top Bar */}
         <div className="bg-navy text-white p-4 sm:p-5 flex items-center justify-between border-b border-navy-card flex-shrink-0">
@@ -55,7 +56,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 flex items-center justify-center text-white hover:text-blue-light hover:bg-white/10 transition-colors focus:outline-none min-h-[44px] min-w-[44px] flex-shrink-0 cursor-pointer"
+            className="w-11 h-11 flex items-center justify-center text-white hover:text-blue-light hover:bg-white/10 transition-colors focus:outline-none min-h-[44px] min-w-[44px] flex-shrink-0 cursor-pointer"
             aria-label="Cerrar ficha técnica"
           >
             <X className="w-6 h-6" />
@@ -66,9 +67,8 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto overflow-x-hidden flex-1 overscroll-contain">
           
           {/* Header Product Showcase with Real Extracted Image */}
-          <div className="bg-[#EEF1F8] p-4 sm:p-5 border border-[#C3CBE0] flex flex-col sm:flex-row items-center gap-5">
-            <div className="w-36 h-36 sm:w-44 sm:h-44 bg-white border border-[#C3CBE0] p-2 flex items-center justify-center flex-shrink-0 shadow-sm relative overflow-hidden">
-              <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#0B1A44_1px,transparent_1px)] bg-[size:12px_12px]" />
+          <div className="bg-panel p-4 sm:p-5 border border-line flex flex-col sm:flex-row items-center gap-5">
+            <div className="w-36 h-36 sm:w-44 sm:h-44 studio-stage border border-line p-3 flex items-center justify-center flex-shrink-0 relative overflow-hidden">
               <img
                 src={maquina.imagen}
                 alt={maquina.nombre}
@@ -90,7 +90,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
               <p className="font-barlow text-xs text-muted mb-3">
                 Línea distribuida y respaldada en El Salvador con garantía oficial de Grupo Partes.
               </p>
-              <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs font-condensed font-bold text-blue uppercase bg-white px-3 py-1.5 border border-[#C3CBE0]">
+              <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs font-condensed font-bold text-blue uppercase bg-white px-3 py-1.5 border border-line">
                 <span>CAUDAL: {maquina.caudal}</span>
                 <span>•</span>
                 <span>POTENCIA: {maquina.potencia}</span>
@@ -106,15 +106,15 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
               ESPECIFICACIONES TÉCNICAS DE FÁBRICA
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 w-full">
-              <div className="p-3 bg-[#EEF1F8] border border-[#C3CBE0] min-w-0 flex flex-col justify-between">
+              <div className="p-3 bg-panel border border-line min-w-0 flex flex-col justify-between">
                 <span className="font-condensed text-[11px] uppercase text-muted block font-bold tracking-wider">MOTOR / VOLTAJE</span>
                 <span className="font-condensed font-bold text-sm text-navy leading-tight mt-1">{maquina.motor}</span>
               </div>
-              <div className="p-3 bg-[#EEF1F8] border border-[#C3CBE0] min-w-0 flex flex-col justify-between">
+              <div className="p-3 bg-panel border border-line min-w-0 flex flex-col justify-between">
                 <span className="font-condensed text-[11px] uppercase text-muted block font-bold tracking-wider">POTENCIA MOTOR</span>
                 <span className="font-condensed font-bold text-sm text-blue leading-tight mt-1">{maquina.potencia}</span>
               </div>
-              <div className="p-3 bg-[#EEF1F8] border border-[#C3CBE0] min-w-0 flex flex-col justify-between">
+              <div className="p-3 bg-panel border border-line min-w-0 flex flex-col justify-between">
                 <span className="font-condensed text-[11px] uppercase text-muted block font-bold tracking-wider">CAUDAL MÁXIMO</span>
                 <span className="font-condensed font-bold text-sm text-navy leading-tight mt-1">{maquina.caudal}</span>
               </div>
@@ -205,25 +205,38 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
           </button>
 
           <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => {
-                agregarItem({
-                  id: maquina.id,
-                  nombre: maquina.nombre,
-                  tipo: 'maquina',
-                  imagen: maquina.imagen,
-                  subtitulo: maquina.subtitulo,
-                  detalle: `Presión: ${maquina.presion} · Motor: ${maquina.motor} · Caudal: ${maquina.caudal}`,
-                });
-                onClose();
-                abrirCarrito();
-              }}
-              className="btn-primary py-2.5 px-5 text-xs w-full sm:w-auto flex items-center justify-center gap-1.5 min-h-[44px]"
-            >
-              <Plus className="w-4 h-4" />
-              <span>+ AGREGAR A COTIZACIÓN</span>
-            </button>
+            {featureFlags.carritoCotizacion ? (
+              <button
+                type="button"
+                onClick={() => {
+                  agregarItem({
+                    id: maquina.id,
+                    nombre: maquina.nombre,
+                    tipo: 'maquina',
+                    imagen: maquina.imagen,
+                    subtitulo: maquina.subtitulo,
+                    detalle: `Presión: ${maquina.presion} · Motor: ${maquina.motor} · Caudal: ${maquina.caudal}`,
+                  });
+                  onClose();
+                  abrirCarrito();
+                }}
+                className="btn-primary py-2.5 px-5 text-xs w-full sm:w-auto flex items-center justify-center gap-1.5 min-h-[44px]"
+              >
+                <Plus className="w-4 h-4" />
+                <span>+ AGREGAR A COTIZACIÓN</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  if (onCotizar) onCotizar(maquina.nombre);
+                }}
+                className="btn-primary py-2.5 px-5 text-xs w-full sm:w-auto flex items-center justify-center gap-1.5 min-h-[44px]"
+              >
+                <span>SOLICITAR COTIZACIÓN</span>
+              </button>
+            )}
 
             <a
               href={`https://wa.me/${deltaData.empresa.whatsappClean}?text=Hola%20Grupo%20Partes,%20deseo%20cotizar%20el%20equipo%20${encodeURIComponent(maquina.nombre)}`}
@@ -232,7 +245,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-navy hover:bg-navy-deep text-white border border-navy font-condensed font-bold text-xs uppercase tracking-wider transition-colors min-h-[44px] select-none"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>CONSULTA INMEDIATA WHATSAPP</span>
+              <span>CONSULTA WHATSAPP</span>
             </a>
           </div>
         </div>

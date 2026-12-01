@@ -17,21 +17,23 @@ import {
 } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
+import { featureFlags } from '../config/featureFlags';
 import SkeletonCard from '../components/SkeletonCard';
 
 /**
  * Catálogo de Maquinaria Industrial — Nexthezia Hallmark & Impeccable UI:
- * - Studio Stage con iluminación radial para fotografía de producto.
+ * - Studio Stage neutro para fotografía de producto.
  * - Filtros por categoría con contadores dinámicos de inventario.
  * - Ficha técnica de telemetría de 4 cuadrantes.
- * - Botón de cotización instantánea multiproducto hacia WhatsApp.
  */
-export default function Maquinaria({ onVerFicha, setApartadoActivo }) {
+export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar }) {
   const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('todas');
   const [busqueda, setBusqueda] = useState('');
   const [vistaModo, setVistaModo] = useState('grid'); // 'grid' | 'table'
   const [cargando, setCargando] = useState(false);
   const { agregarItem, abrirCarrito } = useCart();
+
+  const modoActual = featureFlags.vistaTablaMaquinaria ? vistaModo : 'grid';
 
   // Simular transición suave de carga con debounce para evitar parpadeos
   useEffect(() => {
@@ -90,36 +92,38 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo }) {
               </h1>
             </div>
             
-            {/* Toggle de Vista (Cuadrícula vs Tabla) */}
-            <div className="flex items-center gap-2 self-start lg:self-auto">
-              <span className="text-xs font-condensed font-bold uppercase text-muted hidden sm:inline">
-                VISUALIZACIÓN:
-              </span>
-              <div className="inline-flex border border-line bg-white p-0.5 shadow-sm">
-                <button
-                  type="button"
-                  onClick={() => setVistaModo('grid')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-condensed font-bold uppercase transition-colors cursor-pointer ${
-                    vistaModo === 'grid' ? 'bg-navy text-white shadow-sm' : 'text-muted hover:text-navy'
-                  }`}
-                  aria-label="Vista en cuadrícula"
-                >
-                  <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>Tarjetas</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setVistaModo('table')}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-condensed font-bold uppercase transition-colors cursor-pointer ${
-                    vistaModo === 'table' ? 'bg-navy text-white shadow-sm' : 'text-muted hover:text-navy'
-                  }`}
-                  aria-label="Vista en tabla comparativa"
-                >
-                  <Table className="w-3.5 h-3.5" />
-                  <span>Tabla Comparativa</span>
-                </button>
+            {/* Toggle de Vista (habilitado solo si featureFlags.vistaTablaMaquinaria está activo) */}
+            {featureFlags.vistaTablaMaquinaria && (
+              <div className="flex items-center gap-2 self-start lg:self-auto">
+                <span className="text-xs font-condensed font-bold uppercase text-muted hidden sm:inline">
+                  VISUALIZACIÓN:
+                </span>
+                <div className="inline-flex border border-line bg-white p-0.5 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => setVistaModo('grid')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-condensed font-bold uppercase transition-colors cursor-pointer ${
+                      vistaModo === 'grid' ? 'bg-navy text-white shadow-sm' : 'text-muted hover:text-navy'
+                    }`}
+                    aria-label="Vista en cuadrícula"
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                    <span>Tarjetas</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVistaModo('table')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-condensed font-bold uppercase transition-colors cursor-pointer ${
+                      vistaModo === 'table' ? 'bg-navy text-white shadow-sm' : 'text-muted hover:text-navy'
+                    }`}
+                    aria-label="Vista en tabla comparativa"
+                  >
+                    <Table className="w-3.5 h-3.5" />
+                    <span>Tabla Comparativa</span>
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
           <p className="font-barlow text-sm sm:text-base text-muted mt-2 max-w-2xl">
             Pulverizadoras Airless (motores Brushless y gasolina Honda), rociadoras de mortero y bombas de concreto. Agrega uno o varios modelos a tu lista para cotizar todo junto por WhatsApp.
@@ -219,7 +223,7 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo }) {
               <span>RESTABLECER FILTROS</span>
             </button>
           </div>
-        ) : vistaModo === 'grid' ? (
+        ) : modoActual === 'grid' ? (
           /* Vista Cuadrícula: Tarjetas Industriales Impeccable */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {maquinasFiltradas.map((m) => (
@@ -318,14 +322,24 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo }) {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => handleAgregarACotizar(m)}
-                    className="btn-primary py-2 px-4 text-xs flex items-center gap-1.5 min-h-[44px]"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>+ COTIZAR</span>
-                  </button>
+                  {featureFlags.carritoCotizacion ? (
+                    <button
+                      type="button"
+                      onClick={() => handleAgregarACotizar(m)}
+                      className="btn-primary py-2 px-4 text-xs flex items-center gap-1.5 min-h-[44px]"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>+ COTIZAR</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => (onCotizar ? onCotizar(m.nombre) : setApartadoActivo('contacto'))}
+                      className="btn-primary py-2 px-4 text-xs flex items-center gap-1.5 min-h-[44px]"
+                    >
+                      <span>COTIZAR EQUIPO</span>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -414,14 +428,25 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo }) {
               Nuestros ingenieros evalúan la viscosidad de sus recubrimientos (látex, epoxi, masilla o mortero) y dimensionan la máquina y boquillas óptimas sin costo.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={abrirCarrito}
-            className="btn-primary whitespace-nowrap flex items-center gap-2"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>REVISAR MI COTIZACIÓN</span>
-          </button>
+          {featureFlags.carritoCotizacion ? (
+            <button
+              type="button"
+              onClick={abrirCarrito}
+              className="btn-primary whitespace-nowrap flex items-center gap-2 min-h-[44px]"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>REVISAR MI COTIZACIÓN</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setApartadoActivo('contacto')}
+              className="btn-primary whitespace-nowrap flex items-center gap-2 min-h-[44px]"
+            >
+              <span>CONTACTAR ASESOR TÉCNICO</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
         </div>
 
       </div>

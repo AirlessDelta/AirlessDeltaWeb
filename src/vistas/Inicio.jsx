@@ -16,11 +16,20 @@ import {
 } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
+import { featureFlags } from '../config/featureFlags';
 import CalculadoraBoquillas from '../components/CalculadoraBoquillas';
 
-export default function Inicio({ setApartadoActivo, onVerFicha }) {
+export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
   const { agregarItem, abrirCarrito, totalItems } = useCart();
   const maquinasDestacadas = deltaData.maquinas.filter((m) => m.destacado);
+
+  const handleCotizarDirecto = (nombreModelo) => {
+    if (onCotizar) {
+      onCotizar(nombreModelo);
+    } else {
+      setApartadoActivo('contacto');
+    }
+  };
 
   const handleAgregarACotizar = (m) => {
     agregarItem({
@@ -129,52 +138,63 @@ export default function Inicio({ setApartadoActivo, onVerFicha }) {
                 <button
                   type="button"
                   onClick={() => setApartadoActivo('maquinaria')}
-                  className="btn-primary text-center py-3 px-6 text-sm sm:text-base tracking-wider"
+                  className="btn-primary text-center py-3 px-6 text-sm sm:text-base tracking-wider min-h-[48px]"
                 >
                   CATÁLOGO DE MAQUINARIA (13 EQUIPOS)
                 </button>
-                <button
-                  type="button"
-                  onClick={abrirCarrito}
-                  className="px-5 py-3 border border-white/30 hover:border-white text-white font-condensed font-bold text-sm sm:text-base tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <ShoppingBag className="w-4 h-4 text-blue-light" />
-                  <span>LISTA DE COTIZACIÓN ({totalItems})</span>
-                </button>
+                {featureFlags.carritoCotizacion ? (
+                  <button
+                    type="button"
+                    onClick={abrirCarrito}
+                    className="px-5 py-3 border border-white/30 hover:border-white text-white font-condensed font-bold text-sm sm:text-base tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
+                  >
+                    <ShoppingBag className="w-4 h-4 text-blue-light" />
+                    <span>LISTA DE COTIZACIÓN ({totalItems})</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setApartadoActivo('contacto')}
+                    className="px-5 py-3 border border-white/30 hover:border-white text-white font-condensed font-bold text-sm sm:text-base tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
+                  >
+                    <span>SOLICITAR ASESORÍA</span>
+                    <ArrowRight className="w-4 h-4 text-blue-light" />
+                  </button>
+                )}
               </div>
 
               {/* Métricas Técnicas Certificadas */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 mt-8 border-t border-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 mt-8 border-t border-white/15">
                 <div className="p-3 bg-white/5 border border-white/10">
-                  <span className="font-condensed text-[11px] uppercase text-line-crisp block font-bold tracking-wider">CAUDAL NOMINAL</span>
+                  <span className="font-condensed text-[11px] uppercase text-slate-300 block font-bold tracking-wider">CAUDAL NOMINAL</span>
                   <span className="font-condensed font-bold text-xl sm:text-2xl text-white block">8.3 L/MIN</span>
-                  <span className="font-barlow text-[11px] text-slate-400">Capacidad industrial</span>
+                  <span className="font-barlow text-[11px] text-slate-300">Capacidad industrial</span>
                 </div>
                 <div className="p-3 bg-white/5 border border-white/10">
-                  <span className="font-condensed text-[11px] uppercase text-line-crisp block font-bold tracking-wider">PRESIÓN MÁX</span>
+                  <span className="font-condensed text-[11px] uppercase text-slate-300 block font-bold tracking-wider">PRESIÓN MÁX</span>
                   <span className="font-condensed font-bold text-xl sm:text-2xl text-white block">3300 PSI</span>
-                  <span className="font-barlow text-[11px] text-slate-400">Proyección continua</span>
+                  <span className="font-barlow text-[11px] text-slate-300">Proyección continua</span>
                 </div>
                 <div className="p-3 bg-white/5 border border-white/10">
-                  <span className="font-condensed text-[11px] uppercase text-line-crisp block font-bold tracking-wider">AHORRO EN OBRA</span>
+                  <span className="font-condensed text-[11px] uppercase text-slate-300 block font-bold tracking-wider">AHORRO EN OBRA</span>
                   <span className="font-condensed font-bold text-xl sm:text-2xl text-white block">-30%</span>
-                  <span className="font-barlow text-[11px] text-slate-400">Cero niebla suspendida</span>
+                  <span className="font-barlow text-[11px] text-slate-300">Cero niebla suspendida</span>
                 </div>
                 <div className="p-3 bg-white/5 border border-white/10">
-                  <span className="font-condensed text-[11px] uppercase text-line-crisp block font-bold tracking-wider">GARANTÍA LOCAL</span>
+                  <span className="font-condensed text-[11px] uppercase text-slate-300 block font-bold tracking-wider">GARANTÍA LOCAL</span>
                   <span className="font-condensed font-bold text-xl sm:text-2xl text-white block">OFICIAL</span>
-                  <span className="font-barlow text-[11px] text-slate-400">Bodega Lourdes Colón</span>
+                  <span className="font-barlow text-[11px] text-slate-300">Bodega Lourdes Colón</span>
                 </div>
               </div>
             </div>
 
-            {/* Columna Derecha: Banco de Pruebas Técnico (Limpio, sin chips flotantes de ciencia ficción) */}
+            {/* Columna Derecha: Banco de Pruebas Técnico (Hallmark: borde nítido 1px sin sombras exageradas) */}
             <div>
-              <div className="bg-navy-card border border-white/15 p-5 sm:p-6 shadow-xl">
+              <div className="bg-navy-card border border-white/15 p-5 sm:p-6">
                 
                 {/* Selector de modelos de la Ficha Técnica */}
                 <div className="flex items-center justify-between pb-3 border-b border-white/15 mb-3">
-                  <span className="font-condensed font-bold text-xs uppercase tracking-widest text-line-soft">
+                  <span className="font-condensed font-bold text-xs uppercase tracking-widest text-slate-200">
                     BANCO DE PRUEBAS INTERACTIVO
                   </span>
                   <span className="bg-blue text-white text-[11px] font-condensed font-bold px-2 py-0.5">
@@ -182,8 +202,8 @@ export default function Inicio({ setApartadoActivo, onVerFicha }) {
                   </span>
                 </div>
 
-                {/* Pestañas de modelos */}
-                <div className="grid grid-cols-4 gap-1.5 mb-4">
+                {/* Pestañas de modelos (área táctil >= 44px para móvil) */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-4">
                   {modelosHero.map((m) => {
                     const isSel = modeloHeroActivo.id === m.id;
                     return (
@@ -191,10 +211,10 @@ export default function Inicio({ setApartadoActivo, onVerFicha }) {
                         key={m.id}
                         type="button"
                         onClick={() => setModeloHeroActivo(m)}
-                        className={`py-2 px-1 text-xs font-condensed font-bold uppercase transition-all border cursor-pointer truncate ${
+                        className={`min-h-[44px] py-2 px-2 text-xs font-condensed font-bold uppercase transition-colors border cursor-pointer truncate ${
                           isSel
                             ? 'bg-blue text-white border-blue'
-                            : 'bg-white/5 text-line-soft border-white/10 hover:bg-white/10 hover:text-white'
+                            : 'bg-white/5 text-slate-200 border-white/10 hover:bg-white/10 hover:text-white'
                         }`}
                       >
                         {m.nombre.replace('DELTA ', '')}
@@ -204,52 +224,63 @@ export default function Inicio({ setApartadoActivo, onVerFicha }) {
                 </div>
 
                 {/* Fotografía de la Máquina en Entorno de Iluminación Neutra */}
-                <div className="w-full bg-navy/60 p-6 relative border border-white/10 flex items-center justify-center min-h-[280px]">
+                <div className="w-full bg-navy/60 p-6 relative border border-white/10 flex items-center justify-center min-h-[260px] sm:min-h-[280px]">
                   <img
                     key={modeloHeroActivo.id}
                     src={modeloHeroActivo.imagen}
                     alt={modeloHeroActivo.nombre}
-                    className="max-h-64 w-auto object-contain relative z-10 filter drop-shadow-lg animate-in fade-in duration-200"
+                    className="max-h-60 sm:max-h-64 w-auto object-contain relative z-10 animate-in fade-in duration-200"
                   />
                 </div>
 
                 {/* Ficha Técnica Rápida en Tabla de Alta Densidad */}
                 <div className="mt-4 pt-3 border-t border-white/10">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-xs font-condensed">
-                    <div className="bg-white/5 p-2 border border-white/10">
-                      <span className="text-muted-dark block text-[10px] uppercase font-bold">PRESIÓN MÁX</span>
+                    <div className="bg-white/5 p-2.5 border border-white/10">
+                      <span className="text-slate-300 block text-[10px] uppercase font-bold">PRESIÓN MÁX</span>
                       <strong className="text-white text-sm">{modeloHeroActivo.presion}</strong>
                     </div>
-                    <div className="bg-white/5 p-2 border border-white/10">
-                      <span className="text-muted-dark block text-[10px] uppercase font-bold">CAUDAL</span>
+                    <div className="bg-white/5 p-2.5 border border-white/10">
+                      <span className="text-slate-300 block text-[10px] uppercase font-bold">CAUDAL</span>
                       <strong className="text-white text-sm">{modeloHeroActivo.caudal}</strong>
                     </div>
-                    <div className="bg-white/5 p-2 border border-white/10">
-                      <span className="text-muted-dark block text-[10px] uppercase font-bold">MOTOR</span>
+                    <div className="bg-white/5 p-2.5 border border-white/10">
+                      <span className="text-slate-300 block text-[10px] uppercase font-bold">MOTOR</span>
                       <strong className="text-white text-sm">{modeloHeroActivo.motor.split('(')[0]}</strong>
                     </div>
-                    <div className="bg-white/5 p-2 border border-white/10">
-                      <span className="text-muted-dark block text-[10px] uppercase font-bold">BOQUILLA</span>
+                    <div className="bg-white/5 p-2.5 border border-white/10">
+                      <span className="text-slate-300 block text-[10px] uppercase font-bold">BOQUILLA</span>
                       <strong className="text-white text-sm">{modeloHeroActivo.boquilla}</strong>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2">
                     <button
                       type="button"
                       onClick={handleVerFichaDesdeHero}
-                      className="px-4 py-2 border border-white/20 hover:border-white text-white font-condensed font-bold text-xs uppercase cursor-pointer transition-colors"
+                      className="px-4 py-2 min-h-[44px] border border-white/25 hover:border-white text-white font-condensed font-bold text-xs uppercase cursor-pointer transition-colors flex items-center justify-center"
                     >
                       VER FICHA TÉCNICA
                     </button>
-                    <button
-                      type="button"
-                      onClick={handleAgregarHeroACotizar}
-                      className="btn-primary py-2 px-4 text-xs flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Plus className="w-4 h-4" />
-                      <span>+ COTIZAR ESTE EQUIPO</span>
-                    </button>
+                    {featureFlags.carritoCotizacion ? (
+                      <button
+                        type="button"
+                        onClick={handleAgregarHeroACotizar}
+                        className="btn-primary py-2 px-4 text-xs flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
+                      >
+                        <Plus className="w-4 h-4" />
+                        <span>+ COTIZAR ESTE EQUIPO</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleCotizarDirecto(modeloHeroActivo.nombre)}
+                        className="btn-primary py-2 px-4 text-xs flex items-center justify-center gap-1.5 cursor-pointer min-h-[44px]"
+                      >
+                        <span>COTIZAR ESTE EQUIPO</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -329,15 +360,17 @@ export default function Inicio({ setApartadoActivo, onVerFicha }) {
         </div>
       </section>
 
-      {/* 3. CALCULADORA TÉCNICA Y SELECTOR DE BOQUILLAS RAC X */}
-      <section className="py-14 bg-panel border-y border-line">
-        <div className="max-w-[1240px] mx-auto px-4 lg:px-8">
-          <CalculadoraBoquillas
-            onSeleccionarMaquina={onVerFicha}
-            setApartadoActivo={setApartadoActivo}
-          />
-        </div>
-      </section>
+      {/* 3. CALCULADORA TÉCNICA (Activable según featureFlags para Fase 2) */}
+      {featureFlags.calculadoraBoquillas && (
+        <section className="py-14 bg-panel border-y border-line">
+          <div className="max-w-[1240px] mx-auto px-4 lg:px-8">
+            <CalculadoraBoquillas
+              onSeleccionarMaquina={onVerFicha}
+              setApartadoActivo={setApartadoActivo}
+            />
+          </div>
+        </section>
+      )}
 
       {/* 4. EQUIPOS DESTACADOS DEL CATÁLOGO */}
       <section className="py-14 lg:py-20 max-w-[1240px] mx-auto px-4 lg:px-8">
@@ -423,14 +456,24 @@ export default function Inicio({ setApartadoActivo, onVerFicha }) {
                   <span>FICHA TÉCNICA</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleAgregarACotizar(m)}
-                  className="btn-primary py-2 px-4 text-xs inline-flex items-center gap-1.5 cursor-pointer min-h-[44px]"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>+ COTIZAR</span>
-                </button>
+                {featureFlags.carritoCotizacion ? (
+                  <button
+                    type="button"
+                    onClick={() => handleAgregarACotizar(m)}
+                    className="btn-primary py-2 px-4 text-xs inline-flex items-center gap-1.5 cursor-pointer min-h-[44px]"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>+ COTIZAR</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleCotizarDirecto(m.nombre)}
+                    className="btn-primary py-2 px-4 text-xs inline-flex items-center gap-1.5 cursor-pointer min-h-[44px]"
+                  >
+                    <span>SOLICITAR COTIZACIÓN</span>
+                  </button>
+                )}
               </div>
             </div>
           ))}
