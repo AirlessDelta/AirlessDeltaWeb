@@ -25,26 +25,16 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
 
   // Sectores principales para el selector editorial (cada uno con su fotografía real única)
   const sectoresPrincipales = [
-    deltaData.camposBeneficiados.find((c) => c.id === 'vigas-metal'),
-    deltaData.camposBeneficiados.find((c) => c.id === 'drywall-tablaroca'),
-    deltaData.camposBeneficiados.find((c) => c.id === 'techos-impermeables'),
-    deltaData.camposBeneficiados.find((c) => c.id === 'senializacion-vial'),
+    deltaData.camposBeneficiados.find((c) => c.id === 'residencial'),
+    deltaData.camposBeneficiados.find((c) => c.id === 'metalmecanica'),
+    deltaData.camposBeneficiados.find((c) => c.id === 'construccion-pesada'),
+    deltaData.camposBeneficiados.find((c) => c.id === 'vial-municipal'),
   ].filter(Boolean);
 
   const [sectorActivo, setSectorActivo] = useState(sectoresPrincipales[0]);
 
   // Modelos destacados en el escaparate del Hero (alineados 1:1 con deltaData.js)
   const modelosHero = [
-    {
-      id: "1095-xp",
-      nombre: "DELTA ULTRA 1095 XP",
-      subtitulo: "Alto Caudal · Doble Manguera",
-      presion: "3250 PSI",
-      caudal: "4.8 L/min",
-      motor: "Brushless 110V (3000W)",
-      boquilla: '0.037"',
-      imagen: "/img/maquinas/1095-xp.png",
-    },
     {
       id: "395-xr",
       nombre: "DELTA ULTRA MAX II 395 XR",
@@ -56,13 +46,23 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
       imagen: "/img/maquinas/395-xr.png",
     },
     {
+      id: "1095-xp",
+      nombre: "DELTA ULTRA 1095 XP",
+      subtitulo: "Alto Caudal · Doble Manguera",
+      presion: "3250 PSI",
+      caudal: "4.8 L/min",
+      motor: "Brushless 110V (3000W)",
+      boquilla: '0.037"',
+      imagen: "/img/maquinas/1095-xp.png",
+    },
+    {
       id: "mark-v",
       nombre: "DELTA ULTRA MARK V",
       subtitulo: "Masilla & Epóxicos Densos",
       presion: "3300 PSI",
       caudal: "6.0 L/min",
       motor: "Brushless 220V (4000W)",
-      boquilla: '0.039"',
+      boquilla: '0.047"',
       imagen: "/img/maquinas/mark-v.png",
     },
     {
@@ -114,16 +114,12 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
             
             {/* Columna Izquierda: Propuesta técnica directa sin cajas KPI artificiales */}
             <div>
-              <p className="font-condensed font-bold text-xs uppercase tracking-[0.16em] text-blue-light mb-3">
-                GRUPO PARTES · DISTRIBUIDOR OFICIAL DELTA EN EL SALVADOR
-              </p>
-
               <h1 className="font-condensed font-bold text-[34px] leading-[1.08] sm:text-[48px] lg:text-[58px] uppercase tracking-tight text-white mb-5">
-                SISTEMAS DE PULVERIZACIÓN AIRLESS Y ALTA PRESIÓN
+                SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS
               </h1>
 
               <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-7">
-                Equipos industriales con motores Brushless y Honda a gasolina hasta 3300 PSI. Mayor rendimiento por jornada, cero niebla suspendida y respaldo local de repuestos en Lourdes Colón.
+                Especialista en brindar soluciones integrales para proyectos de recubrimiento, ofreciendo asesoría personalizada, visitas técnicas de campo, capacitaciones especializadas y servicios de mantenimiento y reparación de equipos Airless Delta.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -132,36 +128,21 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                   onClick={() => setApartadoActivo('maquinaria')}
                   className="btn-primary text-center py-3 px-6 text-sm sm:text-base tracking-wider min-h-[48px]"
                 >
-                  CATÁLOGO DE MAQUINARIA (13 EQUIPOS)
+                  CATÁLOGO DE MAQUINARIA
                 </button>
-                {featureFlags.carritoCotizacion ? (
-                  <button
-                    type="button"
-                    onClick={abrirCarrito}
-                    className="px-5 py-3 border border-white/30 hover:border-white text-white font-condensed font-bold text-sm sm:text-base tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
-                  >
-                    <ShoppingBag className="w-4 h-4 text-blue-light" />
-                    <span>LISTA DE COTIZACIÓN ({totalItems})</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setApartadoActivo('contacto')}
-                    className="px-5 py-3 border border-white/30 hover:border-white text-white font-condensed font-bold text-sm sm:text-base tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
-                  >
-                    <span>SOLICITAR ASESORÍA</span>
-                    <ArrowRight className="w-4 h-4 text-blue-light" />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setApartadoActivo('contacto')}
+                  className="px-5 py-3 border border-white/30 hover:border-white text-white font-condensed font-bold text-sm sm:text-base tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer min-h-[48px]"
+                >
+                  <span>SOLICITAR ASESORÍA</span>
+                  <ArrowRight className="w-4 h-4 text-blue-light" />
+                </button>
               </div>
 
               {/* Línea editorial de especificaciones (sin 4 cajas KPI tipo dashboard) */}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 mt-7 border-t border-white/15 font-barlow text-sm text-slate-300">
-                <span><strong className="font-condensed text-white uppercase tracking-wide">Hasta 8.3 L/min</strong> caudal</span>
-                <span className="text-white/25">·</span>
-                <span><strong className="font-condensed text-white uppercase tracking-wide">3300 PSI</strong> presión máx.</span>
-                <span className="text-white/25">·</span>
-                <span><strong className="font-condensed text-white uppercase tracking-wide">Stock OEM</strong> en El Salvador</span>
+                <span><strong className="font-condensed text-white uppercase tracking-wide">El Salvador</strong> centro de distribución a nivel Centroamérica</span>
               </div>
             </div>
 
@@ -290,7 +271,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                       0{idx + 1} · {sector.equipoRecomendado.split('/')[0].trim()}
                     </span>
                     <span className="font-condensed font-bold text-xl uppercase leading-tight block">
-                      {sector.titulo}
+                      {sector.tituloCorto}
                     </span>
                   </div>
                   <ArrowRight className={`w-4 h-4 flex-shrink-0 ${activo ? 'text-white' : 'text-muted'}`} />
@@ -322,7 +303,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                     {sectorActivo.ventajas.map((v, i) => (
                       <li key={i} className="font-barlow text-sm text-navy flex items-start gap-2">
                         <Check className="w-4 h-4 text-blue flex-shrink-0 mt-0.5" />
-                        <span>{v}</span>
+                        <span><strong>{v.titulo}:</strong> {v.detalle}</span>
                       </li>
                     ))}
                   </ul>

@@ -88,7 +88,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
                 {maquina.subtitulo}
               </h4>
               <p className="font-barlow text-xs text-muted mb-3">
-                Línea distribuida y respaldada en El Salvador con garantía oficial de Grupo Partes.
+                Línea distribuida y respaldada por Grupo Partes, El Salvador.
               </p>
               <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-xs font-condensed font-bold text-blue uppercase bg-white px-3 py-1.5 border border-line">
                 <span>CAUDAL: {maquina.caudal}</span>
@@ -135,8 +135,12 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
                 <span className="font-condensed font-bold text-sm text-navy leading-tight mt-1">{maquina.peso}</span>
               </div>
               <div className="p-3 bg-panel border border-line min-w-0 flex flex-col justify-between">
-                <span className="font-condensed text-[11px] uppercase text-muted block font-bold tracking-wider">CHASIS / ESTILO</span>
-                <span className="font-condensed font-bold text-sm text-navy leading-tight mt-1">{maquina.estilo}</span>
+                <span className="font-condensed text-[11px] uppercase text-muted block font-bold tracking-wider">
+                  {maquina.maxManguera ? 'MÁXIMO MANGUERA' : 'CHASIS / ESTILO'}
+                </span>
+                <span className="font-condensed font-bold text-sm text-navy leading-tight mt-1">
+                  {maquina.maxManguera || maquina.estilo}
+                </span>
               </div>
               <div className="p-3 bg-panel border border-line min-w-0 flex flex-col justify-between">
                 <span className="font-condensed text-[11px] uppercase text-muted block font-bold tracking-wider">RESISTENCIA & USO</span>
