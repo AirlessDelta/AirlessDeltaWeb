@@ -32,15 +32,15 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('animate-pulse');
   });
 
-  it('renderiza ModuloEnConstruccion con entregables de Fase 2 y botones accesibles', () => {
+  it('renderiza el módulo en desarrollo con sus entregables y acciones', () => {
     const html = renderToString(
       <ModuloEnConstruccion
-        modulo={featureFlags.modulosEnDesarrollo.repuestos}
+        modulo={featureFlags.modulosEnDesarrollo.accesorios}
         setApartadoActivo={() => {}}
       />
     );
-    expect(html).toContain('REPUESTOS OEM &amp; DESPIECES');
-    expect(html).toContain('FASE 2');
+    expect(html).toContain('ACCESORIOS ORIGINALES AIRLESS');
+    expect(html).not.toContain('FASE 2');
     expect(html).toContain('VOLVER AL CATÁLOGO DE MAQUINARIA');
   });
 
@@ -69,10 +69,18 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
         <Inicio setApartadoActivo={() => {}} onVerFicha={() => {}} />
       </CartProvider>
     );
-    expect(html).toContain('SISTEMAS DE PULVERIZACIÓN AIRLESS Y ALTA PRESIÓN');
+    expect(html).toContain('SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS');
     expect(html).toContain('SERIE PROFESIONAL 2027');
     expect(html).toContain('DELTA ULTRA 1095 XP');
     expect(html).toContain('MÁQUINAS PULVERIZADORAS DESTACADAS');
+    const sectores = [
+      'Sector Residencial',
+      'Sector Comercial e Institucional',
+      'Sector Metalmecánica y Estructuras',
+      'Sector Madero / Ebanistería',
+    ].map((nombre) => html.indexOf(nombre));
+    expect(sectores.every((index) => index >= 0)).toBe(true);
+    expect(sectores).toEqual([...sectores].sort((a, b) => a - b));
   });
 
   it('renderiza Maquinaria con filtros y barra de búsqueda completa', () => {
@@ -83,6 +91,9 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     );
     expect(html).toContain('CATÁLOGO DE MAQUINARIA INDUSTRIAL');
     expect(html).toContain('Buscar por modelo');
+    expect(html).toContain('GH 933');
+    expect(html).toContain('KING 74:1');
+    expect(html).toContain('Solicite al asesor la ficha técnica');
   });
 });
 

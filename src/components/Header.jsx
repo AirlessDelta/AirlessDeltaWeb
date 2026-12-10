@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
-import { featureFlags, esModuloEnDesarrollo } from '../config/featureFlags';
+import { featureFlags } from '../config/featureFlags';
 
 /**
  * Cabecera Sticky con navegación Hallmark:
@@ -40,31 +40,22 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
     <header className="sticky top-0 z-40 bg-white border-b border-line-soft shadow-sm">
       <div className="max-w-[1240px] mx-auto px-4 lg:px-6 xl:px-8 h-20 flex items-center justify-between gap-2 xl:gap-4 flex-nowrap">
         
-        {/* Logo DELTA + GRUPO PARTES */}
+        {/* Logotipo horizontal DELTA */}
         <button
           type="button"
           onClick={() => handleNavClick('inicio')}
-          className="flex items-center gap-2 xl:gap-3 group text-left cursor-pointer outline-none focus:outline-none select-none flex-shrink-0"
+          className="flex items-center gap-2 group text-left cursor-pointer outline-none focus:outline-none select-none flex-shrink-0"
           style={{ outline: 'none', boxShadow: 'none' }}
+          aria-label="DELTA Industrial Spray Machine · El Salvador"
         >
-          <div className="w-10 h-10 xl:w-11 xl:h-11 bg-blue rounded-circle flex items-center justify-center text-white flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-            <svg
-              viewBox="0 0 24 24"
-              className="w-5 h-5 xl:w-6 xl:h-6 fill-current"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <polygon points="12,3 22,20 2,20" fill="white" />
-              <polygon points="12,9 18,18 6,18" fill="#1E40AF" />
-            </svg>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-condensed font-bold text-[22px] lg:text-[24px] xl:text-[26px] tracking-wider leading-none text-navy group-hover:text-blue transition-colors">
-              DELTA
-            </span>
-            <span className="font-condensed text-[9px] xl:text-[10px] font-bold tracking-[0.16em] uppercase text-muted leading-tight">
-              SPRAY MACHINES · EL SALVADOR
-            </span>
-          </div>
+          <img
+            src="/img/logo-delta-horizontal.png"
+            alt="DELTA Industrial Spray Machine"
+            className="h-[38px] w-auto sm:h-[46px] xl:h-[52px] object-contain flex-shrink-0 group-hover:scale-[1.02] transition-transform"
+          />
+          <span className="font-condensed text-[9px] font-bold tracking-[0.14em] uppercase text-muted leading-tight whitespace-nowrap">
+            EL SALVADOR
+          </span>
         </button>
 
         {/* Desktop Nav - Apartados (Espaciado milimétrico para 0 desbordes en laptops) */}
@@ -160,7 +151,6 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
             </span>
             {deltaData.apartados.map((item, index) => {
               const isActive = apartadoActivo === item.id;
-              const enDesarrollo = esModuloEnDesarrollo(item.id);
               return (
                 <button
                   key={item.id}
@@ -172,11 +162,6 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
                 >
                   <span className="flex items-center gap-2.5">
                     <span>{item.label}</span>
-                    {enDesarrollo && (
-                      <span className="text-[10px] font-condensed font-bold uppercase tracking-wider px-2 py-0.5 bg-white/10 text-slate-300 border border-white/15">
-                        Fase 2
-                      </span>
-                    )}
                   </span>
                   <span className="text-xs font-normal text-muted-dark font-barlow">
                     0{index + 1}

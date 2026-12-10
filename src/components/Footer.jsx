@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
-import { esModuloEnDesarrollo } from '../config/featureFlags';
 
 export default function Footer({ setApartadoActivo }) {
   const { empresa } = deltaData;
@@ -21,27 +20,17 @@ export default function Footer({ setApartadoActivo }) {
       <div className="max-w-[1240px] mx-auto px-4 lg:px-10 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
           
-          {/* Col 1: DELTA & GRUPO PARTES */}
+          {/* Col 1: Marca y distribuidor */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-blue rounded-circle flex items-center justify-center text-white flex-shrink-0">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5 fill-current"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <polygon points="12,3 22,20 2,20" fill="white" />
-                  <polygon points="12,9 18,18 6,18" fill="#1E40AF" />
-                </svg>
-              </div>
-              <div>
-                <span className="font-condensed font-bold text-3xl tracking-wider text-white block leading-none">
-                  DELTA
-                </span>
-                <span className="font-condensed text-[10px] tracking-widest text-slate-400 uppercase">
-                  GRUPO PARTES EL SALVADOR
-                </span>
-              </div>
+              <img
+                src="/img/logo-delta-horizontal.png"
+                alt="DELTA Industrial Spray Machine"
+                className="h-10 w-auto object-contain flex-shrink-0 brightness-0 invert"
+              />
+              <span className="font-condensed text-[10px] tracking-widest text-slate-400 uppercase">
+                GRUPO PARTES · EL SALVADOR
+              </span>
             </div>
             <p className="font-barlow text-sm text-slate-400 leading-relaxed mb-6">
               Maquinaria industrial para pulverización airless de alta presión. Distribución directa, repuestos originales y servicio técnico en El Salvador.
@@ -79,28 +68,18 @@ export default function Footer({ setApartadoActivo }) {
                 <button
                   type="button"
                   onClick={() => irApartado('accesorios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-2"
+                  className="hover:text-white transition-colors cursor-pointer text-left"
                 >
-                  <span>Pistolas, Boquillas y Mangueras</span>
-                  {esModuloEnDesarrollo('accesorios') && (
-                    <span className="text-[10px] font-condensed uppercase px-1.5 py-0.5 bg-white/10 text-slate-300">
-                      Fase 2
-                    </span>
-                  )}
+                  Pistolas, Boquillas y Mangueras
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => irApartado('repuestos')}
-                  className="hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-2"
+                  className="hover:text-white transition-colors cursor-pointer text-left"
                 >
-                  <span>Repuestos y Despieces de Fábrica</span>
-                  {esModuloEnDesarrollo('repuestos') && (
-                    <span className="text-[10px] font-condensed uppercase px-1.5 py-0.5 bg-white/10 text-slate-300">
-                      Fase 2
-                    </span>
-                  )}
+                  Repuestos y Despieces de Fábrica
                 </button>
               </li>
               <li>
@@ -116,14 +95,9 @@ export default function Footer({ setApartadoActivo }) {
                 <button
                   type="button"
                   onClick={() => irApartado('mantenimiento')}
-                  className="hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-2"
+                  className="hover:text-white transition-colors cursor-pointer text-left"
                 >
-                  <span>Mantenimiento y Garantía de Taller</span>
-                  {esModuloEnDesarrollo('mantenimiento') && (
-                    <span className="text-[10px] font-condensed uppercase px-1.5 py-0.5 bg-white/10 text-slate-300">
-                      Fase 2
-                    </span>
-                  )}
+                  Mantenimiento y Garantía de Taller
                 </button>
               </li>
             </ul>

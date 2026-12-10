@@ -6,6 +6,11 @@ const CartContext = createContext(null);
 const STORAGE_KEY = 'delta_cotizacion_cart_v1';
 const CLIENT_STORAGE_KEY = 'delta_cotizacion_cliente_v1';
 
+export function buildMachineWhatsAppQuoteUrl(machineName) {
+  const text = `Hola Grupo Partes El Salvador, deseo cotizar el equipo: ${machineName}.`;
+  return `https://wa.me/${deltaData.empresa.whatsappClean}?text=${encodeURIComponent(text)}`;
+}
+
 /**
  * Función pura para estructurar el mensaje de cotización para WhatsApp con sanitización anti-inyección
  */

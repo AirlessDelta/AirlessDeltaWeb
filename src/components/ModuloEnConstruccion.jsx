@@ -1,9 +1,9 @@
 import React from 'react';
-import { ArrowLeft, Check, Clock, Phone } from 'lucide-react';
+import { ArrowLeft, Check, Phone } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 
 /**
- * Vista sobria de módulo programado para Fase 2 (Hallmark UI + Meta Astryx).
+ * Vista sobria de módulo en desarrollo (Hallmark UI + Meta Astryx).
  * Mantiene transparencia de cronograma con el cliente sin clichés ni ruido visual.
  */
 export default function ModuloEnConstruccion({ modulo, setApartadoActivo }) {
@@ -14,11 +14,6 @@ export default function ModuloEnConstruccion({ modulo, setApartadoActivo }) {
       <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="bg-white border border-line p-6 sm:p-10">
           <div className="h-1 bg-navy w-14 mb-5" />
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-panel border border-line text-blue text-xs font-condensed font-bold uppercase tracking-wider mb-4">
-            <Clock className="w-3.5 h-3.5" />
-            <span>{modulo.etiquetaFase}</span>
-          </div>
 
           <h1 className="font-condensed font-bold text-3xl sm:text-4xl uppercase text-navy tracking-tight mb-3">
             {modulo.titulo}

@@ -26,9 +26,9 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
   // Sectores principales para el selector editorial (cada uno con su fotografía real única)
   const sectoresPrincipales = [
     deltaData.camposBeneficiados.find((c) => c.id === 'residencial'),
+    deltaData.camposBeneficiados.find((c) => c.id === 'comercial-institucional'),
     deltaData.camposBeneficiados.find((c) => c.id === 'metalmecanica'),
-    deltaData.camposBeneficiados.find((c) => c.id === 'construccion-pesada'),
-    deltaData.camposBeneficiados.find((c) => c.id === 'vial-municipal'),
+    deltaData.camposBeneficiados.find((c) => c.id === 'ebanisteria'),
   ].filter(Boolean);
 
   const [sectorActivo, setSectorActivo] = useState(sectoresPrincipales[0]);
@@ -38,7 +38,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
     {
       id: "395-xr",
       nombre: "DELTA ULTRA MAX II 395 XR",
-      subtitulo: "Portátil 20 kg · Uso Continuo",
+      subtitulo: "Portátil · 16.5 kg",
       presion: "3250 PSI",
       caudal: "2.0 L/min",
       motor: "Brushless 220V (1500W)",
@@ -60,7 +60,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
       nombre: "DELTA ULTRA MARK V",
       subtitulo: "Masilla & Epóxicos Densos",
       presion: "3300 PSI",
-      caudal: "6.0 L/min",
+      caudal: "6.3 L/min",
       motor: "Brushless 220V (4000W)",
       boquilla: '0.047"',
       imagen: "/img/maquinas/mark-v.png",
@@ -68,10 +68,10 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
     {
       id: "gmax-7900",
       nombre: "DELTA GMAX II 7900",
-      subtitulo: "Motor Honda GX200 · Autonomía Total",
+      subtitulo: "Gasolina HONDA · 6.5 HP",
       presion: "3300 PSI",
-      caudal: "8.3 L/min",
-      motor: "Gasolina Honda 6.5 HP",
+      caudal: "8.7 L/min",
+      motor: "HONDA 6.5 HP",
       boquilla: '0.047"',
       imagen: "/img/maquinas/gmax-7900.png",
     },
@@ -326,7 +326,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
         </div>
       </section>
 
-      {/* 3. CALCULADORA TÉCNICA (Activable según featureFlags para Fase 2) */}
+      {/* 3. CALCULADORA TÉCNICA */}
       {featureFlags.calculadoraBoquillas && (
         <section className="py-14 bg-panel border-y border-line">
           <div className="max-w-[1240px] mx-auto px-4 lg:px-8">

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Check, Phone, Plus } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
-import { useCart } from '../context/CartContext';
+import { buildMachineWhatsAppQuoteUrl, useCart } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
 
 /**
@@ -243,7 +243,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
             )}
 
             <a
-              href={`https://wa.me/${deltaData.empresa.whatsappClean}?text=Hola%20Grupo%20Partes,%20deseo%20cotizar%20el%20equipo%20${encodeURIComponent(maquina.nombre)}`}
+              href={buildMachineWhatsAppQuoteUrl(maquina.nombre)}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-navy hover:bg-navy-deep text-white border border-navy font-condensed font-bold text-xs uppercase tracking-wider transition-colors min-h-[44px] select-none"
