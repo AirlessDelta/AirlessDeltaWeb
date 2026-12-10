@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { deltaData } from '../data/deltaData';
+import { buildMachineWhatsAppQuoteUrl } from '../context/CartContext';
 
 describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
   it('contiene la información oficial de la empresa Grupo Partes El Salvador', () => {
@@ -42,6 +45,38 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     });
   });
 
+  it('mantiene el orden solicitado en el hero y el catálogo, con ficha 2027 correcta', () => {
+    const nombres = deltaData.maquinas.map((m) => m.nombre);
+    expect(nombres.slice(0, 6)).toEqual([
+      'DELTA ULTRA MAX II 395 XR',
+      'DELTA ULTRA 1095 XP',
+      'DELTA ULTRA MARK V',
+      'DELTA GMAX II 7900',
+      'DELTA ULTRA MAX II 495 XR',
+      'DELTA ULTRA MARK X',
+    ]);
+
+    const maquina = (id) => deltaData.maquinas.find((m) => m.id === id);
+    expect(maquina('395-xr')).toMatchObject({
+      motor: 'Brushless 220V (Controlador Electrónico)',
+      potencia: '1.5 kW (1,500 W)',
+      caudal: '2.0 Litros / Minuto',
+      peso: '16.5 kg',
+    });
+    expect(maquina('495-xr')).toMatchObject({
+      motor: 'Brushless 110V (Controlador Electrónico)',
+      potencia: '2300 W',
+      caudal: '2.2 Litros / Minuto',
+      peso: '17 kg',
+    });
+    expect(maquina('gmax-7900')).toMatchObject({
+      motor: 'HONDA 6.5 HP (Gasolina)',
+      potencia: '6.5 HP',
+      caudal: '8.7 Litros / Minuto',
+      peso: '69 kg',
+    });
+  });
+
   it('incluye modelos emblemáticos de los PDFs (395 XR, Mark V, GMAX 7900, H20, DT-311, DT-5500)', () => {
     const nombres = deltaData.maquinas.map((m) => m.nombre);
     expect(nombres).toContain('DELTA ULTRA MAX II 395 XR');
@@ -56,6 +91,29 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     expect(nombres).toContain('DELTA DT-5500');
   });
 
+  it('incluye los modelos de tráfico, mortero y concreto solicitados', () => {
+    const nombres = deltaData.maquinas.map((m) => m.nombre);
+    [
+      'DELTA H20-1',
+      'DELTA H20-4',
+      'DELTA DT-311',
+      'DELTA DT-511',
+      'DELTA DT-711',
+      'DELTA DT-5500',
+      'DELTA DT-7500',
+    ].forEach((nombre) => expect(nombres).toContain(nombre));
+  });
+
+  it('incluye los equipos Industrial / Naval con especificaciones bajo consulta', () => {
+    expect(deltaData.categoriasMaquinaria.map((categoria) => categoria.id)).toContain(
+      'industrial-naval'
+    );
+    expect(deltaData.equiposEspeciales.map((equipo) => equipo.nombre)).toEqual([
+      'GH 933',
+      'KING 74:1',
+    ]);
+  });
+
   it('contiene el cronograma de mantenimiento oficial en 4 fases', () => {
     expect(deltaData.mantenimientoCronograma).toHaveLength(4);
     const frecuencias = deltaData.mantenimientoCronograma.map((f) => f.frecuencia);
@@ -68,12 +126,17 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
   it('contiene los 6 campos beneficiados de la industria', () => {
     expect(deltaData.camposBeneficiados).toHaveLength(6);
     const ids = deltaData.camposBeneficiados.map((c) => c.id);
-    expect(ids).toContain('vigas-metal');
-    expect(ids).toContain('drywall-tablaroca');
-    expect(ids).toContain('muebles-madera');
-    expect(ids).toContain('parques-industriales');
-    expect(ids).toContain('techos-impermeables');
-    expect(ids).toContain('senializacion-vial');
+    expect(ids.slice(0, 4)).toEqual([
+      'residencial',
+      'comercial-institucional',
+      'metalmecanica',
+      'ebanisteria',
+    ]);
+    deltaData.camposBeneficiados.slice(0, 4).forEach((sector) => {
+      expect(existsSync(resolve('public', sector.imagen.slice(1)))).toBe(true);
+    });
+    expect(ids).toContain('construccion-pesada');
+    expect(ids).toContain('vial-municipal');
   });
 
   it('asigna imágenes reales extraídas de los PDFs a todas las entidades', () => {
@@ -102,7 +165,15 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     // Campos beneficiados
     deltaData.camposBeneficiados.forEach((c) => {
       expect(c.imagen).toBeTruthy();
-      expect(c.imagen).toContain('/img/industrias/');
+      expect(c.imagen).toMatch(/^\/img\/industrias\//);
     });
+  });
+
+  it('genera enlaces de cotización WhatsApp con el número y modelo exactos', () => {
+    const url = new URL(buildMachineWhatsAppQuoteUrl('DELTA ULTRA MAX II 395 XR'));
+    expect(url.origin + url.pathname).toBe('https://wa.me/50370005512');
+    expect(url.searchParams.get('text')).toBe(
+      'Hola Grupo Partes El Salvador, deseo cotizar el equipo: DELTA ULTRA MAX II 395 XR.'
+    );
   });
 });

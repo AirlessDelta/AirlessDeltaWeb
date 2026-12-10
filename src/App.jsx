@@ -5,7 +5,7 @@ import ToastSnackbar from './components/ToastSnackbar';
 import ModalFichaTecnica from './components/ModalFichaTecnica';
 import ModalCarritoCotizacion from './components/ModalCarritoCotizacion';
 import ModuloEnConstruccion from './components/ModuloEnConstruccion';
-import { CartProvider } from './context/CartContext';
+import { CartProvider, buildMachineWhatsAppQuoteUrl } from './context/CartContext';
 import { featureFlags } from './config/featureFlags';
 
 import Inicio from './vistas/Inicio';
@@ -26,7 +26,6 @@ import Contacto from './vistas/Contacto';
 export default function App() {
   const [apartadoActivo, setApartadoActivo] = useState('inicio');
   const [maquinaModal, setMaquinaModal] = useState(null);
-  const [modeloPrecargado, setModeloPrecargado] = useState('');
   const [toast, setToast] = useState(null); // { mensaje, tipo }
 
   // Sincronización bidireccional con URL Hash (#maquinaria, #contacto, etc.)
@@ -61,11 +60,7 @@ export default function App() {
   };
 
   const handleCotizarModelo = (nombreModelo) => {
-    setModeloPrecargado(nombreModelo);
-    setApartadoActivo('contacto');
-    window.location.hash = 'contacto';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    mostrarToast(`Modelo ${nombreModelo} preseleccionado para cotizar.`, 'info');
+    window.open(buildMachineWhatsAppQuoteUrl(nombreModelo), '_blank', 'noopener,noreferrer');
   };
 
   const navegarApartado = (id) => {
@@ -115,7 +110,6 @@ export default function App() {
       case 'contacto':
         return (
           <Contacto
-            modeloPrecargado={modeloPrecargado}
             onMostrarToast={mostrarToast}
           />
         );

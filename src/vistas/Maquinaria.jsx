@@ -59,6 +59,13 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
     return coincideCategoria && coincideBusqueda;
   });
 
+  const equiposEspecialesFiltrados = deltaData.equiposEspeciales.filter((equipo) => {
+    const coincideCategoria =
+      categoriaSeleccionada === 'todas' || equipo.categoria === categoriaSeleccionada;
+    const coincideBusqueda = equipo.nombre.toLowerCase().includes(busqueda.toLowerCase().trim());
+    return coincideCategoria && coincideBusqueda;
+  });
+
   const handleLimpiarFiltros = () => {
     setCategoriaSeleccionada('todas');
     setBusqueda('');
@@ -165,8 +172,9 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
               {deltaData.categoriasMaquinaria.map((cat) => {
                 const count =
                   cat.id === 'todas'
-                    ? deltaData.maquinas.length
-                    : deltaData.maquinas.filter((m) => m.categoria === cat.id).length;
+                    ? deltaData.maquinas.length + deltaData.equiposEspeciales.length
+                    : deltaData.maquinas.filter((m) => m.categoria === cat.id).length +
+                      deltaData.equiposEspeciales.filter((m) => m.categoria === cat.id).length;
 
                 const isSelected = categoriaSeleccionada === cat.id;
 
@@ -203,7 +211,7 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
             <SkeletonCard />
             <SkeletonCard />
           </div>
-        ) : maquinasFiltradas.length === 0 ? (
+        ) : maquinasFiltradas.length === 0 && equiposEspecialesFiltrados.length === 0 ? (
           <div className="bg-white border-2 border-dashed border-line p-12 text-center text-muted max-w-lg mx-auto my-8">
             <div className="w-16 h-16 bg-panel border border-line rounded-circle flex items-center justify-center mx-auto mb-4 text-muted">
               <Search className="w-7 h-7" />
@@ -223,7 +231,7 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
               <span>RESTABLECER FILTROS</span>
             </button>
           </div>
-        ) : modoActual === 'grid' ? (
+        ) : maquinasFiltradas.length === 0 ? null : modoActual === 'grid' ? (
           /* Vista Cuadrícula: Tarjetas Industriales Impeccable */
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {maquinasFiltradas.map((m) => (
@@ -407,6 +415,51 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
               </tbody>
             </table>
           </div>
+        )}
+
+        {equiposEspecialesFiltrados.length > 0 && (
+          <section className="mt-10" aria-labelledby="equipos-especiales-titulo">
+            <div className="mb-5 border-b border-line pb-4">
+              <span className="font-condensed text-xs font-bold uppercase tracking-widest text-blue">
+                ESPECIALIDADES INDUSTRIALES
+              </span>
+              <h2
+                id="equipos-especiales-titulo"
+                className="font-condensed text-2xl font-bold uppercase text-navy"
+              >
+                INDUSTRIAL / NAVAL
+              </h2>
+              <p className="font-barlow text-sm text-muted mt-1">
+                Solicite al asesor la ficha técnica y disponibilidad de estos equipos.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {equiposEspecialesFiltrados.map((equipo) => (
+                <article
+                  key={equipo.id}
+                  className="bg-white border border-line p-5 flex items-center justify-between gap-4"
+                >
+                  <div>
+                    <h3 className="font-condensed text-xl font-bold uppercase text-navy">
+                      {equipo.nombre}
+                    </h3>
+                    <p className="font-barlow text-sm text-muted">
+                      Especificaciones y disponibilidad bajo consulta.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onCotizar ? onCotizar(equipo.nombre) : setApartadoActivo('contacto')
+                    }
+                    className="btn-primary shrink-0 px-4 py-2 text-xs"
+                  >
+                    COTIZAR
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Footer Banner de Asesoría Técnica */}

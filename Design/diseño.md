@@ -86,7 +86,7 @@ Header de 64 px con logo 38 px y botón de menú (área táctil 44 px). Todo en 
 - Logo en SVG o PNG con fondo transparente (versión horizontal y circular). El actual es una imagen circular de baja resolución.
 - Fotos: hero, maquinaria, accesorios, repuestos, historia, servicios.
 - Textos: historia (frase, 2 párrafos, 3 hitos), descripciones de servicios, lista real de distribuidores (nombre, ciudad, teléfono, coordenadas), datos de contacto y horario.
-- Catálogo: nombres y referencias de productos para las páginas internas (fase 2).
+- Catálogo: nombres y referencias de productos para las páginas internas.
 
 ## 9. Criterios de aceptación
 - La maqueta coincide con los tokens de esta guía a 1360 px y 390 px.
