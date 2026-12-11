@@ -20,9 +20,9 @@ export const deltaData = {
     { id: "maquinaria", label: "Maquinaria" },
     { id: "accesorios", label: "Accesorios" },
     { id: "repuestos", label: "Repuestos" },
-    { id: "aplicaciones", label: "Industrias" },
-    { id: "mantenimiento", label: "Mantenimiento" },
-    { id: "nosotros", label: "Nosotros" },
+    { id: "aplicaciones", label: "Tipo de Proyecto" },
+    { id: "mantenimiento", label: "Mantenimiento / Formación Técnica" },
+    { id: "nosotros", label: "Nosotros / Distribuir Delta" },
     { id: "contacto", label: "Contacto" },
   ],
 
@@ -618,8 +618,8 @@ export const deltaData = {
     {
       id: "residencial",
       imagen: "/img/industrias/sector-residencial-2027.jpeg",
-      titulo: "Proyectos Residenciales y Urbanizaciones",
-      tituloCorto: "Proyectos Residenciales y Urbanizaciones",
+      titulo: "Proyectos de Hogar, Apartamentos y Remodelación",
+      tituloCorto: "Sector Residencial",
       descripcion: "Exige equipos ágiles, fáciles de transportar y rápidos de limpiar para trabajar en viviendas habitadas, apartamentos y remodelaciones.",
       ventajas: [
         { titulo: "Ahorro de tiempo de hasta un 70%", detalle: "permite pintar una vivienda completa en 1 o 2 días en lugar de una semana con rodillo y brocha." },
@@ -631,8 +631,8 @@ export const deltaData = {
     {
       id: "comercial-institucional",
       imagen: "/img/industrias/sector-comercial-2027.jpeg",
-      titulo: "Locales Comerciales y Fachadas",
-      tituloCorto: "Locales Comerciales y Fachadas",
+      titulo: "Proyectos Comerciales, Edificios, Bodegas, Escuelas y Residenciales",
+      tituloCorto: "Sector Comercial e Institucional",
       descripcion: "Aquí el enfoque es rendimiento por metro cuadrado y alcance. Son obras grandes donde la máquina trabaja 8 horas seguidas, se usan mangueras largas (30 a 60 metros) o se conectan dos pintores a la vez.",
       ventajas: [
         { titulo: "Duplicación del avance diario", detalle: "al conectar 2 pistolas simultáneamente en un solo equipo, dos operarios avanzan el trabajo de una cuadrilla entera de pintores tradicionales." },
@@ -644,8 +644,8 @@ export const deltaData = {
     {
       id: "metalmecanica",
       imagen: "/img/industrias/sector-industrial-2027.jpeg",
-      titulo: "Estructuras Metálicas y Naves Industriales",
-      tituloCorto: "Estructuras Metálicas y Naves Industriales",
+      titulo: "Proyectos Estructurales de Metal, Talleres, Naves Industriales, Herrería Pesada y Proyecto Naval",
+      tituloCorto: "Sector Metalmecánica y Estructuras",
       descripcion: "Sistemas de alta presión fabricados con componentes endurecidos para aplicar anticorrosivos, epóxicos y poliuretanos sin taparse ni diluir en exceso la pintura.",
       ventajas: [
         { titulo: "Ahorro de solventes y pintura (15% - 30%)", detalle: "atomiza epóxicos y anticorrosivos espesos sin necesidad de diluirlos en exceso, evitando pérdida de propiedades y desperdicio en el aire." },
@@ -657,8 +657,8 @@ export const deltaData = {
     {
       id: "ebanisteria",
       imagen: "/img/industrias/sector-carpinteria-2027.jpeg",
-      titulo: "Carpintería y Talleres de Madera",
-      tituloCorto: "Carpintería y Talleres de Madera",
+      titulo: "Fábricas de Muebles, Puertas y Estructura Madera",
+      tituloCorto: "Sector Carpintero y Ebanistería",
       descripcion: "Equipos de precisión creados para carpinterías y fábricas de muebles que exigen acabados finos con lacas y barnices, reduciendo al mínimo la nube de pintura.",
       ventajas: [
         { titulo: "Ahorro de lacas y barnices costosos", detalle: "reduce drásticamente la nube de pulverización (overspray) en comparación con pistolas convencionales de compresor." },

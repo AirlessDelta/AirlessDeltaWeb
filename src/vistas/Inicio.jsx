@@ -128,8 +128,11 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                 SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS
               </h1>
 
+              <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-4">
+                Somos especialistas en tecnología de pulverización Airless y soluciones para proyectos de recubrimiento. Conocemos las exigencias de cada aplicación y las características de los materiales para recomendar el equipo adecuado, optimizar los procesos y garantizar un desempeño eficiente.
+              </p>
               <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-7">
-                Especialista en brindar soluciones integrales para proyectos de recubrimiento, ofreciendo asesoría personalizada, visitas técnicas de campo, capacitaciones especializadas y servicios de mantenimiento y reparación de equipos Airless Delta.
+                Asesoría técnica personalizada, visitas de campo, capacitaciones y servicio especializado de mantenimiento y reparación, acompañamiento y respaldo técnico en cada etapa de tu proyecto, con formación técnica de operador y técnico airless.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -510,7 +513,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
               RESPALDO TÉCNICO Y DEMOSTRACIÓN EN BODEGA
             </h3>
             <p className="font-barlow text-sm text-muted leading-relaxed">
-              Incluye 1 mantenimiento preventivo gratuito al primer mes de compra y pruebas hidráulicas hasta 3300 PSI en Lourdes Colón, La Libertad.
+              Soporte técnico preventivo y reparación de equipos, demostración de equipos en bodega y formación técnica de operador y técnico airless.
             </p>
           </div>
           <button
