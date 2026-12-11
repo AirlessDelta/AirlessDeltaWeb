@@ -33,7 +33,7 @@ export default function Footer({ setApartadoActivo }) {
               </span>
             </div>
             <p className="font-barlow text-sm text-slate-400 leading-relaxed mb-6">
-              Maquinaria industrial para pulverización airless de alta presión. Distribución directa, repuestos originales y servicio técnico en El Salvador.
+              Conocemos las exigencias de cada aplicación y los materiales para recomendar el equipo adecuado y optimizar resultados.
             </p>
             <div className="inline-block border border-white/20 px-3 py-1 text-[11px] font-condensed font-bold uppercase tracking-wider text-slate-300">
               LÍNEA 2027 HOMOLOGADA
@@ -46,60 +46,17 @@ export default function Footer({ setApartadoActivo }) {
               APARTADOS DEL SITIO
             </h4>
             <ul className="space-y-2.5 font-barlow text-sm text-slate-300">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => irApartado('inicio')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Inicio y Comparativa Pascal
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => irApartado('maquinaria')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Catálogo de Maquinaria 2027
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => irApartado('accesorios')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Pistolas, Boquillas y Mangueras
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => irApartado('repuestos')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Repuestos y Despieces de Fábrica
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => irApartado('aplicaciones')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Campos Beneficiados e Industrias
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => irApartado('mantenimiento')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Mantenimiento y Garantía de Taller
-                </button>
-              </li>
+              {deltaData.apartados.map((apartado) => (
+                <li key={apartado.id}>
+                  <button
+                    type="button"
+                    onClick={() => irApartado(apartado.id)}
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {apartado.label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -109,15 +66,15 @@ export default function Footer({ setApartadoActivo }) {
               EQUIPOS DESTACADOS
             </h4>
             <ul className="space-y-2 font-barlow text-xs text-slate-400">
-              <li>DELTA ULTRA MAX II 395 XR (1500W Brushless)</li>
-              <li>DELTA ULTRA MAX II 495 XR (2300W Brushless)</li>
-              <li>DELTA ULTRA 1095 XP (3000W Caudal 4.8 L/m)</li>
-              <li>DELTA ULTRA MARK V (4000W para Masilla)</li>
-              <li>DELTA ULTRA MARK X (4500W Caudal 9.0 L/m)</li>
-              <li>DELTA GMAX II 7900 (Motor Honda 6.5 HP)</li>
-              <li>DELTA H20-1 & H20-4 (Señalización Vial)</li>
-              <li>DELTA DT-311 & DT-511 (Rociadoras Mortero)</li>
-              <li>DELTA DT-5500 (Bomba de Concreto Colado)</li>
+              <li>DELTA ULTRA MAX II 395 XR</li>
+              <li>DELTA ULTRA MAX II 495 XR</li>
+              <li>DELTA ULTRA 1095 XP</li>
+              <li>DELTA ULTRA MARK V</li>
+              <li>DELTA ULTRA MARK X</li>
+              <li>DELTA GMAX II 7900</li>
+              <li>DELTA H20-1 & H20-4</li>
+              <li>DELTA DT-311 & DT-511</li>
+              <li>DELTA DT-5500</li>
             </ul>
           </div>
 
@@ -149,7 +106,11 @@ export default function Footer({ setApartadoActivo }) {
                 <strong className="text-white block font-condensed uppercase tracking-wider text-xs">
                   Horario:
                 </strong>
-                {empresa.horario}
+                {empresa.horario.split(' | ').map((horario) => (
+                  <span key={horario} className="block">
+                    {horario}
+                  </span>
+                ))}
               </p>
             </div>
           </div>

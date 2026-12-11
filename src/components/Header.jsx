@@ -53,9 +53,6 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
             alt="DELTA Industrial Spray Machine"
             className="h-[38px] w-auto sm:h-[46px] xl:h-[52px] object-contain flex-shrink-0 group-hover:scale-[1.02] transition-transform"
           />
-          <span className="font-condensed text-[9px] font-bold tracking-[0.14em] uppercase text-muted leading-tight whitespace-nowrap">
-            EL SALVADOR
-          </span>
         </button>
 
         {/* Desktop Nav - Apartados (Espaciado milimétrico para 0 desbordes en laptops) */}
@@ -67,7 +64,7 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`font-condensed font-bold text-[12px] xl:text-[14px] tracking-[0.03em] uppercase py-2 px-1 xl:px-2 cursor-pointer transition-colors relative whitespace-nowrap outline-none focus:outline-none focus:ring-0 active:outline-none focus-visible:outline-none select-none border-0 ${
+                className={`font-condensed font-bold text-[12px] xl:text-[13px] tracking-[0.03em] uppercase py-2 px-1 xl:px-2 cursor-pointer transition-colors relative max-w-[112px] whitespace-normal text-center leading-tight outline-none focus:outline-none focus:ring-0 active:outline-none focus-visible:outline-none select-none border-0 ${
                   isActive
                     ? 'text-blue border-b-2 border-blue'
                     : 'text-navy hover:text-blue'

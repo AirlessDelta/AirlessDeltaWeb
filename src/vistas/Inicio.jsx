@@ -10,6 +10,7 @@ import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
 import CalculadoraBoquillas from '../components/CalculadoraBoquillas';
+import heroMaquinas from '../data/heroMaquinas.json';
 
 export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
   const { agregarItem, abrirCarrito, totalItems } = useCart();
@@ -33,51 +34,12 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
 
   const [sectorActivo, setSectorActivo] = useState(sectoresPrincipales[0]);
 
-  // Modelos destacados en el escaparate del Hero (alineados 1:1 con deltaData.js)
-  const modelosHero = [
-    {
-      id: "395-xr",
-      nombre: "DELTA ULTRA MAX II 395 XR",
-      subtitulo: "Portátil · 16.5 kg",
-      presion: "3250 PSI",
-      caudal: "2.0 L/min",
-      motor: "Brushless 220V (1500W)",
-      boquilla: '0.021"',
-      imagen: "/img/maquinas/395-xr.png",
-    },
-    {
-      id: "1095-xp",
-      nombre: "DELTA ULTRA 1095 XP",
-      subtitulo: "Alto Caudal · Doble Manguera",
-      presion: "3250 PSI",
-      caudal: "4.8 L/min",
-      motor: "Brushless 110V (3000W)",
-      boquilla: '0.037"',
-      imagen: "/img/maquinas/1095-xp.png",
-    },
-    {
-      id: "mark-v",
-      nombre: "DELTA ULTRA MARK V",
-      subtitulo: "Masilla & Epóxicos Densos",
-      presion: "3300 PSI",
-      caudal: "6.3 L/min",
-      motor: "Brushless 220V (4000W)",
-      boquilla: '0.047"',
-      imagen: "/img/maquinas/mark-v.png",
-    },
-    {
-      id: "gmax-7900",
-      nombre: "DELTA GMAX II 7900",
-      subtitulo: "Gasolina HONDA · 6.5 HP",
-      presion: "3300 PSI",
-      caudal: "8.7 L/min",
-      motor: "HONDA 6.5 HP",
-      boquilla: '0.047"',
-      imagen: "/img/maquinas/gmax-7900.png",
-    },
-  ];
-
-  const [modeloHeroActivo, setModeloHeroActivo] = useState(modelosHero[0]);
+  const modelosHero = heroMaquinas;
+  const modeloHeroInicial = modelosHero.find((modelo) => modelo.id === 'gmax-7900');
+  if (!modeloHeroInicial) {
+    throw new Error('No se encontró el modelo GMAX 7900 para el escaparate principal.');
+  }
+  const [modeloHeroActivo, setModeloHeroActivo] = useState(modeloHeroInicial);
 
   const handleAgregarHeroACotizar = () => {
     agregarItem({
@@ -103,23 +65,27 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
     <div className="bg-paper text-navy">
       
       {/* 1. HERO EDITORIAL INDUSTRIAL (Fondo arquitectónico real + Escaparate limpio de equipo) */}
-      <section className="relative bg-navy text-white pt-10 sm:pt-14 pb-12 lg:pb-16 border-b border-navy-card overflow-hidden">
+      <section className="relative bg-navy text-white pt-6 sm:pt-8 pb-4 lg:pb-6 border-b border-navy-card overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
-          style={{ backgroundImage: "url('/img/hero/hero-airless.png')" }}
+          style={{ backgroundImage: "url('/img/hero/hero-airless.webp')" }}
         />
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.95fr] gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.95fr] gap-8 lg:gap-12 items-start">
             
             {/* Columna Izquierda: Propuesta técnica directa sin cajas KPI artificiales */}
             <div>
-              <h1 className="font-condensed font-bold text-[34px] leading-[1.08] sm:text-[48px] lg:text-[58px] uppercase tracking-tight text-white mb-5">
+              <h1 className="font-condensed font-bold text-[34px] leading-[1.08] sm:text-[48px] lg:text-[58px] uppercase tracking-tight text-white mb-4">
                 SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS
               </h1>
 
-              <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-7">
-                Especialista en brindar soluciones integrales para proyectos de recubrimiento, ofreciendo asesoría personalizada, visitas técnicas de campo, capacitaciones especializadas y servicios de mantenimiento y reparación de equipos Airless Delta.
+              <p className="font-barlow text-sm sm:text-base leading-relaxed text-slate-200 max-w-xl mb-3">
+                Somos especialistas en tecnología de pulverización Airless y soluciones para proyectos de recubrimiento. Conocemos las exigencias de cada aplicación y las características de los materiales para recomendar el equipo adecuado, optimizar los procesos y garantizar un desempeño eficiente.
+              </p>
+
+              <p className="font-barlow text-xs sm:text-sm leading-relaxed text-slate-200 max-w-xl mb-3">
+                Asesoría técnica personalizada, visitas de campo, capacitaciones y servicios especializados de mantenimiento y reparación, acompañamiento y respaldo técnico en cada etapa de tu proyecto, con formación técnica de operador y técnico airless.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -141,44 +107,46 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
               </div>
 
               {/* Línea editorial de especificaciones (sin 4 cajas KPI tipo dashboard) */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6 mt-7 border-t border-white/15 font-barlow text-sm text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 mt-3 border-t border-white/15 font-barlow text-sm text-slate-300">
                 <span><strong className="font-condensed text-white uppercase tracking-wide">El Salvador</strong> centro de distribución a nivel Centroamérica</span>
               </div>
             </div>
 
             {/* Columna Derecha: Escaparate limpio de producto sobre fondo blanco */}
             <div className="bg-white text-navy border border-line">
-              <div className="p-4 sm:p-5 border-b border-line flex items-center justify-between gap-2 bg-paper">
-                <div>
+              <div className="h-[76px] sm:h-[72px] p-4 sm:px-5 border-b border-line flex items-center justify-between gap-2 bg-paper">
+                <div className="min-w-0 flex-1">
                   <span className="font-condensed font-bold text-[11px] uppercase tracking-wider text-blue block">
                     SERIE PROFESIONAL 2027
                   </span>
-                  <h2 className="font-condensed font-bold text-xl uppercase text-navy leading-tight">
+                  <h2 className="truncate font-condensed font-bold text-xl uppercase text-navy leading-tight">
                     {modeloHeroActivo.nombre}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={handleVerFichaDesdeHero}
-                  className="font-condensed font-bold text-xs uppercase text-blue hover:text-navy transition-colors cursor-pointer whitespace-nowrap min-h-[44px] flex items-center gap-1"
+                  className="font-condensed font-bold text-xs uppercase text-blue hover:text-navy transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] flex items-center gap-1"
                 >
                   <span>FICHA TÉCNICA</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="studio-stage p-5 flex items-center justify-center h-56 sm:h-64 border-b border-line">
-                <img
-                  key={modeloHeroActivo.id}
-                  src={modeloHeroActivo.imagen}
-                  alt={modeloHeroActivo.nombre}
-                  className="max-h-full max-w-full object-contain animate-in fade-in duration-200"
-                />
+              <div className="studio-stage p-4 flex items-center justify-center h-56 sm:h-64 border-b border-line">
+                <div className="h-48 w-48 shrink-0 sm:h-56 sm:w-56">
+                  <img
+                    key={modeloHeroActivo.id}
+                    src={modeloHeroActivo.imagen}
+                    alt={modeloHeroActivo.nombre}
+                    className="h-full w-full object-contain animate-in fade-in duration-200"
+                  />
+                </div>
               </div>
 
               {/* Especificaciones en una línea limpia + acción */}
-              <div className="px-4 sm:px-5 py-3.5 bg-white border-b border-line flex flex-wrap items-center justify-between gap-3">
-                <div className="font-barlow text-xs sm:text-sm text-muted flex flex-wrap items-center gap-x-3 gap-y-1">
+              <div className="grid h-[112px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 bg-white border-b border-line sm:h-[76px] sm:px-5">
+                <div className="min-w-0 font-barlow text-xs sm:text-sm text-muted flex flex-wrap items-center gap-x-3 gap-y-1">
                   <strong className="text-navy font-condensed text-sm">{modeloHeroActivo.presion}</strong>
                   <span>•</span>
                   <strong className="text-navy font-condensed text-sm">{modeloHeroActivo.caudal}</strong>
@@ -189,7 +157,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                   <button
                     type="button"
                     onClick={handleAgregarHeroACotizar}
-                    className="btn-primary py-2 px-4 text-xs min-h-[44px]"
+                    className="btn-primary shrink-0 whitespace-nowrap py-2 px-4 text-xs min-h-[44px]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>+ COTIZAR</span>
@@ -198,7 +166,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                   <button
                     type="button"
                     onClick={() => handleCotizarDirecto(modeloHeroActivo.nombre)}
-                    className="btn-primary py-2 px-4 text-xs min-h-[44px]"
+                    className="btn-primary shrink-0 whitespace-nowrap py-2 px-4 text-xs min-h-[44px]"
                   >
                     <span>COTIZAR EQUIPO</span>
                   </button>
@@ -268,10 +236,10 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                 >
                   <div>
                     <span className={`font-condensed text-xs font-bold uppercase tracking-wider block mb-1 ${activo ? 'text-blue-light' : 'text-muted'}`}>
-                      0{idx + 1} · {sector.equipoRecomendado.split('/')[0].trim()}
+                      0{idx + 1} - {sector.equipoRecomendado.split('/')[0].trim()}
                     </span>
                     <span className="font-condensed font-bold text-xl uppercase leading-tight block">
-                      {sector.tituloCorto}
+                      {activo ? sector.tituloActivo : sector.tituloCorto}
                     </span>
                   </div>
                   <ArrowRight className={`w-4 h-4 flex-shrink-0 ${activo ? 'text-white' : 'text-muted'}`} />
@@ -283,19 +251,19 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
           {/* Detalle del sector seleccionado a la derecha */}
           {sectorActivo && (
             <div className="flex flex-col justify-between">
-              <div className="h-56 sm:h-64 bg-panel overflow-hidden border-b border-line">
+              <div className="relative h-56 sm:h-64 bg-panel overflow-hidden border-b border-line">
                 <img
                   key={sectorActivo.id}
                   src={sectorActivo.imagen}
                   alt={sectorActivo.titulo}
                   className="w-full h-full object-cover"
                 />
+                <h3 className="absolute bottom-3 left-3 inline-block max-w-[95%] bg-white px-3 py-2 font-condensed font-bold text-xl uppercase leading-tight text-navy">
+                  {sectorActivo.titulo}
+                </h3>
               </div>
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-condensed font-bold text-2xl uppercase text-navy mb-2">
-                    {sectorActivo.titulo}
-                  </h3>
                   <p className="font-barlow text-sm text-muted leading-relaxed mb-5">
                     {sectorActivo.descripcion}
                   </p>
@@ -500,7 +468,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
               RESPALDO TÉCNICO Y DEMOSTRACIÓN EN BODEGA
             </h3>
             <p className="font-barlow text-sm text-muted leading-relaxed">
-              Incluye 1 mantenimiento preventivo gratuito al primer mes de compra y pruebas hidráulicas hasta 3300 PSI en Lourdes Colón, La Libertad.
+              Soporte técnico preventivo y reparación de equipos, demostración de equipos en bodega y formación técnica de operador y técnico airless.
             </p>
           </div>
           <button

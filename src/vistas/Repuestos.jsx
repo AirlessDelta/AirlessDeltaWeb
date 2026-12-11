@@ -43,7 +43,7 @@ export default function Repuestos({ setApartadoActivo }) {
                 <Phone className="w-4 h-4 text-emerald-400" />
                 <div className="flex flex-col text-left leading-tight">
                   <span>CONSULTAR EN WHATSAPP</span>
-                  <span className="text-[10px] font-barlow text-emerald-400 font-medium">+503 7000-5512</span>
+                  <span className="text-[10px] font-barlow text-emerald-400 font-medium">+503 6030 7155</span>
                 </div>
               </a>
             </div>

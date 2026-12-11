@@ -5,14 +5,14 @@ export const deltaData = {
     slogan: "El arte de la eficiencia: Tiempo · Producto · Costo · Versatilidad",
     fundacion: "Establecida en El Salvador desde 2010 como importadores directos de maquinaria industrial y repuestos.",
     telefonoFijo: "+503 2319-4425",
-    celularWhatsapp: "+503 7000-5512",
-    whatsappClean: "50370005512",
+    celularWhatsapp: "+503 6030 7155",
+    whatsappClean: "50360307155",
     email: "ventas@airlessdelta.com",
     direccion: "Pasatiempo Norte, Local C-4, Lourdes Colón, La Libertad, El Salvador",
     horario: "Lunes a Viernes: 8:00 AM - 5:30 PM | Sábado: 8:00 AM - 12:30 PM",
     beneficioGarantia: "1 Mantenimiento preventivo gratuito al mes de compra + Stock permanente de repuestos originales.",
     imagenBodega: "/img/empresa/bodega-salvador.jpg",
-    imagenHero: "/img/hero/hero-airless.png",
+    imagenHero: "/img/hero/hero-airless.webp",
   },
 
   apartados: [
@@ -20,9 +20,9 @@ export const deltaData = {
     { id: "maquinaria", label: "Maquinaria" },
     { id: "accesorios", label: "Accesorios" },
     { id: "repuestos", label: "Repuestos" },
-    { id: "aplicaciones", label: "Industrias" },
-    { id: "mantenimiento", label: "Mantenimiento" },
-    { id: "nosotros", label: "Nosotros" },
+    { id: "aplicaciones", label: "Tipo de proyectos" },
+    { id: "mantenimiento", label: "Mantenimiento / Formación técnica" },
+    { id: "nosotros", label: "Nosotros / Distribuir Delta" },
     { id: "contacto", label: "Contacto" },
   ],
 
@@ -68,7 +68,7 @@ export const deltaData = {
   maquinas: [
     {
       id: "395-xr",
-      imagen: "/img/maquinas/395-xr.png",
+      imagen: "/img/maquinas/395-xr.webp",
       nombre: "DELTA ULTRA MAX II 395 XR",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pintura Airless",
@@ -98,7 +98,7 @@ export const deltaData = {
     },
     {
       id: "1095-xp",
-      imagen: "/img/maquinas/1095-xp.png",
+      imagen: "/img/maquinas/1095-xp.webp",
       nombre: "DELTA ULTRA 1095 XP",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pintura Airless",
@@ -130,7 +130,7 @@ export const deltaData = {
     },
     {
       id: "mark-v",
-      imagen: "/img/maquinas/mark-v.png",
+      imagen: "/img/maquinas/mark-v.webp",
       nombre: "DELTA ULTRA MARK V",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pinturas epóxicas y pastas",
@@ -163,7 +163,7 @@ export const deltaData = {
     },
     {
       id: "gmax-7900",
-      imagen: "/img/maquinas/gmax-7900.png",
+      imagen: "/img/maquinas/gmax-7900.webp",
       nombre: "DELTA GMAX II 7900",
       categoria: "airless-gasolina",
       subtitulo: "Pulverizadora de pintura a gasolina Honda GX",
@@ -194,7 +194,7 @@ export const deltaData = {
     },
     {
       id: "495-xr",
-      imagen: "/img/maquinas/495-xr.png",
+      imagen: "/img/maquinas/495-xr.webp",
       nombre: "DELTA ULTRA MAX II 495 XR",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pintura Airless",
@@ -224,7 +224,7 @@ export const deltaData = {
     },
     {
       id: "mark-x",
-      imagen: "/img/maquinas/mark-x.png",
+      imagen: "/img/maquinas/mark-x.webp",
       nombre: "DELTA ULTRA MARK X",
       categoria: "airless-electrico",
       subtitulo: "El Titán Eléctrico para Masillas y Recubrimientos Extremos",
@@ -253,7 +253,7 @@ export const deltaData = {
     },
     {
       id: "h20-1",
-      imagen: "/img/maquinas/h20-1.png",
+      imagen: "/img/maquinas/h20-1.webp",
       nombre: "DELTA H20-1",
       categoria: "vial-trafico",
       subtitulo: "Máquina de Señalización y Pintura Tráfico (1 Línea)",
@@ -280,7 +280,7 @@ export const deltaData = {
     },
     {
       id: "h20-4",
-      imagen: "/img/maquinas/h20-4.png",
+      imagen: "/img/maquinas/h20-4.webp",
       nombre: "DELTA H20-4",
       categoria: "vial-trafico",
       subtitulo: "Sistema Vial Autopropulsado de Doble Pistola para Autopistas",
@@ -306,7 +306,7 @@ export const deltaData = {
     },
     {
       id: "dt-311",
-      imagen: "/img/maquinas/dt-311.png",
+      imagen: "/img/maquinas/dt-311.webp",
       nombre: "DELTA DT-311",
       categoria: "mortero-cemento",
       subtitulo: "Máquina Rociadora de Cemento Colado y Decoblock Industrial",
@@ -336,7 +336,7 @@ export const deltaData = {
     },
     {
       id: "dt-511",
-      imagen: "/img/maquinas/dt-511.png",
+      imagen: "/img/maquinas/dt-511.webp",
       nombre: "DELTA DT-511",
       categoria: "mortero-cemento",
       subtitulo: "Proyectora de Mortero de Mediana y Gran Envergadura",
@@ -365,7 +365,7 @@ export const deltaData = {
     },
     {
       id: "dt-711",
-      imagen: "/img/maquinas/dt-711.png",
+      imagen: "/img/maquinas/dt-711.webp",
       nombre: "DELTA DT-711",
       categoria: "mortero-cemento",
       subtitulo: "Proyectora Industrial de Mortero de Alta Capacidad",
@@ -394,7 +394,7 @@ export const deltaData = {
     },
     {
       id: "dt-5500",
-      imagen: "/img/maquinas/dt-5500.png",
+      imagen: "/img/maquinas/dt-5500.webp",
       nombre: "DELTA DT-5500",
       categoria: "bomba-concreto",
       subtitulo: "Bomba para Llenado de Columnas y Plafón de Cemento",
@@ -423,7 +423,7 @@ export const deltaData = {
     },
     {
       id: "dt-7500",
-      imagen: "/img/maquinas/dt-7500.png",
+      imagen: "/img/maquinas/dt-7500.webp",
       nombre: "DELTA DT-7500",
       categoria: "bomba-concreto",
       subtitulo: "Bomba Potenciada para Concreto y Relleno de Losas",
@@ -564,8 +564,9 @@ export const deltaData = {
     {
       id: "residencial",
       imagen: "/img/industrias/sector-residencial-2027.jpeg",
-      titulo: "Proyectos Residenciales y Urbanizaciones",
+      titulo: "Proyectos de hogar, apartamentos y remodelación",
       tituloCorto: "Proyectos Residenciales y Urbanizaciones",
+      tituloActivo: "Sector Residencial",
       descripcion: "Exige equipos ágiles, fáciles de transportar y rápidos de limpiar para trabajar en viviendas habitadas, apartamentos y remodelaciones.",
       ventajas: [
         { titulo: "Ahorro de tiempo de hasta un 70%", detalle: "permite pintar una vivienda completa en 1 o 2 días en lugar de una semana con rodillo y brocha." },
@@ -577,9 +578,9 @@ export const deltaData = {
     {
       id: "comercial-institucional",
       imagen: "/img/industrias/sector-comercial-2027.jpeg",
-      titulo: "Locales Comerciales y Fachadas",
-      tituloCorto: "Locales Comerciales y Fachadas",
+      titulo: "Proyectos comerciales, edificios, bodegas, escuelas y residenciales",
       tituloCorto: "Sector Comercial e Institucional",
+      tituloActivo: "Sector Comercial e Institucional",
       descripcion: "Aquí el enfoque es rendimiento por metro cuadrado y alcance. Son obras grandes donde la máquina trabaja 8 horas seguidas, se usan mangueras largas (30 a 60 metros) o se conectan dos pintores a la vez.",
       ventajas: [
         { titulo: "Duplicación del avance diario", detalle: "al conectar 2 pistolas simultáneamente en un solo equipo, dos operarios avanzan el trabajo de una cuadrilla entera de pintores tradicionales." },
@@ -591,9 +592,9 @@ export const deltaData = {
     {
       id: "metalmecanica",
       imagen: "/img/industrias/sector-industrial-2027.jpeg",
-      titulo: "Estructuras Metálicas y Naves Industriales",
-      tituloCorto: "Estructuras Metálicas y Naves Industriales",
+      titulo: "Proyectos estructurales de metal, talleres, naves industriales, herrería pesada y proyecto naval",
       tituloCorto: "Sector Metalmecánica y Estructuras",
+      tituloActivo: "Sector Metalmecánica y Estructuras",
       descripcion: "Sistemas de alta presión fabricados con componentes endurecidos para aplicar anticorrosivos, epóxicos y poliuretanos sin taparse ni diluir en exceso la pintura.",
       ventajas: [
         { titulo: "Ahorro de solventes y pintura (15% - 30%)", detalle: "atomiza epóxicos y anticorrosivos espesos sin necesidad de diluirlos en exceso, evitando pérdida de propiedades y desperdicio en el aire." },
@@ -605,8 +606,9 @@ export const deltaData = {
     {
       id: "ebanisteria",
       imagen: "/img/industrias/sector-carpinteria-2027.jpeg",
-      titulo: "Carpintería y Talleres de Madera",
+      titulo: "Fábricas de muebles, puertas y estructura madera",
       tituloCorto: "Carpintería y Talleres de Madera",
+      tituloActivo: "Sector Carpintero y Ebanistería",
       descripcion: "Equipos de precisión creados para carpinterías y fábricas de muebles que exigen acabados finos con lacas y barnices, reduciendo al mínimo la nube de pintura.",
       ventajas: [
         { titulo: "Ahorro de lacas y barnices costosos", detalle: "reduce drásticamente la nube de pulverización (overspray) en comparación con pistolas convencionales de compresor." },

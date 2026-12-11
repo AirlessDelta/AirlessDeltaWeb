@@ -61,7 +61,7 @@ Desarrollado en **React** con **Vite** y **Tailwind CSS**, con datos reales extr
 8. **Cotización & Contacto**:
    - Formulario de cotización con selector dinámico de los 13 modelos de maquinaria.
    - Validación nativa y feedback accesible `aria-live="polite"`.
-   - Botón de WhatsApp directo con texto prellenado (+503 7000-5512).
+   - Botón de WhatsApp directo con texto prellenado (+503 6030 7155).
    - Fijo central: +503 2319-4425 | Email: ventas@airlessdelta.com.
 
 ---

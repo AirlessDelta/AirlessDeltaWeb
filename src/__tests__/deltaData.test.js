@@ -9,8 +9,8 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     expect(deltaData.empresa.nombre).toContain('DELTA');
     expect(deltaData.empresa.distribuidorOficial).toBe('GRUPO PARTES');
     expect(deltaData.empresa.telefonoFijo).toBe('+503 2319-4425');
-    expect(deltaData.empresa.celularWhatsapp).toBe('+503 7000-5512');
-    expect(deltaData.empresa.whatsappClean).toBe('50370005512');
+    expect(deltaData.empresa.celularWhatsapp).toBe('+503 6030 7155');
+    expect(deltaData.empresa.whatsappClean).toBe('50360307155');
     expect(deltaData.empresa.email).toBe('ventas@airlessdelta.com');
     expect(deltaData.empresa.direccion).toContain('Lourdes Colón');
   });
@@ -142,12 +142,12 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
   it('asigna imágenes reales extraídas de los PDFs a todas las entidades', () => {
     // Empresa
     expect(deltaData.empresa.imagenBodega).toBe('/img/empresa/bodega-salvador.jpg');
-    expect(deltaData.empresa.imagenHero).toBe('/img/hero/hero-airless.png');
+    expect(deltaData.empresa.imagenHero).toBe('/img/hero/hero-airless.webp');
 
     // 13 Máquinas
     deltaData.maquinas.forEach((m) => {
       expect(m.imagen).toBeTruthy();
-      expect(m.imagen).toMatch(/^\/img\/maquinas\/[a-z0-9\-]+\.png$/);
+      expect(m.imagen).toMatch(/^\/img\/maquinas\/[a-z0-9\-]+\.webp$/);
     });
 
     // Accesorios
@@ -171,7 +171,7 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
 
   it('genera enlaces de cotización WhatsApp con el número y modelo exactos', () => {
     const url = new URL(buildMachineWhatsAppQuoteUrl('DELTA ULTRA MAX II 395 XR'));
-    expect(url.origin + url.pathname).toBe('https://wa.me/50370005512');
+    expect(url.origin + url.pathname).toBe('https://wa.me/50360307155');
     expect(url.searchParams.get('text')).toBe(
       'Hola Grupo Partes El Salvador, deseo cotizar el equipo: DELTA ULTRA MAX II 395 XR.'
     );
