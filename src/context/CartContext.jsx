@@ -131,7 +131,7 @@ export function CartProvider({ children, onMostrarToast }) {
             id: producto.id,
             nombre: producto.nombre,
             tipo: producto.tipo || 'producto',
-            imagen: producto.imagen || '/img/hero/hero-airless.png',
+            imagen: producto.imagen || '/img/hero/hero-airless.webp',
             codigo: producto.codigo || '',
             subtitulo: producto.subtitulo || '',
             detalle: producto.detalle || '',

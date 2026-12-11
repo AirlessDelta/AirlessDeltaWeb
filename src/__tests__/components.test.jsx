@@ -5,6 +5,7 @@ import ToastSnackbar from '../components/ToastSnackbar';
 import SkeletonCard from '../components/SkeletonCard';
 import ModuloEnConstruccion from '../components/ModuloEnConstruccion';
 import Header from '../components/Header';
+import Footer from '../components/Footer';
 import ModalCarritoCotizacion from '../components/ModalCarritoCotizacion';
 import Inicio from '../vistas/Inicio';
 import Maquinaria from '../vistas/Maquinaria';
@@ -61,6 +62,28 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     );
     expect(html).toContain('DELTA');
     expect(html).toContain('ASESORÍA &amp; VENTAS');
+    expect(html).toContain('Tipo de proyectos');
+    expect(html).toContain('Mantenimiento / Formación técnica');
+    expect(html).toContain('Nosotros / Distribuir Delta');
+  });
+
+  it('renderiza el footer corporativo sin duplicar el bloque de respaldo técnico', () => {
+    const html = renderToString(<Footer setApartadoActivo={() => {}} />);
+    expect(html).toContain('APARTADOS DEL SITIO');
+    expect(html).not.toContain('RESPALDO TÉCNICO Y DEMOSTRACIÓN EN BODEGA');
+    expect(html).toContain('Inicio</button>');
+    expect(html).toContain('Tipo de proyectos</button>');
+    expect(html).toContain('Contacto</button>');
+    expect(html).not.toContain('Inicio y Comparativa Pascal');
+    expect(html).toContain('Conocemos las exigencias de cada aplicación y los materiales para recomendar el equipo adecuado y optimizar resultados.');
+    expect(html).toContain('Lunes a Viernes: 8:00 AM - 5:30 PM');
+    expect(html).toContain('Sábado: 8:00 AM - 12:30 PM');
+    expect(html).toContain('<li>DELTA ULTRA MAX II 395 XR</li>');
+    expect(html).toContain('<li>DELTA ULTRA MARK X</li>');
+    expect(html).not.toContain('1500 Brushless');
+    expect(html).not.toContain('Motor Honda 6.5 HP');
+    expect(html).not.toContain('Señalización Vial');
+    expect(html).not.toContain('Bomba de Concreto Colado');
   });
 
   it('renderiza Inicio con Hero industrial editorial y sin variables indefinidas', () => {
@@ -70,17 +93,25 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
       </CartProvider>
     );
     expect(html).toContain('SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS');
+    expect(html).toContain('Somos especialistas en tecnología de pulverización Airless');
+    expect(html).toContain('Asesoría técnica personalizada, visitas de campo');
     expect(html).toContain('SERIE PROFESIONAL 2027');
-    expect(html).toContain('DELTA ULTRA 1095 XP');
+    expect(html).toContain('DELTA GMAX II 7900');
+    expect(html.match(/<h2[^>]*>([^<]+)<\/h2>/)?.[1]).toBe('DELTA GMAX II 7900');
+    expect(html.replace(/<!-- -->/g, '')).toContain('01 - DELTA ULTRA MAX II 395 XR');
+    expect(html).toContain('Sector Residencial');
+    expect(html).not.toContain('bg-black');
     expect(html).toContain('MÁQUINAS PULVERIZADORAS DESTACADAS');
     const sectores = [
       'Sector Residencial',
       'Sector Comercial e Institucional',
       'Sector Metalmecánica y Estructuras',
-      'Sector Madero / Ebanistería',
+      'Carpintería y Talleres de Madera',
     ].map((nombre) => html.indexOf(nombre));
     expect(sectores.every((index) => index >= 0)).toBe(true);
     expect(sectores).toEqual([...sectores].sort((a, b) => a - b));
+    expect(html).toContain('Proyectos de hogar, apartamentos y remodelación');
+    expect(html).toContain('Soporte técnico preventivo y reparación de equipos, demostración de equipos en bodega y formación técnica de operador y técnico airless.');
   });
 
   it('renderiza Maquinaria con filtros y barra de búsqueda completa', () => {

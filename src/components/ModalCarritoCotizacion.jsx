@@ -27,7 +27,7 @@ import { deltaData } from '../data/deltaData';
  * - Slide-over de alta fidelidad en escritorio y Bottom-Sheet en móvil.
  * - Visualización nítida de productos agregados con stepper ergonómico (>= 44px).
  * - Vista previa interactiva estilo WhatsApp con el mensaje estructurado oficial.
- * - Integración con soporte técnico y garantía de Grupo Partes El Salvador (+503 7000-5512).
+ * - Integración con soporte técnico y garantía de Grupo Partes El Salvador (+503 6030 7155).
  */
 export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToast }) {
   const {
@@ -448,7 +448,7 @@ export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToa
             
             <div className="text-center pt-1">
               <span className="text-[11px] font-barlow text-muted block">
-                Atención inmediata: <strong>+503 7000-5512</strong> · Lunes a Viernes 8:00 AM - 5:30 PM | Sábado 8:00 AM - 12:30 PM
+                Atención inmediata: <strong>+503 6030 7155</strong> · Lunes a Viernes 8:00 AM - 5:30 PM | Sábado 8:00 AM - 12:30 PM
               </span>
             </div>
           </div>

@@ -123,7 +123,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
               className="btn-primary py-3 px-6 text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>WHATSAPP VENTAS (+503 7000-5512)</span>
+              <span>WHATSAPP VENTAS (+503 6030 7155)</span>
             </button>
           </div>
           <p className="font-barlow text-sm sm:text-base text-muted mt-2 max-w-2xl">
