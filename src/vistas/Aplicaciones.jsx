@@ -25,7 +25,7 @@ export default function Aplicaciones({ setApartadoActivo }) {
   return (
     <div className="py-12 lg:py-20 bg-paper min-h-screen text-navy">
       <div className="max-w-[1240px] mx-auto px-4 lg:px-10">
-
+        
         {/* Header */}
         <div className="mb-12">
           <div className="h-1 bg-navy w-16 mb-4" />

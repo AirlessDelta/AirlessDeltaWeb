@@ -15,6 +15,16 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
   const { agregarItem, abrirCarrito, totalItems } = useCart();
   const maquinasDestacadas = deltaData.maquinas.filter((m) => m.destacado);
 
+  const handleAgregarACotizar = (m) =>
+    agregarItem({
+      id: m.id,
+      nombre: m.nombre,
+      tipo: 'maquina',
+      imagen: m.imagen,
+      subtitulo: m.subtitulo,
+      detalle: `Presión: ${m.presion} · Motor: ${m.motor} · Caudal: ${m.caudal}`,
+    });
+
   const handleCotizarDirecto = (nombreModelo) => {
     if (onCotizar) {
       onCotizar(nombreModelo);
@@ -38,7 +48,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
     {
       id: "395-xr",
       nombre: "DELTA ULTRA MAX II 395 XR",
-      subtitulo: "Portátil · 16.5 kg",
+      subtitulo: "Portátil 20 kg · Uso Continuo",
       presion: "3250 PSI",
       caudal: "2.0 L/min",
       motor: "Brushless 220V (1500W)",
@@ -60,7 +70,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
       nombre: "DELTA ULTRA MARK V",
       subtitulo: "Masilla & Epóxicos Densos",
       presion: "3300 PSI",
-      caudal: "6.3 L/min",
+      caudal: "6.0 L/min",
       motor: "Brushless 220V (4000W)",
       boquilla: '0.047"',
       imagen: "/img/maquinas/mark-v.png",
@@ -68,10 +78,10 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
     {
       id: "gmax-7900",
       nombre: "DELTA GMAX II 7900",
-      subtitulo: "Gasolina HONDA · 6.5 HP",
+      subtitulo: "Motor Honda GX200 · Autonomía Total",
       presion: "3300 PSI",
-      caudal: "8.7 L/min",
-      motor: "HONDA 6.5 HP",
+      caudal: "8.3 L/min",
+      motor: "Gasolina Honda 6.5 HP",
       boquilla: '0.047"',
       imagen: "/img/maquinas/gmax-7900.png",
     },
@@ -326,7 +336,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
         </div>
       </section>
 
-      {/* 3. CALCULADORA TÉCNICA */}
+      {/* 3. CALCULADORA TÉCNICA (Activable según featureFlags para Fase 2) */}
       {featureFlags.calculadoraBoquillas && (
         <section className="py-14 bg-panel border-y border-line">
           <div className="max-w-[1240px] mx-auto px-4 lg:px-8">
@@ -355,7 +365,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
               onClick={() => setApartadoActivo('maquinaria')}
               className="inline-flex items-center gap-2 font-condensed font-bold text-blue hover:text-navy uppercase text-sm cursor-pointer min-h-[44px]"
             >
-              <span>VER LOS 13 MODELOS</span>
+              <span>VER LOS 15 MODELOS</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
