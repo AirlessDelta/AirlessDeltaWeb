@@ -96,7 +96,6 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
               <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-7">
                 Asesoría técnica personalizada, visitas de campo, capacitaciones y servicios especializados de mantenimiento y reparación, acompañamiento y respaldo técnico en cada etapa de tu proyecto, con formación técnica de operador y técnico airless.
               </p>
-              </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
                 <button
