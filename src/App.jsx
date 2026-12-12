@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLenis } from 'lenis/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ToastSnackbar from './components/ToastSnackbar';
@@ -27,6 +28,16 @@ export default function App() {
   const [apartadoActivo, setApartadoActivo] = useState('inicio');
   const [maquinaModal, setMaquinaModal] = useState(null);
   const [toast, setToast] = useState(null); // { mensaje, tipo }
+  const lenis = useLenis();
+
+  const scrollToTop = () => {
+    if (lenis) {
+      lenis.scrollTo(0);
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Sincronización bidireccional con URL Hash (#maquinaria, #contacto, etc.)
   useEffect(() => {
@@ -66,7 +77,7 @@ export default function App() {
   const navegarApartado = (id) => {
     setApartadoActivo(id);
     window.location.hash = id;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const renderApartado = () => {
@@ -131,13 +142,14 @@ export default function App() {
         <Header
           apartadoActivo={apartadoActivo}
           setApartadoActivo={setApartadoActivo}
+          onScrollToTop={scrollToTop}
         />
 
         {/* 2. Contenido dinámico del apartado activo */}
         <main className="flex-1">{renderApartado()}</main>
 
         {/* 3. Footer corporativo institucional */}
-        <Footer setApartadoActivo={setApartadoActivo} />
+        <Footer setApartadoActivo={setApartadoActivo} onScrollToTop={scrollToTop} />
 
         {/* 4. Modal / Slide-over Drawer del Carrito (solo activo cuando el flag está encendido) */}
         {featureFlags.carritoCotizacion && (

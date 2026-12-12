@@ -64,7 +64,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
         </div>
 
         {/* Modal Body with smooth internal scroll */}
-        <div className="p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto overflow-x-hidden flex-1 overscroll-contain">
+        <div data-lenis-prevent className="p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto overflow-x-hidden flex-1 overscroll-contain">
           
           {/* Header Product Showcase with Real Extracted Image */}
           <div className="bg-panel p-4 sm:p-5 border border-line flex flex-col sm:flex-row items-center gap-5">
