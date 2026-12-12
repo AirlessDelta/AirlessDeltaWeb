@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Check, Phone, Plus } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
-import { buildMachineWhatsAppQuoteUrl, useCart } from '../context/CartContext';
+import { useCart } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
 
 /**
@@ -15,6 +15,34 @@ import { featureFlags } from '../config/featureFlags';
 export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
   if (!maquina) return null;
   const { agregarItem, abrirCarrito } = useCart();
+
+  // WhatsApp no permite adjuntar archivos desde un enlace: se envía la URL pública de la foto,
+  // que WhatsApp muestra como vista previa dentro del chat.
+  const imagenUrl = new URL(maquina.imagen, window.location.origin).href;
+  const mensajeWhatsapp =
+    `Hola Grupo Partes, deseo cotizar el equipo ${maquina.nombre}.\n\nFoto del equipo: ${imagenUrl}`;
+  const enlaceWhatsapp = `https://wa.me/${deltaData.empresa.whatsappClean}?text=${encodeURIComponent(mensajeWhatsapp)}`;
+
+  // Envía la foto como archivo adjunto real usando el menú "Compartir" del dispositivo.
+  // Si el navegador no lo soporta (la mayoría de escritorios), abre WhatsApp con el enlace de la foto.
+  const enviarWhatsappConFoto = async () => {
+    try {
+      const respuesta = await fetch(maquina.imagen);
+      const blob = await respuesta.blob();
+      const archivo = new File([blob], `${maquina.id}.png`, { type: blob.type || 'image/png' });
+      const datos = {
+        files: [archivo],
+        text: `Hola Grupo Partes, deseo cotizar el equipo ${maquina.nombre}.`,
+      };
+      if (navigator.canShare && navigator.canShare(datos)) {
+        await navigator.share(datos);
+        return;
+      }
+    } catch (error) {
+      if (error && error.name === 'AbortError') return; // la persona canceló
+    }
+    window.open(enlaceWhatsapp, '_blank', 'noopener,noreferrer');
+  };
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -242,15 +270,14 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
               </button>
             )}
 
-            <a
-              href={buildMachineWhatsAppQuoteUrl(maquina.nombre)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-navy hover:bg-navy-deep text-white border border-navy font-condensed font-bold text-xs uppercase tracking-wider transition-colors min-h-[44px] select-none"
+            <button
+              type="button"
+              onClick={enviarWhatsappConFoto}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-navy hover:bg-navy-deep text-white border border-navy font-condensed font-bold text-xs uppercase tracking-wider transition-colors min-h-[44px] select-none cursor-pointer"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>CONSULTA WHATSAPP</span>
-            </a>
+              <span>COTIZAR POR WHATSAPP</span>
+            </button>
           </div>
         </div>
 

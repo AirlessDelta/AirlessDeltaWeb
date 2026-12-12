@@ -1,9 +1,11 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
+import { useCart } from '../context/CartContext';
 
 export default function Footer({ setApartadoActivo, onScrollToTop }) {
   const { empresa } = deltaData;
+  const { abrirCarrito } = useCart();
 
   const scrollToTop = () => {
     if (onScrollToTop) {
