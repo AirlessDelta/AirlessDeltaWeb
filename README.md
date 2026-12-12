@@ -68,6 +68,8 @@ Desarrollado en **React** con **Vite** y **Tailwind CSS**, con datos reales extr
 
 ## 🛠️ Comandos de Ejecución
 
+El build genera páginas HTML con metadatos propios para las rutas indexables, además de `sitemap.xml` y `robots.txt`. Las rutas de secciones en desarrollo se marcan `noindex` y no se incluyen en el sitemap. El archivo `public/_redirects` configura el fallback de navegación para Netlify. Cuando el sitio tenga dominio propio, actualiza `siteOrigin` en `src/config/siteOrigin.js` y vuelve a compilar.
+
 ```bash
 # Iniciar servidor de desarrollo en http://localhost:5173
 npm run dev

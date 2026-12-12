@@ -3,6 +3,7 @@ import { Menu, X, ShoppingBag } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
+import { siteRoutes } from '../config/siteSeo';
 
 /**
  * Cabecera Sticky con navegación Hallmark:
@@ -26,10 +27,10 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (id) => {
+  const handleNavClick = (id, event) => {
+    event?.preventDefault();
     setApartadoActivo(id);
     setMobileMenuOpen(false);
-    window.location.hash = id;
     if (onScrollToTop) {
       onScrollToTop();
     } else {
@@ -64,11 +65,12 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
           {navItemsDesktop.map((item) => {
             const isActive = apartadoActivo === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNavClick(item.id)}
-                className={`font-condensed font-bold text-[12px] xl:text-[13px] tracking-[0.03em] uppercase py-2 px-1 xl:px-2 cursor-pointer transition-colors relative max-w-[112px] whitespace-normal text-center leading-tight outline-none focus:outline-none focus:ring-0 active:outline-none focus-visible:outline-none select-none border-0 ${
+                href={siteRoutes[item.id].path}
+                onClick={(event) => handleNavClick(item.id, event)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`inline-flex items-center font-condensed font-bold text-[12px] xl:text-[13px] tracking-[0.03em] uppercase py-2 px-1 xl:px-2 cursor-pointer transition-colors relative max-w-[112px] whitespace-normal text-center leading-tight outline-none focus:outline-none focus:ring-0 active:outline-none focus-visible:outline-none select-none border-0 ${
                   isActive
                     ? 'text-blue border-b-2 border-blue'
                     : 'text-navy hover:text-blue'
@@ -76,7 +78,7 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
                 style={{ outline: 'none', boxShadow: 'none', borderTop: 'none', borderLeft: 'none', borderRight: 'none' }}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -103,14 +105,14 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
           )}
 
           {/* Botón Primario: Asesoría Técnica & Ventas */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('contacto')}
+          <a
+            href={siteRoutes.contacto.path}
+            onClick={(event) => handleNavClick('contacto', event)}
             className="btn-primary py-2 px-3 xl:px-4 text-xs xl:text-sm tracking-wider select-none outline-none focus:outline-none whitespace-nowrap min-h-[44px]"
           >
             <span className="hidden xl:inline">ASESORÍA & VENTAS</span>
             <span className="xl:hidden">ASESORÍA</span>
-          </button>
+          </a>
         </div>
 
         {/* Mobile Right Icons (Carrito condicional + Menú Hamburguesa >= 44px) */}
@@ -153,10 +155,11 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
             {deltaData.apartados.map((item, index) => {
               const isActive = apartadoActivo === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
+                  href={siteRoutes[item.id].path}
+                  onClick={(event) => handleNavClick(item.id, event)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`text-left font-condensed font-bold text-2xl uppercase tracking-wider py-3 px-3 min-h-[48px] border-b border-white/10 flex items-center justify-between transition-colors focus:outline-none ${
                     isActive ? 'text-white font-extrabold bg-white/10' : 'text-slate-300 hover:text-white'
                   }`}
@@ -167,7 +170,7 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
                   <span className="text-xs font-normal text-muted-dark font-barlow">
                     0{index + 1}
                   </span>
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -186,13 +189,13 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
                 <span>VER MI LISTA DE COTIZACIÓN ({totalItems})</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => handleNavClick('contacto')}
+            <a
+              href={siteRoutes.contacto.path}
+              onClick={(event) => handleNavClick('contacto', event)}
               className="btn-primary w-full text-center py-3 text-base min-h-[48px]"
             >
               SOLICITAR ASESORÍA Y COTIZACIÓN
-            </button>
+            </a>
             <div className="text-center font-barlow text-xs text-slate-300">
               WhatsApp El Salvador: {deltaData.empresa.celularWhatsapp}
             </div>

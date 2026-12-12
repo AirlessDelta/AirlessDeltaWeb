@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { deltaData } from '../data/deltaData';
+import {
+  buildStructuredData,
+  getCanonicalUrl,
+  getRouteIdFromLocation,
+  siteOrigin,
+  siteRoutes,
+} from '../config/siteSeo';
+
+describe('SEO y rutas del sitio', () => {
+  it('resuelve las rutas limpias y conserva enlaces antiguos con hash', () => {
+    expect(getRouteIdFromLocation('/maquinaria/')).toBe('maquinaria');
+    expect(getRouteIdFromLocation('/maquinaria')).toBe('maquinaria');
+    expect(getRouteIdFromLocation('/', '#repuestos')).toBe('repuestos');
+    expect(getCanonicalUrl('aplicaciones')).toBe(`${siteOrigin}/tipo-de-proyectos/`);
+  });
+
+  it('no incluye en indexación las secciones que siguen en desarrollo', () => {
+    expect(siteRoutes.accesorios.indexable).toBe(false);
+    expect(siteRoutes.mantenimiento.indexable).toBe(false);
+    expect(siteRoutes.maquinaria.indexable).toBe(true);
+  });
+
+  it('incluye el catálogo verificado en el esquema de maquinaria sin inventar precios', () => {
+    const data = buildStructuredData('maquinaria');
+    const webpage = data['@graph'].find((item) => item['@type'] === 'WebPage');
+    const products = webpage.mainEntity.itemListElement.map((entry) => entry.item);
+
+    expect(products).toHaveLength(
+      deltaData.maquinas.length + deltaData.equiposEspeciales.length
+    );
+    expect(products[0].name).toBe(deltaData.maquinas[0].nombre);
+    expect(products[0]).not.toHaveProperty('offers');
+  });
+});
