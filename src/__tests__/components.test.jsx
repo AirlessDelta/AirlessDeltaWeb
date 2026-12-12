@@ -68,12 +68,16 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
   });
 
   it('renderiza el footer corporativo sin duplicar el bloque de respaldo técnico', () => {
-    const html = renderToString(<Footer setApartadoActivo={() => {}} />);
+    const html = renderToString(
+      <CartProvider>
+        <Footer setApartadoActivo={() => {}} />
+      </CartProvider>
+    );
     expect(html).toContain('APARTADOS DEL SITIO');
     expect(html).not.toContain('RESPALDO TÉCNICO Y DEMOSTRACIÓN EN BODEGA');
-    expect(html).toContain('Inicio</button>');
-    expect(html).toContain('Tipo de proyectos</button>');
-    expect(html).toContain('Contacto</button>');
+    expect(html).toContain('href="/"');
+    expect(html).toContain('href="/tipo-de-proyectos/"');
+    expect(html).toContain('href="/contacto/"');
     expect(html).not.toContain('Inicio y Comparativa Pascal');
     expect(html).toContain('Conocemos las exigencias de cada aplicación y los materiales para recomendar el equipo adecuado y optimizar resultados.');
     expect(html).toContain('Lunes a Viernes: 8:00 AM - 5:30 PM');

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
+import { siteRoutes } from '../config/siteSeo';
 
 export default function Footer({ setApartadoActivo, onScrollToTop }) {
   const { empresa } = deltaData;
@@ -15,9 +16,9 @@ export default function Footer({ setApartadoActivo, onScrollToTop }) {
     }
   };
 
-  const irApartado = (id) => {
+  const irApartado = (id, event) => {
+    event.preventDefault();
     setApartadoActivo(id);
-    window.location.hash = id;
     scrollToTop();
   };
 
@@ -54,13 +55,13 @@ export default function Footer({ setApartadoActivo, onScrollToTop }) {
             <ul className="space-y-2.5 font-barlow text-sm text-slate-300">
               {deltaData.apartados.map((apartado) => (
                 <li key={apartado.id}>
-                  <button
-                    type="button"
-                    onClick={() => irApartado(apartado.id)}
+                  <a
+                    href={siteRoutes[apartado.id].path}
+                    onClick={(event) => irApartado(apartado.id, event)}
                     className="hover:text-white transition-colors cursor-pointer text-left"
                   >
                     {apartado.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

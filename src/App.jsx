@@ -8,6 +8,8 @@ import ModalCarritoCotizacion from './components/ModalCarritoCotizacion';
 import ModuloEnConstruccion from './components/ModuloEnConstruccion';
 import { CartProvider, buildMachineWhatsAppQuoteUrl } from './context/CartContext';
 import { featureFlags } from './config/featureFlags';
+import SeoMetadata from './components/SeoMetadata';
+import { getRouteIdFromLocation, siteRoutes } from './config/siteSeo';
 
 import Inicio from './vistas/Inicio';
 import Maquinaria from './vistas/Maquinaria';
@@ -25,7 +27,9 @@ import Contacto from './vistas/Contacto';
  * - Toast / Snackbar no bloqueante para feedback instantáneo
  */
 export default function App() {
-  const [apartadoActivo, setApartadoActivo] = useState('inicio');
+  const [apartadoActivo, setApartadoActivo] = useState(() =>
+    getRouteIdFromLocation(window.location.pathname, window.location.hash)
+  );
   const [maquinaModal, setMaquinaModal] = useState(null);
   const [toast, setToast] = useState(null); // { mensaje, tipo }
   const lenis = useLenis();
@@ -39,28 +43,23 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Sincronización bidireccional con URL Hash (#maquinaria, #contacto, etc.)
+  // Mantiene compatibles los enlaces antiguos con hash y el historial del navegador.
   useEffect(() => {
-    const syncHash = () => {
-      const hash = window.location.hash.replace('#', '');
-      const validApartados = [
-        'inicio',
-        'maquinaria',
-        'accesorios',
-        'repuestos',
-        'aplicaciones',
-        'mantenimiento',
-        'nosotros',
-        'contacto',
-      ];
-      if (hash && validApartados.includes(hash)) {
-        setApartadoActivo(hash);
+    const syncLocation = () => {
+      const routeId = getRouteIdFromLocation(window.location.pathname, window.location.hash);
+      if (window.location.hash) {
+        window.history.replaceState(null, '', siteRoutes[routeId].path);
       }
+      setApartadoActivo(routeId);
     };
 
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('hashchange', syncLocation);
+    return () => {
+      window.removeEventListener('popstate', syncLocation);
+      window.removeEventListener('hashchange', syncLocation);
+    };
   }, []);
 
   const mostrarToast = (mensaje, tipo = 'exito') => {
@@ -75,8 +74,12 @@ export default function App() {
   };
 
   const navegarApartado = (id) => {
-    setApartadoActivo(id);
-    window.location.hash = id;
+    const routeId = siteRoutes[id] ? id : 'inicio';
+    const path = siteRoutes[routeId].path;
+    if (window.location.pathname !== path || window.location.hash) {
+      window.history.pushState(null, '', path);
+    }
+    setApartadoActivo(routeId);
     scrollToTop();
   };
 
@@ -138,10 +141,12 @@ export default function App() {
   return (
     <CartProvider onMostrarToast={mostrarToast}>
       <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-hidden selection:bg-blue selection:text-white">
+        <SeoMetadata routeId={apartadoActivo} />
+
         {/* 1. Header sticky con navegación Hallmark */}
         <Header
           apartadoActivo={apartadoActivo}
-          setApartadoActivo={setApartadoActivo}
+          setApartadoActivo={navegarApartado}
           onScrollToTop={scrollToTop}
         />
 
@@ -149,7 +154,7 @@ export default function App() {
         <main className="flex-1">{renderApartado()}</main>
 
         {/* 3. Footer corporativo institucional */}
-        <Footer setApartadoActivo={setApartadoActivo} onScrollToTop={scrollToTop} />
+        <Footer setApartadoActivo={navegarApartado} onScrollToTop={scrollToTop} />
 
         {/* 4. Modal / Slide-over Drawer del Carrito (solo activo cuando el flag está encendido) */}
         {featureFlags.carritoCotizacion && (
