@@ -16,6 +16,16 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
   const { agregarItem, abrirCarrito, totalItems } = useCart();
   const maquinasDestacadas = deltaData.maquinas.filter((m) => m.destacado);
 
+  const handleAgregarACotizar = (m) =>
+    agregarItem({
+      id: m.id,
+      nombre: m.nombre,
+      tipo: 'maquina',
+      imagen: m.imagen,
+      subtitulo: m.subtitulo,
+      detalle: `Presión: ${m.presion} · Motor: ${m.motor} · Caudal: ${m.caudal}`,
+    });
+
   const handleCotizarDirecto = (nombreModelo) => {
     if (onCotizar) {
       onCotizar(nombreModelo);
@@ -80,12 +90,12 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                 SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS
               </h1>
 
-              <p className="font-barlow text-sm sm:text-base leading-relaxed text-slate-200 max-w-xl mb-3">
+              <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-4">
                 Somos especialistas en tecnología de pulverización Airless y soluciones para proyectos de recubrimiento. Conocemos las exigencias de cada aplicación y las características de los materiales para recomendar el equipo adecuado, optimizar los procesos y garantizar un desempeño eficiente.
               </p>
-
-              <p className="font-barlow text-xs sm:text-sm leading-relaxed text-slate-200 max-w-xl mb-3">
+              <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-7">
                 Asesoría técnica personalizada, visitas de campo, capacitaciones y servicios especializados de mantenimiento y reparación, acompañamiento y respaldo técnico en cada etapa de tu proyecto, con formación técnica de operador y técnico airless.
+              </p>
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -294,7 +304,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
         </div>
       </section>
 
-      {/* 3. CALCULADORA TÉCNICA */}
+      {/* 3. CALCULADORA TÉCNICA (Activable según featureFlags para Fase 2) */}
       {featureFlags.calculadoraBoquillas && (
         <section className="py-14 bg-panel border-y border-line">
           <div className="max-w-[1240px] mx-auto px-4 lg:px-8">
@@ -323,7 +333,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
               onClick={() => setApartadoActivo('maquinaria')}
               className="inline-flex items-center gap-2 font-condensed font-bold text-blue hover:text-navy uppercase text-sm cursor-pointer min-h-[44px]"
             >
-              <span>VER LOS 13 MODELOS</span>
+              <span>VER LOS 15 MODELOS</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
