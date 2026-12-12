@@ -2,17 +2,21 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 
-export default function Footer({ setApartadoActivo }) {
+export default function Footer({ setApartadoActivo, onScrollToTop }) {
   const { empresa } = deltaData;
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onScrollToTop) {
+      onScrollToTop();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const irApartado = (id) => {
     setApartadoActivo(id);
     window.location.hash = id;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   return (
@@ -128,8 +132,10 @@ export default function Footer({ setApartadoActivo }) {
             </span>
             <button
               type="button"
+              id="scroll-to-top"
               onClick={scrollToTop}
               className="flex items-center gap-1.5 text-white hover:text-blue-light transition-colors font-condensed uppercase tracking-wider cursor-pointer"
+              aria-label="Volver al inicio"
             >
               <span>SUBIR</span>
               <ArrowUp className="w-3.5 h-3.5" />

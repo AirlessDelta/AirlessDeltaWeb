@@ -9,7 +9,7 @@ import { featureFlags } from '../config/featureFlags';
  * - Botón de Carrito opcional según featureFlags de entrega
  * - Menú móvil accesible con cierre por Escape y áreas táctiles >= 44x44px
  */
-export default function Header({ apartadoActivo, setApartadoActivo }) {
+export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTop }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { totalItems, abrirCarrito } = useCart();
 
@@ -30,7 +30,11 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
     setApartadoActivo(id);
     setMobileMenuOpen(false);
     window.location.hash = id;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onScrollToTop) {
+      onScrollToTop();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   // En el menú desktop excluimos 'contacto' porque ya tiene su botón primario 'ASESORÍA & VENTAS'
@@ -141,7 +145,7 @@ export default function Header({ apartadoActivo, setApartadoActivo }) {
 
       {/* Mobile Drawer Menu (Ajustado exactamente debajo del header) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-navy text-white z-50 flex flex-col justify-between p-6 overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-200">
+        <div data-lenis-prevent className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-navy text-white z-50 flex flex-col justify-between p-6 overflow-y-auto overscroll-contain animate-in slide-in-from-top-4 duration-200">
           <nav className="flex flex-col space-y-1 pt-2" aria-label="Menú móvil de apartados">
             <span className="font-condensed text-xs font-bold uppercase tracking-widest text-blue-light mb-3 block">
               APARTADOS DEL SITIO

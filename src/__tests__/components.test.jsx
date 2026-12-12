@@ -101,6 +101,8 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html.replace(/<!-- -->/g, '')).toContain('01 - DELTA ULTRA MAX II 395 XR');
     expect(html).toContain('Sector Residencial');
     expect(html).not.toContain('bg-black');
+    expect(html).toContain('font-condensed font-bold text-xl sm:text-2xl uppercase leading-tight text-navy mb-3');
+    expect(html).not.toContain('absolute bottom-3 left-3');
     expect(html).toContain('MÁQUINAS PULVERIZADORAS DESTACADAS');
     const sectores = [
       'Sector Residencial',

@@ -258,12 +258,12 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
                   alt={sectorActivo.titulo}
                   className="w-full h-full object-cover"
                 />
-                <h3 className="absolute bottom-3 left-3 inline-block max-w-[95%] bg-white px-3 py-2 font-condensed font-bold text-xl uppercase leading-tight text-navy">
-                  {sectorActivo.titulo}
-                </h3>
               </div>
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
+                  <h3 className="font-condensed font-bold text-xl sm:text-2xl uppercase leading-tight text-navy mb-3">
+                    {sectorActivo.titulo}
+                  </h3>
                   <p className="font-barlow text-sm text-muted leading-relaxed mb-5">
                     {sectorActivo.descripcion}
                   </p>

@@ -133,7 +133,7 @@ export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToa
         </div>
 
         {/* 2. Cuerpo Desplazable con Tarjetas de Producto */}
-        <div className="p-4 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 space-y-5 overscroll-contain bg-[#F8FAFC]">
+        <div data-lenis-prevent className="p-4 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 space-y-5 overscroll-contain bg-[#F8FAFC]">
           
           {items.length === 0 ? (
             /* Estado Vacío de Alta Jerarquía */
