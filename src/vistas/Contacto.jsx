@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, FileText, Download } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 
 export function buildContactMessage(formData) {
@@ -414,7 +414,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
             </form>
           </div>
 
-          {/* Right Column: Contact info & PDFs downloads */}
+          {/* Right Column: Contact info */}
           <div className="space-y-6">
             
             <div className="bg-white text-navy p-6 sm:p-8 border border-line shadow-sm">
@@ -473,44 +473,6 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                     </strong>
                     <span>{empresa.horario}</span>
                   </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Documentos Técnicos Disponibles */}
-            <div className="bg-white p-6 border border-line shadow-sm">
-              <span className="font-condensed font-bold text-xs uppercase tracking-widest text-muted block mb-3">
-                DOCUMENTACIÓN OFICIAL DELTA
-              </span>
-              <div className="space-y-3">
-                <div className="p-3 bg-panel border border-line-soft flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-blue" />
-                    <div>
-                      <strong className="font-condensed font-bold text-sm uppercase text-navy block">
-                        CATÁLOGO GENERAL DELTA AIRLESS
-                      </strong>
-                      <span className="font-barlow text-xs text-muted">23 Páginas · Fundamentos y accesorios</span>
-                    </div>
-                  </div>
-                  <span className="font-condensed font-bold text-xs text-navy uppercase bg-white px-2 py-1 border border-line">
-                    PDF OFICIAL
-                  </span>
-                </div>
-
-                <div className="p-3 bg-panel border border-line-soft flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-blue" />
-                    <div>
-                      <strong className="font-condensed font-bold text-sm uppercase text-navy block">
-                        FICHA TÉCNICA NUEVA LÍNEA DELTA 2027
-                      </strong>
-                      <span className="font-barlow text-xs text-muted">24 Páginas · Modelos y despieces</span>
-                    </div>
-                  </div>
-                  <span className="font-condensed font-bold text-xs text-navy uppercase bg-white px-2 py-1 border border-line">
-                    PDF OFICIAL
-                  </span>
                 </div>
               </div>
             </div>
