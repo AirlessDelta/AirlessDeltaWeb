@@ -5,6 +5,7 @@ import {
   Plus,
   Minus,
   Phone,
+  Mail,
   Copy,
   Check,
   ShoppingBag,
@@ -19,7 +20,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { buildQuotationEmailUrl, useCart } from '../context/CartContext';
 import { deltaData } from '../data/deltaData';
 
 /**
@@ -27,7 +28,7 @@ import { deltaData } from '../data/deltaData';
  * - Slide-over de alta fidelidad en escritorio y Bottom-Sheet en móvil.
  * - Visualización nítida de productos agregados con stepper ergonómico (>= 44px).
  * - Vista previa interactiva estilo WhatsApp con el mensaje estructurado oficial.
- * - Integración con soporte técnico y garantía de Grupo Partes El Salvador (+503 6030 7155).
+ * - Integración con soporte técnico de Grupo Partes El Salvador.
  */
 export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToast }) {
   const {
@@ -414,8 +415,16 @@ export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToa
               <div className="w-7 h-7 rounded-circle bg-white text-[#25D366] flex items-center justify-center flex-shrink-0 shadow-sm">
                 <Phone className="w-4 h-4 fill-[#25D366]" />
               </div>
-              <span>ENVIAR COTIZACIÓN A WHATSAPP</span>
+              <span>PREPARAR WHATSAPP</span>
             </button>
+
+            <a
+              href={buildQuotationEmailUrl(generarMensajeWhatsApp())}
+              className="w-full min-h-[48px] px-4 bg-white border border-line hover:border-navy text-navy text-sm font-condensed font-bold uppercase flex items-center justify-center gap-2 transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              Preparar correo
+            </a>
 
             {/* Fila de Acciones Secundarias */}
             <div className="flex items-center justify-between gap-2.5">
@@ -448,7 +457,7 @@ export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToa
             
             <div className="text-center pt-1">
               <span className="text-[11px] font-barlow text-muted block">
-                Atención inmediata: <strong>+503 6030 7155</strong> · Lunes a Viernes 8:00 AM - 5:30 PM | Sábado 8:00 AM - 12:30 PM
+                WhatsApp de prueba: <strong>{deltaData.empresa.celularWhatsapp}</strong> · {deltaData.empresa.horario}
               </span>
             </div>
           </div>

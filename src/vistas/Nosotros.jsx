@@ -132,7 +132,7 @@ export default function Nosotros({ setApartadoActivo }) {
                   <Phone className="w-4 h-4 text-blue flex-shrink-0 mt-1" />
                   <div>
                     <strong className="text-navy block font-condensed uppercase text-xs font-bold">Teléfonos:</strong>
-                    Fijo: {empresa.telefonoFijo} · WhatsApp Técnico: {empresa.celularWhatsapp}
+                    Fijo: {empresa.telefonoFijo} · WhatsApp de prueba: {empresa.celularWhatsapp}
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

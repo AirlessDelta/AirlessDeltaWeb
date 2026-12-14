@@ -2,6 +2,31 @@ import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle, FileText, Download } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 
+export function buildContactMessage(formData) {
+  const sanitize = (value) => (typeof value === 'string' ? value.replace(/[<>]/g, '').trim().slice(0, 500) : '');
+  const fields = [
+    'Hola Grupo Partes El Salvador, deseo solicitar una cotización.',
+    `Nombre: ${sanitize(formData.nombre)}`,
+    `Empresa: ${sanitize(formData.empresa) || 'No indicada'}`,
+    `Correo: ${sanitize(formData.email)}`,
+    `Teléfono: ${sanitize(formData.telefono)}`,
+    `Equipo de interés: ${sanitize(formData.equipoInteres)}`,
+    `Material: ${sanitize(formData.tipoMaterial)}`,
+    `Mensaje: ${sanitize(formData.mensaje) || 'Sin mensaje adicional'}`,
+  ];
+
+  return fields.join('\n');
+}
+
+export function buildContactWhatsAppUrl(formData, whatsappClean) {
+  return `https://wa.me/${whatsappClean}?text=${encodeURIComponent(buildContactMessage(formData))}`;
+}
+
+export function buildContactEmailUrl(formData, email) {
+  const subject = `Solicitud de cotización - ${formData.equipoInteres}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildContactMessage(formData))}`;
+}
+
 /**
  * Vista de Cotización y Contacto refinada bajo SkillNexthezia:
  * - Cero controles feos por defecto (selects estilizados con SVG chevron)
@@ -25,7 +50,6 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [ultimoEnvio, setUltimoEnvio] = useState(0);
 
@@ -80,14 +104,10 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
 
     if (Object.keys(errs).length === 0) {
       setUltimoEnvio(ahora);
-      setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setSubmitted(true);
-        if (onMostrarToast) {
-          onMostrarToast('¡Cotización recibida! Un ingeniero de Grupo Partes se comunicará a la brevedad.', 'exito');
-        }
-      }, 600);
+      setSubmitted(true);
+      if (onMostrarToast) {
+        onMostrarToast('Solicitud lista. Elija WhatsApp o correo y pulse enviar en la aplicación.', 'info');
+      }
     }
   };
 
@@ -96,9 +116,11 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
     if (ahora - ultimoEnvio < 2000) return;
     setUltimoEnvio(ahora);
 
-    const nombreLimpio = sanitize(formData.nombre) || 'Interesado';
-    const texto = `Hola Grupo Partes El Salvador, deseo cotizar el equipo: ${formData.equipoInteres}. Material a aplicar: ${formData.tipoMaterial}. Nombre: ${nombreLimpio}.`;
-    window.open(`https://wa.me/${empresa.whatsappClean}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+    const datosContacto = {
+      ...formData,
+      nombre: sanitize(formData.nombre) || 'Interesado',
+    };
+    window.open(buildContactWhatsAppUrl(datosContacto, empresa.whatsappClean), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -123,7 +145,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
               className="btn-primary py-3 px-6 text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>WHATSAPP VENTAS (+503 6030 7155)</span>
+              <span>WHATSAPP DE PRUEBA ({empresa.celularWhatsapp})</span>
             </button>
           </div>
           <p className="font-barlow text-sm sm:text-base text-muted mt-2 max-w-2xl">
@@ -151,11 +173,29 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <h4 className="font-condensed font-bold text-lg uppercase">
-                      ¡SOLICITUD ENVIADA CON ÉXITO!
+                    SOLICITUD LISTA PARA ENVIAR
                     </h4>
                     <p className="font-barlow text-sm mt-1">
-                      Hemos recibido sus datos para la cotización de <strong>{formData.equipoInteres}</strong>. Un asesor técnico de Grupo Partes se comunicará hoy mismo con usted.
+                    Aún no se ha enviado. Elija un medio y luego confirme el envío en WhatsApp o en su aplicación de correo.
                     </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                    <a
+                      href={buildContactWhatsAppUrl(formData, empresa.whatsappClean)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-whatsapp min-h-[48px] px-4 text-sm font-condensed font-bold uppercase flex items-center justify-center gap-2"
+                    >
+                      <Phone className="w-4 h-4" />
+                      Abrir WhatsApp
+                    </a>
+                    <a
+                      href={buildContactEmailUrl(formData, empresa.email)}
+                      className="btn-primary min-h-[48px] px-4 text-sm font-condensed font-bold uppercase flex items-center justify-center gap-2"
+                    >
+                      <Mail className="w-4 h-4" />
+                      Preparar correo
+                    </a>
+                    </div>
                   </div>
                 </div>
               )}
@@ -330,10 +370,9 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="btn-primary w-full gap-2 py-3.5 mt-2 disabled:opacity-50 cursor-pointer"
+                className="btn-primary w-full gap-2 py-3.5 mt-2 cursor-pointer"
               >
-                {isSubmitting ? 'PROCESANDO SOLICITUD...' : 'ENVIAR SOLICITUD DE COTIZACIÓN'}
+                PREPARAR OPCIONES DE ENVÍO
               </button>
             </form>
           </div>
@@ -359,7 +398,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                       Teléfonos de Atención:
                     </strong>
                     <span>Fijo: {empresa.telefonoFijo}</span>
-                    <span className="block text-navy font-semibold">WhatsApp: {empresa.celularWhatsapp}</span>
+                    <span className="block text-navy font-semibold">WhatsApp de prueba: {empresa.celularWhatsapp}</span>
                   </div>
                 </div>
 

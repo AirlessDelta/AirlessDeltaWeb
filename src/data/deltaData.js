@@ -5,8 +5,8 @@ export const deltaData = {
     slogan: "El arte de la eficiencia: Tiempo · Producto · Costo · Versatilidad",
     fundacion: "Establecida en El Salvador desde 2010 como importadores directos de maquinaria industrial y repuestos.",
     telefonoFijo: "+503 2319-4425",
-    celularWhatsapp: "+503 6030 7155",
-    whatsappClean: "50360307155",
+    celularWhatsapp: "+503 7175 0153",
+    whatsappClean: "50371750153",
     email: "ventas@airlessdelta.com",
     direccion: "Pasatiempo Norte, Local C-4, Lourdes Colón, La Libertad, El Salvador",
     horario: "Lunes a Viernes: 8:00 AM - 5:30 PM | Sábado: 8:00 AM - 12:30 PM",
@@ -68,7 +68,7 @@ export const deltaData = {
   maquinas: [
     {
       id: "395-xr",
-      imagen: "/img/maquinas/395-xr.webp",
+      imagen: "/img/maquinas/hero-395-xr.jpg",
       nombre: "DELTA ULTRA MAX II 395 XR",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pintura Airless",
@@ -98,7 +98,7 @@ export const deltaData = {
     },
     {
       id: "1095-xp",
-      imagen: "/img/maquinas/1095-xp.webp",
+      imagen: "/img/maquinas/hero-1095-xp.jpg",
       nombre: "DELTA ULTRA 1095 XP",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pintura Airless",
@@ -130,7 +130,7 @@ export const deltaData = {
     },
     {
       id: "mark-v",
-      imagen: "/img/maquinas/mark-v.webp",
+      imagen: "/img/maquinas/hero-mark-v.jpg",
       nombre: "DELTA ULTRA MARK V",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pinturas epóxicas y pastas",
@@ -163,7 +163,7 @@ export const deltaData = {
     },
     {
       id: "gmax-7900",
-      imagen: "/img/maquinas/gmax-7900.webp",
+      imagen: "/img/maquinas/hero-gmax-7900.jpg",
       nombre: "DELTA GMAX II 7900",
       categoria: "airless-gasolina",
       subtitulo: "Pulverizadora de pintura a gasolina Honda GX",
@@ -195,7 +195,7 @@ export const deltaData = {
     },
     {
       id: "495-xr",
-      imagen: "/img/maquinas/495-xr.webp",
+      imagen: "/img/maquinas/495-xr-nueva.jpg",
       nombre: "DELTA ULTRA MAX II 495 XR",
       categoria: "airless-electrico",
       subtitulo: "Pulverizadora de pintura Airless",
@@ -225,7 +225,7 @@ export const deltaData = {
     },
     {
       id: "mark-x",
-      imagen: "/img/maquinas/mark-x.webp",
+      imagen: "/img/maquinas/mark-x-nueva.jpg",
       nombre: "DELTA ULTRA MARK X",
       categoria: "airless-electrico",
       subtitulo: "El Titán Eléctrico para Masillas y Recubrimientos Extremos",

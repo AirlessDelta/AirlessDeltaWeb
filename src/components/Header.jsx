@@ -197,7 +197,7 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
               SOLICITAR ASESORÍA Y COTIZACIÓN
             </a>
             <div className="text-center font-barlow text-xs text-slate-300">
-              WhatsApp El Salvador: {deltaData.empresa.celularWhatsapp}
+              WhatsApp de prueba: {deltaData.empresa.celularWhatsapp}
             </div>
           </div>
         </div>

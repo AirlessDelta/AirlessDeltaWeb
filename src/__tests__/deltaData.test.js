@@ -19,12 +19,34 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     });
   });
 
+  it('asigna las fotos compartidas a los seis modelos del catálogo', () => {
+    const imagenes = Object.fromEntries(
+      deltaData.maquinas
+        .filter(({ id }) =>
+          ['395-xr', '1095-xp', 'mark-v', 'gmax-7900', '495-xr', 'mark-x'].includes(id)
+        )
+        .map(({ id, imagen }) => [id, imagen])
+    );
+
+    expect(imagenes).toEqual({
+      '395-xr': '/img/maquinas/hero-395-xr.jpg',
+      '1095-xp': '/img/maquinas/hero-1095-xp.jpg',
+      'mark-v': '/img/maquinas/hero-mark-v.jpg',
+      'gmax-7900': '/img/maquinas/hero-gmax-7900.jpg',
+      '495-xr': '/img/maquinas/495-xr-nueva.jpg',
+      'mark-x': '/img/maquinas/mark-x-nueva.jpg',
+    });
+    Object.values(imagenes).forEach((imagen) => {
+      expect(existsSync(resolve('public', imagen.slice(1)))).toBe(true);
+    });
+  });
+
   it('contiene la información oficial de la empresa Grupo Partes El Salvador', () => {
     expect(deltaData.empresa.nombre).toContain('DELTA');
     expect(deltaData.empresa.distribuidorOficial).toBe('GRUPO PARTES');
     expect(deltaData.empresa.telefonoFijo).toBe('+503 2319-4425');
-    expect(deltaData.empresa.celularWhatsapp).toBe('+503 6030 7155');
-    expect(deltaData.empresa.whatsappClean).toBe('50360307155');
+    expect(deltaData.empresa.celularWhatsapp).toBe('+503 7175 0153');
+    expect(deltaData.empresa.whatsappClean).toBe('50371750153');
     expect(deltaData.empresa.email).toBe('ventas@airlessdelta.com');
     expect(deltaData.empresa.direccion).toContain('Lourdes Colón');
   });
@@ -185,7 +207,7 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
 
   it('genera enlaces de cotización WhatsApp con el número y modelo exactos', () => {
     const url = new URL(buildMachineWhatsAppQuoteUrl('DELTA ULTRA MAX II 395 XR'));
-    expect(url.origin + url.pathname).toBe('https://wa.me/50360307155');
+    expect(url.origin + url.pathname).toBe('https://wa.me/50371750153');
     expect(url.searchParams.get('text')).toBe(
       'Hola Grupo Partes El Salvador, deseo cotizar el equipo: DELTA ULTRA MAX II 395 XR.'
     );

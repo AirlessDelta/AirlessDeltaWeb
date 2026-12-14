@@ -11,6 +11,11 @@ export function buildMachineWhatsAppQuoteUrl(machineName) {
   return `https://wa.me/${deltaData.empresa.whatsappClean}?text=${encodeURIComponent(text)}`;
 }
 
+export function buildQuotationEmailUrl(message) {
+  const subject = 'Solicitud de cotización formal - DELTA';
+  return `mailto:${deltaData.empresa.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+}
+
 /**
  * Función pura para estructurar el mensaje de cotización para WhatsApp con sanitización anti-inyección
  */

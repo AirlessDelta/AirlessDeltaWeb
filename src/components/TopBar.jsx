@@ -17,7 +17,7 @@ export default function TopBar() {
             className="flex items-center gap-1.5 hover:text-white transition-colors flex-shrink-0"
           >
             <Phone className="w-3.5 h-3.5 text-blue" />
-            <span className="font-barlow font-medium">WhatsApp: {empresa.celularWhatsapp}</span>
+            <span className="font-barlow font-medium">WhatsApp de prueba: {empresa.celularWhatsapp}</span>
           </a>
           <span className="hidden sm:inline text-line/40">|</span>
           <a
