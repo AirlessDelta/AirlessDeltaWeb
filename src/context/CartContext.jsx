@@ -11,9 +11,16 @@ export function buildMachineWhatsAppQuoteUrl(machineName) {
   return `https://wa.me/${deltaData.empresa.whatsappClean}?text=${encodeURIComponent(text)}`;
 }
 
-export function buildQuotationEmailUrl(message) {
+export function buildQuotationGmailUrl(message) {
   const subject = 'Solicitud de cotización formal - DELTA';
-  return `mailto:${deltaData.empresa.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: deltaData.empresa.email,
+    su: subject,
+    body: message,
+  });
+  return `https://mail.google.com/mail/?${params.toString()}`;
 }
 
 /**

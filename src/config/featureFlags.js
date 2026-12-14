@@ -3,7 +3,7 @@
  * Cambia cualquier bandera a `true` o limpia `modulosEnDesarrollo` cuando se habilite la entrega final.
  */
 export const featureFlags = {
-  carritoCotizacion: false,
+  carritoCotizacion: true,
   calculadoraBoquillas: false,
   vistaTablaMaquinaria: false,
 

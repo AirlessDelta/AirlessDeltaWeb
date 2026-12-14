@@ -20,7 +20,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { buildQuotationEmailUrl, useCart } from '../context/CartContext';
+import { buildQuotationGmailUrl, useCart } from '../context/CartContext';
 import { deltaData } from '../data/deltaData';
 
 /**
@@ -419,11 +419,13 @@ export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToa
             </button>
 
             <a
-              href={buildQuotationEmailUrl(generarMensajeWhatsApp())}
+              href={buildQuotationGmailUrl(generarMensajeWhatsApp())}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full min-h-[48px] px-4 bg-white border border-line hover:border-navy text-navy text-sm font-condensed font-bold uppercase flex items-center justify-center gap-2 transition-colors"
             >
               <Mail className="w-4 h-4" />
-              Preparar correo
+              Abrir Gmail
             </a>
 
             {/* Fila de Acciones Secundarias */}
@@ -457,7 +459,7 @@ export default function ModalCarritoCotizacion({ onNavegarApartado, onMostrarToa
             
             <div className="text-center pt-1">
               <span className="text-[11px] font-barlow text-muted block">
-                WhatsApp de prueba: <strong>{deltaData.empresa.celularWhatsapp}</strong> · {deltaData.empresa.horario}
+                WhatsApp de ventas: <strong>{deltaData.empresa.celularWhatsapp}</strong> · {deltaData.empresa.horario}
               </span>
             </div>
           </div>

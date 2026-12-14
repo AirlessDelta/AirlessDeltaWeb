@@ -17,7 +17,7 @@ export default function TopBar() {
             className="flex items-center gap-1.5 hover:text-white transition-colors flex-shrink-0"
           >
             <Phone className="w-3.5 h-3.5 text-blue" />
-            <span className="font-barlow font-medium">WhatsApp de prueba: {empresa.celularWhatsapp}</span>
+            <span className="font-barlow font-medium">WhatsApp de ventas: {empresa.celularWhatsapp}</span>
           </a>
           <span className="hidden sm:inline text-line/40">|</span>
           <a
@@ -28,7 +28,9 @@ export default function TopBar() {
           </a>
           <span className="hidden md:inline text-line/40">|</span>
           <a
-            href={`mailto:${empresa.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(empresa.email)}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden md:flex items-center gap-1.5 hover:text-white transition-colors flex-shrink-0"
           >
             <Mail className="w-3.5 h-3.5 text-blue" />

@@ -99,7 +99,7 @@ export default function Footer({ setApartadoActivo, onScrollToTop }) {
               </p>
               <p>
                 <strong className="text-white block font-condensed uppercase tracking-wider text-xs">
-                  Teléfono fijo / WhatsApp de prueba:
+                  Teléfono fijo / WhatsApp de ventas:
                 </strong>
                 {empresa.telefonoFijo} · {empresa.celularWhatsapp}
               </p>

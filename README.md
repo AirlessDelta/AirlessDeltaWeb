@@ -61,7 +61,7 @@ Desarrollado en **React** con **Vite** y **Tailwind CSS**, con datos reales extr
 8. **Cotización & Contacto**:
    - Formulario de cotización con selector dinámico de los 13 modelos de maquinaria.
    - Validación nativa y feedback accesible `aria-live="polite"`.
-   - Opciones para preparar una solicitud en WhatsApp de prueba (+503 7175 0153) o en correo (ventas@airlessdelta.com); la persona debe confirmar el envío en su aplicación.
+   - Opciones para preparar una solicitud por WhatsApp de ventas (+503 6030 7155) o Gmail (ventas@airlessdelta.com); la persona debe confirmar el envío en la aplicación.
    - Fijo central: +503 2319-4425 | Email: ventas@airlessdelta.com.
 
 ---

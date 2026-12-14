@@ -6,7 +6,7 @@ import ToastSnackbar from './components/ToastSnackbar';
 import ModalFichaTecnica from './components/ModalFichaTecnica';
 import ModalCarritoCotizacion from './components/ModalCarritoCotizacion';
 import ModuloEnConstruccion from './components/ModuloEnConstruccion';
-import { CartProvider, buildMachineWhatsAppQuoteUrl } from './context/CartContext';
+import { CartProvider } from './context/CartContext';
 import { featureFlags } from './config/featureFlags';
 import SeoMetadata from './components/SeoMetadata';
 import { getRouteIdFromLocation, siteRoutes } from './config/siteSeo';
@@ -30,6 +30,7 @@ export default function App() {
   const [apartadoActivo, setApartadoActivo] = useState(() =>
     getRouteIdFromLocation(window.location.pathname, window.location.hash)
   );
+  const [modeloPrecargado, setModeloPrecargado] = useState('');
   const [maquinaModal, setMaquinaModal] = useState(null);
   const [toast, setToast] = useState(null); // { mensaje, tipo }
   const lenis = useLenis();
@@ -69,10 +70,6 @@ export default function App() {
     }, 4000);
   };
 
-  const handleCotizarModelo = (nombreModelo) => {
-    window.open(buildMachineWhatsAppQuoteUrl(nombreModelo), '_blank', 'noopener,noreferrer');
-  };
-
   const navegarApartado = (id) => {
     const routeId = siteRoutes[id] ? id : 'inicio';
     const path = siteRoutes[routeId].path;
@@ -81,6 +78,11 @@ export default function App() {
     }
     setApartadoActivo(routeId);
     scrollToTop();
+  };
+
+  const handleCotizarModelo = (nombreModelo) => {
+    setModeloPrecargado(nombreModelo);
+    navegarApartado('contacto');
   };
 
   const renderApartado = () => {
@@ -124,6 +126,7 @@ export default function App() {
       case 'contacto':
         return (
           <Contacto
+            modeloPrecargado={modeloPrecargado}
             onMostrarToast={mostrarToast}
           />
         );

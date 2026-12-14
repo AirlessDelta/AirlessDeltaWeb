@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import Contacto from '../vistas/Contacto';
 import {
-  buildContactEmailUrl,
+  buildContactGmailUrl,
   buildContactMessage,
   buildContactWhatsAppUrl,
 } from '../vistas/Contacto';
-import { buildQuotationEmailUrl } from '../context/CartContext';
+import { buildQuotationGmailUrl } from '../context/CartContext';
 
 const formData = {
   nombre: 'Ana Pérez',
@@ -17,27 +20,64 @@ const formData = {
 };
 
 describe('Canales para solicitudes de contacto', () => {
-  it('prepara el borrador de WhatsApp para el número de prueba e incluye los datos', () => {
-    const url = new URL(buildContactWhatsAppUrl(formData, '50371750153'));
+  it('deja equipo y material sin preseleccionar cuando no se especifica un modelo', () => {
+    const html = renderToString(React.createElement(Contacto));
 
-    expect(`${url.origin}${url.pathname}`).toBe('https://wa.me/50371750153');
+    expect(html).toMatch(/<option value="" selected="">Sin seleccionar equipo \(opcional\)/);
+    expect(html).toMatch(/<option value="" selected="">Sin seleccionar material \(opcional\)/);
+  });
+
+  it('precarga un solo producto en el selector del formulario', () => {
+    const html = renderToString(
+      React.createElement(Contacto, { modeloPrecargado: 'DELTA ULTRA MAX II 495 XR' })
+    );
+
+    expect(html).toMatch(
+      /<option value="DELTA ULTRA MAX II 495 XR" selected="">DELTA ULTRA MAX II 495 XR/
+    );
+  });
+
+  it('incluye únicamente el equipo o material que se seleccionó en el mensaje', () => {
+    const soloEquipo = buildContactMessage({
+      ...formData,
+      equipoInteres: 'DELTA ULTRA MAX II 495 XR',
+      tipoMaterial: '',
+    });
+    expect(soloEquipo).toContain('Equipo de interés: DELTA ULTRA MAX II 495 XR');
+    expect(soloEquipo).not.toContain('Material:');
+
+    const soloMaterial = buildContactMessage({
+      ...formData,
+      equipoInteres: '',
+      tipoMaterial: 'Pintura Látex / Acrílica',
+    });
+    expect(soloMaterial).not.toContain('Equipo de interés:');
+    expect(soloMaterial).toContain('Material: Pintura Látex / Acrílica');
+  });
+
+  it('prepara el borrador de WhatsApp para el número de ventas e incluye los datos', () => {
+    const url = new URL(buildContactWhatsAppUrl(formData, '50360307155'));
+
+    expect(`${url.origin}${url.pathname}`).toBe('https://wa.me/50360307155');
     expect(url.searchParams.get('text')).toContain('ana@example.com');
     expect(url.searchParams.get('text')).toContain('Cotizar para un proyecto residencial');
   });
 
-  it('prepara un correo dirigido a ventas con el mismo contenido de la solicitud', () => {
-    const url = new URL(buildContactEmailUrl(formData, 'ventas@airlessdelta.com'));
+  it('abre Gmail de ventas con destinatario, asunto y borrador de cotización', () => {
+    const url = new URL(buildContactGmailUrl(formData, 'ventas@airlessdelta.com'));
 
-    expect(url.protocol).toBe('mailto:');
-    expect(url.pathname).toBe('ventas@airlessdelta.com');
-    expect(url.searchParams.get('subject')).toContain('DELTA 395 XR');
+    expect(url.origin + url.pathname).toBe('https://mail.google.com/mail/');
+    expect(url.searchParams.get('view')).toBe('cm');
+    expect(url.searchParams.get('to')).toBe('ventas@airlessdelta.com');
+    expect(url.searchParams.get('su')).toContain('DELTA 395 XR');
     expect(url.searchParams.get('body')).toBe(buildContactMessage(formData));
   });
 
-  it('prepara por correo el mensaje formal de la cotización del carrito', () => {
-    const url = new URL(buildQuotationEmailUrl('SOLICITUD DE COTIZACIÓN FORMAL'));
+  it('abre Gmail de ventas con el mensaje formal de la cotización del carrito', () => {
+    const url = new URL(buildQuotationGmailUrl('SOLICITUD DE COTIZACIÓN FORMAL'));
 
-    expect(url.pathname).toBe('ventas@airlessdelta.com');
+    expect(url.origin + url.pathname).toBe('https://mail.google.com/mail/');
+    expect(url.searchParams.get('to')).toBe('ventas@airlessdelta.com');
     expect(url.searchParams.get('body')).toBe('SOLICITUD DE COTIZACIÓN FORMAL');
   });
 });

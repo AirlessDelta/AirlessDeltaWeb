@@ -4,16 +4,18 @@ import { deltaData } from '../data/deltaData';
 
 export function buildContactMessage(formData) {
   const sanitize = (value) => (typeof value === 'string' ? value.replace(/[<>]/g, '').trim().slice(0, 500) : '');
+  const equipoInteres = sanitize(formData.equipoInteres);
+  const tipoMaterial = sanitize(formData.tipoMaterial);
   const fields = [
     'Hola Grupo Partes El Salvador, deseo solicitar una cotización.',
     `Nombre: ${sanitize(formData.nombre)}`,
     `Empresa: ${sanitize(formData.empresa) || 'No indicada'}`,
     `Correo: ${sanitize(formData.email)}`,
     `Teléfono: ${sanitize(formData.telefono)}`,
-    `Equipo de interés: ${sanitize(formData.equipoInteres)}`,
-    `Material: ${sanitize(formData.tipoMaterial)}`,
-    `Mensaje: ${sanitize(formData.mensaje) || 'Sin mensaje adicional'}`,
   ];
+  if (equipoInteres) fields.push(`Equipo de interés: ${equipoInteres}`);
+  if (tipoMaterial) fields.push(`Material: ${tipoMaterial}`);
+  fields.push(`Mensaje: ${sanitize(formData.mensaje) || 'Sin mensaje adicional'}`);
 
   return fields.join('\n');
 }
@@ -22,9 +24,18 @@ export function buildContactWhatsAppUrl(formData, whatsappClean) {
   return `https://wa.me/${whatsappClean}?text=${encodeURIComponent(buildContactMessage(formData))}`;
 }
 
-export function buildContactEmailUrl(formData, email) {
-  const subject = `Solicitud de cotización - ${formData.equipoInteres}`;
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildContactMessage(formData))}`;
+function buildContactEmailDraft(formData) {
+  const intereses = [formData.equipoInteres, formData.tipoMaterial].filter(Boolean).join(' - ');
+  return {
+    subject: intereses ? `Solicitud de cotización - ${intereses}` : 'Solicitud de cotización DELTA',
+    body: buildContactMessage(formData),
+  };
+}
+
+export function buildContactGmailUrl(formData, email) {
+  const { subject, body } = buildContactEmailDraft(formData);
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject, body });
+  return `https://mail.google.com/mail/?${params.toString()}`;
 }
 
 /**
@@ -42,8 +53,8 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
     empresa: '',
     email: '',
     telefono: '',
-    equipoInteres: modeloPrecargado || 'DELTA ULTRA MAX II 395 XR',
-    tipoMaterial: 'Pintura Látex / Acrílica',
+    equipoInteres: modeloPrecargado || '',
+    tipoMaterial: '',
     mensaje: '',
     honeypot: '',
   });
@@ -83,6 +94,10 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
       errs.telefono = 'Ingrese un número telefónico válido (ej: +503 7000-0000).';
     }
 
+    if (!sanitize(formData.equipoInteres) && !sanitize(formData.tipoMaterial)) {
+      errs.interes = 'Seleccione un equipo, un material o ambos para su cotización.';
+    }
+
     return errs;
   };
 
@@ -106,7 +121,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
       setUltimoEnvio(ahora);
       setSubmitted(true);
       if (onMostrarToast) {
-        onMostrarToast('Solicitud lista. Elija WhatsApp o correo y pulse enviar en la aplicación.', 'info');
+        onMostrarToast('Solicitud lista. Elija WhatsApp o Gmail y confirme el envío en la aplicación.', 'info');
       }
     }
   };
@@ -145,7 +160,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
               className="btn-primary py-3 px-6 text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               <Phone className="w-4 h-4 text-emerald-400" />
-              <span>WHATSAPP DE PRUEBA ({empresa.celularWhatsapp})</span>
+              <span>WHATSAPP DE VENTAS ({empresa.celularWhatsapp})</span>
             </button>
           </div>
           <p className="font-barlow text-sm sm:text-base text-muted mt-2 max-w-2xl">
@@ -176,7 +191,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                     SOLICITUD LISTA PARA ENVIAR
                     </h4>
                     <p className="font-barlow text-sm mt-1">
-                    Aún no se ha enviado. Elija un medio y luego confirme el envío en WhatsApp o en su aplicación de correo.
+                    Aún no se ha enviado. Abra WhatsApp o Gmail con el borrador listo y confirme el envío en la aplicación.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                     <a
@@ -189,11 +204,13 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                       Abrir WhatsApp
                     </a>
                     <a
-                      href={buildContactEmailUrl(formData, empresa.email)}
+                      href={buildContactGmailUrl(formData, empresa.email)}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="btn-primary min-h-[48px] px-4 text-sm font-condensed font-bold uppercase flex items-center justify-center gap-2"
                     >
                       <Mail className="w-4 h-4" />
-                      Preparar correo
+                      Abrir Gmail
                     </a>
                     </div>
                   </div>
@@ -297,14 +314,20 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
               {/* Selector de Maquinaria Refinado (SkillNexthezia select-industrial) */}
               <div>
                 <label htmlFor="equipo" className="font-condensed text-xs font-bold uppercase tracking-wider text-muted block mb-1">
-                  EQUIPO O LÍNEA DE INTERÉS *
+                  EQUIPO O LÍNEA DE INTERÉS
                 </label>
                 <select
                   id="equipo"
                   value={formData.equipoInteres}
-                  onChange={(e) => setFormData({ ...formData, equipoInteres: e.target.value })}
+                  aria-invalid={Boolean(errors.interes)}
+                  aria-describedby={errors.interes ? 'interes-error' : undefined}
+                  onChange={(e) => {
+                    setFormData({ ...formData, equipoInteres: e.target.value });
+                    if (errors.interes) setErrors({ ...errors, interes: '' });
+                  }}
                   className="input-industrial select-industrial font-semibold text-navy"
                 >
+                  <option value="">Sin seleccionar equipo (opcional)</option>
                   <optgroup label="Línea Eléctrica Brushless">
                     <option value="DELTA ULTRA MAX II 395 XR">DELTA ULTRA MAX II 395 XR (1500W · 2.0 L/min)</option>
                     <option value="DELTA ULTRA MAX II 495 XR">DELTA ULTRA MAX II 495 XR (2300W · 2.2 L/min)</option>
@@ -314,15 +337,15 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                   </optgroup>
                   <optgroup label="Línea Gasolina Motor Honda">
                     <option value="DELTA GMAX II 7900">DELTA GMAX II 7900 (Honda 6.5 HP · 8.7 L/min)</option>
-                    <option value="DELTA H20-1 Señalización Vial">DELTA H20-1 (Señalización Vial 1 Línea)</option>
-                    <option value="DELTA H20-4 Señalización Vial">DELTA H20-4 (Señalización Vial Doble Pistola)</option>
+                    <option value="DELTA H20-1">DELTA H20-1 (Señalización Vial 1 Línea)</option>
+                    <option value="DELTA H20-4">DELTA H20-4 (Señalización Vial Doble Pistola)</option>
                   </optgroup>
                   <optgroup label="Mortero, Cemento y Concreto">
-                    <option value="DELTA DT-311 Rociadora Mortero">DELTA DT-311 Rociadora de Cemento y Decoblock</option>
-                    <option value="DELTA DT-511 Proyectora Mortero">DELTA DT-511 Proyectora de Mortero 7500W</option>
-                    <option value="DELTA DT-711 Proyectora Mortero">DELTA DT-711 Proyectora Industrial 9000W</option>
-                    <option value="DELTA DT-5500 Bomba Concreto">DELTA DT-5500 Bomba para Columnas y Plafón</option>
-                    <option value="DELTA DT-7500 Bomba Concreto">DELTA DT-7500 Bomba para Llenado de Losas</option>
+                    <option value="DELTA DT-311">DELTA DT-311 Rociadora de Cemento y Decoblock</option>
+                    <option value="DELTA DT-511">DELTA DT-511 Proyectora de Mortero 7500W</option>
+                    <option value="DELTA DT-711">DELTA DT-711 Proyectora Industrial 9000W</option>
+                    <option value="DELTA DT-5500">DELTA DT-5500 Bomba para Columnas y Plafón</option>
+                    <option value="DELTA DT-7500">DELTA DT-7500 Bomba para Llenado de Losas</option>
                   </optgroup>
                   <optgroup label="Accesorios y Repuestos">
                     <option value="Accesorios Oficiales">Pistolas, boquillas RAC/FFLP, mangueras</option>
@@ -340,9 +363,15 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                 <select
                   id="material"
                   value={formData.tipoMaterial}
-                  onChange={(e) => setFormData({ ...formData, tipoMaterial: e.target.value })}
+                  aria-invalid={Boolean(errors.interes)}
+                  aria-describedby={errors.interes ? 'interes-error' : undefined}
+                  onChange={(e) => {
+                    setFormData({ ...formData, tipoMaterial: e.target.value });
+                    if (errors.interes) setErrors({ ...errors, interes: '' });
+                  }}
                   className="input-industrial select-industrial"
                 >
+                  <option value="">Sin seleccionar material (opcional)</option>
                   <option value="Pintura Látex / Acrílica">Pintura Látex / Acrílica (Paredes y Cielos)</option>
                   <option value="Esmalte y Anticorrosivo">Esmalte sintético y anticorrosivo para metales</option>
                   <option value="Epóxica para pisos">Pintura epóxica para pisos de naves o parqueos</option>
@@ -352,6 +381,14 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                   <option value="Mortero o Cemento Colado">Mortero proyectado, decoblock o concreto</option>
                 </select>
               </div>
+              <p className="font-barlow text-xs text-muted">
+                Puedes cotizar solo un equipo, solo un material o ambos.
+              </p>
+              {errors.interes && (
+                <p id="interes-error" role="alert" className="text-red-600 text-xs font-barlow">
+                  {errors.interes}
+                </p>
+              )}
 
               {/* Mensaje */}
               <div>
@@ -398,7 +435,7 @@ export default function Contacto({ modeloPrecargado, onMostrarToast }) {
                       Teléfonos de Atención:
                     </strong>
                     <span>Fijo: {empresa.telefonoFijo}</span>
-                    <span className="block text-navy font-semibold">WhatsApp de prueba: {empresa.celularWhatsapp}</span>
+                    <span className="block text-navy font-semibold">WhatsApp de ventas: {empresa.celularWhatsapp}</span>
                   </div>
                 </div>
 
