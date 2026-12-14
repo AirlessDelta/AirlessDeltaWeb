@@ -7,7 +7,7 @@
     "caudal": "2.0 L/min",
     "motor": "Brushless 220V (1500W)",
     "boquilla": "0.021",
-    "imagen": "/img/maquinas/395-xr.webp"
+    "imagen": "/img/maquinas/hero-395-xr.jpg"
   },
   {
     "id": "1095-xp",
@@ -17,7 +17,7 @@
     "caudal": "4.8 L/min",
     "motor": "Brushless 110V (3000W)",
     "boquilla": "0.037",
-    "imagen": "/img/maquinas/1095-xp.webp"
+    "imagen": "/img/maquinas/hero-1095-xp.jpg"
   },
   {
     "id": "mark-v",
@@ -27,7 +27,7 @@
     "caudal": "6.3 L/min",
     "motor": "Brushless 220V (4000W)",
     "boquilla": "0.047",
-    "imagen": "/img/maquinas/mark-v.webp"
+    "imagen": "/img/maquinas/hero-mark-v.jpg"
   },
   {
     "id": "gmax-7900",
@@ -37,6 +37,6 @@
     "caudal": "8.7 L/min",
     "motor": "HONDA 6.5 HP",
     "boquilla": "0.047",
-    "imagen": "/img/maquinas/gmax-7900.webp"
+    "imagen": "/img/maquinas/hero-gmax-7900.jpg"
   }
 ]
