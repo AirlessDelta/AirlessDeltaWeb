@@ -8,6 +8,18 @@
   NODE_VERSION = "20"
 
 [[redirects]]
+  from = "https://airlessdelta.netlify.app/*"
+  to = "https://www.airlessdelta.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://airlessdelta.netlify.app/*"
+  to = "https://www.airlessdelta.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
