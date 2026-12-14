@@ -87,11 +87,11 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
             {/* Columna Izquierda: Propuesta técnica directa sin cajas KPI artificiales */}
             <div>
               <h1 className="font-condensed font-bold text-[34px] leading-[1.08] sm:text-[48px] lg:text-[58px] uppercase tracking-tight text-white mb-4">
-                SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS
+                Máquinas Airless DELTA en El Salvador
               </h1>
 
               <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-4">
-                Somos especialistas en tecnología de pulverización Airless y soluciones para proyectos de recubrimiento. Conocemos las exigencias de cada aplicación y las características de los materiales para recomendar el equipo adecuado, optimizar los procesos y garantizar un desempeño eficiente.
+                Somos especialistas en máquinas airless en El Salvador y soluciones de pulverización para proyectos de pintura y recubrimiento. Conocemos las exigencias de cada aplicación y las características de los materiales para recomendar el equipo adecuado, optimizar los procesos y garantizar un desempeño eficiente.
               </p>
               <p className="font-barlow text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl mb-7">
                 Asesoría técnica personalizada, visitas de campo, capacitaciones y servicios especializados de mantenimiento y reparación, acompañamiento y respaldo técnico en cada etapa de tu proyecto, con formación técnica de operador y técnico airless.

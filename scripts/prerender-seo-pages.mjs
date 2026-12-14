@@ -39,6 +39,9 @@ const renderPage = (routeId, page) => {
     html = html.replace(/<link\s+rel="preload"\s+as="image"[^>]*\/?>/gi, '');
   }
   html = replaceMeta(html, 'name', 'description', page.description);
+  if (page.keywords) {
+    html = replaceMeta(html, 'name', 'keywords', page.keywords);
+  }
   html = replaceMeta(html, 'name', 'robots', page.indexable ? 'index, follow' : 'noindex, follow');
 
   const canonical = `<link rel="canonical" href="${getCanonicalUrl(routeId)}" />`;

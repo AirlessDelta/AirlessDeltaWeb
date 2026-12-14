@@ -25,6 +25,9 @@ export default function SeoMetadata({ routeId }) {
 
     document.title = page.title;
     setMetaContent('name', 'description', page.description);
+    if (page.keywords) {
+      setMetaContent('name', 'keywords', page.keywords);
+    }
     setMetaContent('name', 'robots', page.indexable ? 'index, follow' : 'noindex, follow');
     setMetaContent('property', 'og:title', page.title);
     setMetaContent('property', 'og:description', page.description);

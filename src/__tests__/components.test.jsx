@@ -96,8 +96,8 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
         <Inicio setApartadoActivo={() => {}} onVerFicha={() => {}} />
       </CartProvider>
     );
-    expect(html).toContain('SOLUCIONES PROFESIONALES CON PULVERIZADORES AIRLESS');
-    expect(html).toContain('Somos especialistas en tecnología de pulverización Airless');
+    expect(html).toContain('Máquinas Airless DELTA en El Salvador');
+    expect(html).toContain('máquinas airless en El Salvador');
     expect(html).toContain('Asesoría técnica personalizada, visitas de campo');
     expect(html).toContain('SERIE PROFESIONAL 2027');
     expect(html).toContain('DELTA GMAX II 7900');

@@ -47,4 +47,12 @@ describe('SEO y rutas del sitio', () => {
     expect(org.alternateName).toContain('Airlessdelta');
     expect(website.alternateName).toBe('Airlessdelta');
   });
+
+  it('incluye palabras clave comerciales relevantes en cada ruta indexable', () => {
+    expect(siteRoutes.inicio.keywords).toContain('máquinas airless en El Salvador');
+    expect(siteRoutes.maquinaria.keywords).toContain('catalogo maquinaria airless DELTA');
+    expect(siteRoutes.repuestos.keywords).toContain('repuestos originales DELTA');
+    expect(siteRoutes.aplicaciones.keywords).toContain('aplicaciones airless El Salvador');
+    expect(siteRoutes.contacto.keywords).toContain('cotizar máquina airless El Salvador');
+  });
 });
