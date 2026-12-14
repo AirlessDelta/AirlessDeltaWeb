@@ -1,10 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deltaData } from '../data/deltaData';
 import { buildMachineWhatsAppQuoteUrl } from '../context/CartContext';
 
 describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
+  it('asigna las fotos compartidas al escaparate y verifica que existan', () => {
+    const modelosHero = JSON.parse(readFileSync(resolve('src/data/heroMaquinas.json'), 'utf8'));
+
+    expect(modelosHero.map(({ id, imagen }) => [id, imagen])).toEqual([
+      ['395-xr', '/img/maquinas/hero-395-xr.jpg'],
+      ['1095-xp', '/img/maquinas/hero-1095-xp.jpg'],
+      ['mark-v', '/img/maquinas/hero-mark-v.jpg'],
+      ['gmax-7900', '/img/maquinas/hero-gmax-7900.jpg'],
+    ]);
+    modelosHero.forEach(({ imagen }) => {
+      expect(existsSync(resolve('public', imagen.slice(1)))).toBe(true);
+    });
+  });
+
   it('contiene la información oficial de la empresa Grupo Partes El Salvador', () => {
     expect(deltaData.empresa.nombre).toContain('DELTA');
     expect(deltaData.empresa.distribuidorOficial).toBe('GRUPO PARTES');
