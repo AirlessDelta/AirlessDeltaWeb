@@ -4,8 +4,10 @@ import { fileURLToPath } from 'node:url';
 import {
   buildStructuredData,
   getCanonicalUrl,
+  siteName,
   siteRoutes,
   socialImage,
+  socialImageAlt,
 } from '../src/config/siteSeo.js';
 import { siteOrigin } from '../src/config/siteOrigin.js';
 
@@ -41,16 +43,18 @@ const renderPage = (routeId, page) => {
 
   const canonical = `<link rel="canonical" href="${getCanonicalUrl(routeId)}" />`;
   html = replaceOrInsert(html, /<link\s+rel="canonical"[^>]*\/?>/i, canonical);
+  const hreflang = `<link rel="alternate" hreflang="es-SV" href="${getCanonicalUrl(routeId)}" />`;
+  html = replaceOrInsert(html, /<link\s+rel="alternate"\s+hreflang="es-SV"[^>]*\/?>/i, hreflang);
 
   const metaTags = [
     ['property', 'og:type', 'website'],
     ['property', 'og:locale', 'es_SV'],
-    ['property', 'og:site_name', 'DELTA Industrial Spray Machines'],
+    ['property', 'og:site_name', siteName],
     ['property', 'og:title', page.title],
     ['property', 'og:description', page.description],
     ['property', 'og:url', getCanonicalUrl(routeId)],
     ['property', 'og:image', socialImage],
-    ['property', 'og:image:alt', 'Estructura metálica industrial en construcción'],
+    ['property', 'og:image:alt', socialImageAlt],
     ['name', 'twitter:card', 'summary_large_image'],
     ['name', 'twitter:title', page.title],
     ['name', 'twitter:description', page.description],

@@ -2,8 +2,10 @@ import { useEffect } from 'react';
 import {
   buildStructuredData,
   getCanonicalUrl,
+  siteName,
   siteRoutes,
   socialImage,
+  socialImageAlt,
 } from '../config/siteSeo';
 
 const setMetaContent = (attribute, name, content) => {
@@ -26,12 +28,12 @@ export default function SeoMetadata({ routeId }) {
     setMetaContent('name', 'robots', page.indexable ? 'index, follow' : 'noindex, follow');
     setMetaContent('property', 'og:title', page.title);
     setMetaContent('property', 'og:description', page.description);
-    setMetaContent('property', 'og:site_name', 'DELTA Industrial Spray Machines');
+    setMetaContent('property', 'og:site_name', siteName);
     setMetaContent('property', 'og:type', 'website');
     setMetaContent('property', 'og:locale', 'es_SV');
     setMetaContent('property', 'og:url', canonicalUrl);
     setMetaContent('property', 'og:image', socialImage);
-    setMetaContent('property', 'og:image:alt', 'Estructura metálica industrial en construcción');
+    setMetaContent('property', 'og:image:alt', socialImageAlt);
     setMetaContent('name', 'twitter:card', 'summary_large_image');
     setMetaContent('name', 'twitter:title', page.title);
     setMetaContent('name', 'twitter:description', page.description);

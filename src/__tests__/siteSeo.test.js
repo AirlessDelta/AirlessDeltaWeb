@@ -37,4 +37,14 @@ describe('SEO y rutas del sitio', () => {
     expect(products[0].name).toBe(deltaData.maquinas[0].nombre);
     expect(products[0]).not.toHaveProperty('offers');
   });
+
+  it('incluye Airlessdelta en los metadatos y datos estructurados', () => {
+    const data = buildStructuredData('inicio');
+    const org = data['@graph'].find((item) => item['@type'] === 'Organization');
+    const website = data['@graph'].find((item) => item['@type'] === 'WebSite');
+
+    expect(siteRoutes.inicio.title).toContain('Airlessdelta');
+    expect(org.alternateName).toContain('Airlessdelta');
+    expect(website.alternateName).toBe('Airlessdelta');
+  });
 });
