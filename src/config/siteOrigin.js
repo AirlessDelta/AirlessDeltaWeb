@@ -1,1 +1,1 @@
-export const siteOrigin = 'https://airlessdelta.netlify.app';
+export const siteOrigin = 'https://airlessdelta.com';

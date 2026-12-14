@@ -9,6 +9,10 @@ import {
 } from '../config/siteSeo';
 
 describe('SEO y rutas del sitio', () => {
+  it('usa el dominio público como origen canónico', () => {
+    expect(siteOrigin).toBe('https://airlessdelta.com');
+  });
+
   it('resuelve las rutas limpias y conserva enlaces antiguos con hash', () => {
     expect(getRouteIdFromLocation('/maquinaria/')).toBe('maquinaria');
     expect(getRouteIdFromLocation('/maquinaria')).toBe('maquinaria');
