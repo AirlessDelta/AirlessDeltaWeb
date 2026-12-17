@@ -124,6 +124,43 @@ select:focus-visible,
   scrollbar-width: none !important;
 }
 
+media-controller > .sutro-central-play {
+  transition: opacity 180ms ease, transform 180ms ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+media-controller:not([mediapaused]) > .sutro-central-play {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.82);
+}
+
+media-controller[mediapaused] > .sutro-control-bar {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+media-controller.is-fullscreen,
+media-controller:fullscreen,
+media-controller:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  background: #000000;
+}
+
+media-controller.is-fullscreen video,
+media-controller:fullscreen video,
+media-controller:-webkit-full-screen video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center;
+}
+
 /* Base reset: Industrial Hallmark styling - crisp borders & precision */
 * {
   border-radius: 0;

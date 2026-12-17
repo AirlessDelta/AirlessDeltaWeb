@@ -10,6 +10,7 @@ import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
 import CalculadoraBoquillas from '../components/CalculadoraBoquillas';
+import CarouselMaquinas from '../components/CarouselMaquinas';
 import heroMaquinas from '../data/heroMaquinas.json';
 
 export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
@@ -314,6 +315,9 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
           </div>
         </section>
       )}
+
+      {/* CARRUSEL DE OTRAS MÁQUINAS (Título: PULVERIZADORAS DE PINTURA AIRLESS) */}
+      <CarouselMaquinas />
 
       {/* 4. EQUIPOS DESTACADOS DEL CATÁLOGO (Tarjetas proporcionadas sin cajas internas anidadas) */}
       <section className="py-14 lg:py-20 bg-white border-y border-line">

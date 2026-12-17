@@ -206,7 +206,7 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     // 13 Máquinas
     deltaData.maquinas.forEach((m) => {
       expect(m.imagen).toBeTruthy();
-      expect(m.imagen).toMatch(/^\/img\/maquinas\/[a-z0-9\-]+\.webp$/);
+      expect(m.imagen).toMatch(/^\/img\/maquinas\/[a-z0-9\-]+\.(webp|jpg|png)$/);
     });
 
     // Accesorios

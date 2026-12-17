@@ -86,9 +86,11 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('<li>DELTA ULTRA MAX II 395 XR</li>');
     expect(html).toContain('<li>DELTA ULTRA MARK X</li>');
     expect(html).toContain('href="https://www.facebook.com/profile.php?id=61584221212292"');
+    expect(html).toContain('href="https://www.instagram.com/airlessdeltasv?lqvp=MXd4NXd1bmNuMXZlMg%3D%3D"');
     expect(html).toContain('href="https://www.tiktok.com/@airlesssv"');
-    expect(html.match(/rel="noopener noreferrer"/g)).toHaveLength(2);
+    expect(html.match(/rel="noopener noreferrer"/g)).toHaveLength(3);
     expect(html).toContain('lucide-facebook');
+    expect(html).toContain('lucide-instagram');
     expect(html).toContain('lucide-music2');
     expect(html).toContain('border-[#1877F2]');
     expect(html).toContain('text-[#25F4EE]');

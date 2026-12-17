@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Facebook, Music2 } from 'lucide-react';
+import { ArrowUp, Facebook, Instagram, Music2 } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 import { siteRoutes } from '../config/siteSeo';
@@ -48,7 +48,8 @@ export default function Footer({ setApartadoActivo, onScrollToTop }) {
             <div className="flex flex-wrap gap-2 mb-6">
               {empresa.redesSociales.map((red) => {
                 const esFacebook = red.nombre === 'Facebook';
-                const SocialIcon = esFacebook ? Facebook : Music2;
+                const esInstagram = red.nombre === 'Instagram';
+                const SocialIcon = esFacebook ? Facebook : esInstagram ? Instagram : Music2;
 
                 return (
                   <a
@@ -59,11 +60,19 @@ export default function Footer({ setApartadoActivo, onScrollToTop }) {
                     className={`inline-flex items-center gap-2 border px-3 py-2 font-condensed text-xs font-bold uppercase tracking-wide transition-colors ${
                       esFacebook
                         ? 'border-[#1877F2] bg-[#1877F2]/10 text-[#60A5FA] hover:bg-[#1877F2] hover:text-white'
-                        : 'border-[#FE2C55] bg-black text-white hover:border-[#25F4EE] hover:text-[#25F4EE]'
+                        : esInstagram
+                          ? 'border-[#E1306C] bg-[#E1306C]/10 text-[#F472B6] hover:bg-[#E1306C] hover:text-white'
+                          : 'border-[#FE2C55] bg-black text-white hover:border-[#25F4EE] hover:text-[#25F4EE]'
                     }`}
                   >
                     <SocialIcon
-                      className={`h-4 w-4 ${esFacebook ? '' : 'text-[#25F4EE] drop-shadow-[1px_1px_0_#FE2C55]'}`}
+                      className={`h-4 w-4 ${
+                        esFacebook
+                          ? ''
+                          : esInstagram
+                            ? ''
+                            : 'text-[#25F4EE] drop-shadow-[1px_1px_0_#FE2C55]'
+                      }`}
                       aria-hidden="true"
                     />
                     {red.nombre}

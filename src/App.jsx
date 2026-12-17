@@ -143,7 +143,7 @@ export default function App() {
 
   return (
     <CartProvider onMostrarToast={mostrarToast}>
-      <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-hidden selection:bg-blue selection:text-white">
+      <div className="min-h-[100dvh] flex flex-col bg-paper text-navy font-sans antialiased overflow-x-clip selection:bg-blue selection:text-white">
         <SeoMetadata routeId={apartadoActivo} />
 
         {/* 1. Header sticky con navegación Hallmark */}
