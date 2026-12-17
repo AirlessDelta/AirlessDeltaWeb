@@ -22,12 +22,16 @@ export default function CarouselMaquinas() {
 
     const updateHorizontalPosition = () => {
       const sectionRect = section.getBoundingClientRect();
+      const containerWidth = track.parentElement?.clientWidth ?? 0;
+      const horizontalDistance = Math.max(0, track.scrollWidth - containerWidth);
+      const hasHorizontalOverflow = horizontalDistance > 0;
+
+      section.style.height = hasHorizontalOverflow ? '300vh' : '100vh';
+
       const scrollDistance = section.offsetHeight - window.innerHeight;
       const progress = scrollDistance > 0
         ? Math.min(1, Math.max(0, -sectionRect.top / scrollDistance))
         : 0;
-      const containerWidth = track.parentElement?.clientWidth ?? 0;
-      const horizontalDistance = Math.max(0, track.scrollWidth - containerWidth);
 
       track.style.transform = `translate3d(${-progress * horizontalDistance}px, 0, 0)`;
       frameId = 0;
@@ -51,11 +55,11 @@ export default function CarouselMaquinas() {
   return (
     <section
       ref={sectionRef}
-      className="h-[400vh]"
+      className="h-[300vh]"
       aria-label="Carrusel horizontal de videos de TikTok"
     >
       <div className="sticky top-0 h-screen overflow-hidden flex items-center bg-white">
-        <div className="w-full max-w-[1240px] mx-auto px-4 lg:px-8">
+        <div className="w-[95%] max-w-none mx-auto px-4 lg:px-8">
           <div className="mb-8 pb-6 border-b border-line">
             <h2 className="font-condensed font-bold text-3xl sm:text-4xl uppercase text-navy tracking-tight">
               PULVERIZADORAS DE PINTURA AIRLESS
@@ -66,7 +70,7 @@ export default function CarouselMaquinas() {
           </div>
 
           <div className="overflow-hidden no-scrollbar" aria-label="Videos de TikTok de DELTA">
-            <div ref={trackRef} className="flex gap-4 w-max will-change-transform">
+            <div ref={trackRef} className="flex gap-4 w-max mx-auto will-change-transform">
               {videosTikTok.map((videoId) => (
                 <div
                   key={videoId}

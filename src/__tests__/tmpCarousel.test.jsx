@@ -23,5 +23,8 @@ describe('carousel temporal', () => {
     expect(html).toContain('loop=""');
     expect(html).toContain('no-scrollbar');
     expect(html).toContain('sticky top-0');
+    expect(html).toContain('h-[300vh]');
+    expect(html).toContain('w-[95%]');
+    expect(html).toContain('w-max mx-auto');
   });
 });
