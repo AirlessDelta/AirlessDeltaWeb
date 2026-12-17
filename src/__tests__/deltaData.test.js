@@ -163,6 +163,14 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     const pistolas = deltaData.accesorios.find((seccion) => seccion.id === 'pistolas');
     expect(pistolas.documento).toBe('/catalogos/pistola-airless-7200-psi.pdf');
     expect(existsSync(resolve('public', pistolas.documento.slice(1)))).toBe(true);
+    const imagenes = deltaData.accesorios.flatMap((seccion) =>
+      seccion.items.map((item) => item.imagen)
+    );
+    expect(new Set(imagenes).size).toBe(22);
+    imagenes.forEach((imagen) => {
+      expect(imagen).toMatch(/^\/img\/accesorios\/productos\/[a-z0-9-]+\.webp$/);
+      expect(existsSync(resolve('public', imagen.slice(1)))).toBe(true);
+    });
   });
 
   it('contiene el cronograma de mantenimiento oficial en 4 fases', () => {
@@ -204,7 +212,8 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     // Accesorios
     deltaData.accesorios.forEach((acc) => {
       expect(acc.imagen).toBeTruthy();
-      expect(acc.imagen).toMatch(/^\/img\/accesorios\/accesorio-\d+\.png$/);
+      expect(acc.imagen).toMatch(/^\/img\/accesorios\/productos\/[a-z0-9-]+\.webp$/);
+      expect(existsSync(resolve('public', acc.imagen.slice(1)))).toBe(true);
     });
 
     // Repuestos

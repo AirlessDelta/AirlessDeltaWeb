@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Facebook, Music2 } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 import { siteRoutes } from '../config/siteSeo';
@@ -42,6 +42,36 @@ export default function Footer({ setApartadoActivo, onScrollToTop }) {
             <p className="font-barlow text-sm text-slate-400 leading-relaxed mb-6">
               Conocemos las exigencias de cada aplicación y los materiales para recomendar el equipo adecuado y optimizar resultados.
             </p>
+            <h4 className="font-condensed font-bold text-sm uppercase tracking-wider text-white mb-3">
+              SÍGUENOS
+            </h4>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {empresa.redesSociales.map((red) => {
+                const esFacebook = red.nombre === 'Facebook';
+                const SocialIcon = esFacebook ? Facebook : Music2;
+
+                return (
+                  <a
+                    key={red.nombre}
+                    href={red.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 border px-3 py-2 font-condensed text-xs font-bold uppercase tracking-wide transition-colors ${
+                      esFacebook
+                        ? 'border-[#1877F2] bg-[#1877F2]/10 text-[#60A5FA] hover:bg-[#1877F2] hover:text-white'
+                        : 'border-[#FE2C55] bg-black text-white hover:border-[#25F4EE] hover:text-[#25F4EE]'
+                    }`}
+                  >
+                    <SocialIcon
+                      className={`h-4 w-4 ${esFacebook ? '' : 'text-[#25F4EE] drop-shadow-[1px_1px_0_#FE2C55]'}`}
+                      aria-hidden="true"
+                    />
+                    {red.nombre}
+                    <span className="sr-only">(se abre en una pestaña nueva)</span>
+                  </a>
+                );
+              })}
+            </div>
             <div className="inline-block border border-white/20 px-3 py-1 text-[11px] font-condensed font-bold uppercase tracking-wider text-slate-300">
               LÍNEA 2027 HOMOLOGADA
             </div>

@@ -32,7 +32,7 @@ export default function Accesorios({ setApartadoActivo }) {
             </button>
           </div>
           <p className="font-barlow text-sm sm:text-base text-muted mt-2 max-w-2xl">
-            Pistolas de alta presión (3600 y 5000 PSI), boquillas reversibles de carburo de tungsteno RAC X y FFLP, mangueras blindadas BlueShield y extensiones de aluminio aeronáutico. Seleccione los accesorios deseados para cotizarlos en conjunto.
+            Pistolas de 3300 PSI para aplicaciones comunes y de 7200 PSI para materiales densos, boquillas RAC y FFLP, mangueras Airless, extensiones y filtros. Seleccione los accesorios deseados para cotizarlos en conjunto.
           </p>
         </div>
 
@@ -89,6 +89,15 @@ export default function Accesorios({ setApartadoActivo }) {
                     className="p-4 bg-panel border border-line-soft hover:border-navy transition-colors flex flex-col justify-between group shadow-sm"
                   >
                     <div>
+                      <div className="h-36 mb-3 p-3 bg-white border border-line-soft flex items-center justify-center">
+                        <img
+                          src={it.imagen}
+                          alt={it.modelo}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
                       <h4 className="font-condensed font-bold text-lg uppercase text-navy mb-1.5 leading-snug">
                         {it.modelo}
                       </h4>
@@ -123,7 +132,7 @@ export default function Accesorios({ setApartadoActivo }) {
                             id: `acc-${seccion.id}-${idx}`,
                             nombre: it.modelo,
                             tipo: 'accesorio',
-                            imagen: seccion.imagen,
+                            imagen: it.imagen,
                             subtitulo: it.presion || it.tipos || seccion.nombre,
                             detalle: it.uso || it.funcion || '',
                           })

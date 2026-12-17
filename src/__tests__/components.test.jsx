@@ -9,6 +9,7 @@ import Footer from '../components/Footer';
 import ModalCarritoCotizacion from '../components/ModalCarritoCotizacion';
 import Inicio from '../vistas/Inicio';
 import Maquinaria from '../vistas/Maquinaria';
+import Accesorios from '../vistas/Accesorios';
 import { CartProvider, formatWhatsAppQuotation } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
 
@@ -84,6 +85,14 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('Sábado: 8:00 AM - 12:30 PM');
     expect(html).toContain('<li>DELTA ULTRA MAX II 395 XR</li>');
     expect(html).toContain('<li>DELTA ULTRA MARK X</li>');
+    expect(html).toContain('href="https://www.facebook.com/profile.php?id=61584221212292"');
+    expect(html).toContain('href="https://www.tiktok.com/@airlesssv"');
+    expect(html.match(/rel="noopener noreferrer"/g)).toHaveLength(2);
+    expect(html).toContain('lucide-facebook');
+    expect(html).toContain('lucide-music2');
+    expect(html).toContain('border-[#1877F2]');
+    expect(html).toContain('text-[#25F4EE]');
+    expect(html).toContain('#FE2C55');
     expect(html).not.toContain('1500 Brushless');
     expect(html).not.toContain('Motor Honda 6.5 HP');
     expect(html).not.toContain('Señalización Vial');
@@ -131,6 +140,19 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
     expect(html).toContain('GH 933');
     expect(html).toContain('KING 74:1');
     expect(html).toContain('Solicite al asesor la ficha técnica');
+  });
+
+  it('muestra la imagen de cada uno de los 22 accesorios', () => {
+    const html = renderToString(
+      <CartProvider>
+        <Accesorios />
+      </CartProvider>
+    );
+    expect(
+      (html.match(
+        /<img src="\/img\/accesorios\/productos\/[^"]+" alt="[^"]+" loading="lazy" decoding="async"/g
+      ) || [])
+    ).toHaveLength(22);
   });
 });
 
