@@ -45,6 +45,12 @@ describe('SEO y rutas del sitio', () => {
 
     expect(siteRoutes.inicio.title).toContain('Airlessdelta');
     expect(org.alternateName).toContain('Airlessdelta');
+    expect(org.logo).toMatchObject({
+      '@type': 'ImageObject',
+      url: 'https://airlessdelta.com/img/logo-delta.png',
+      width: 788,
+      height: 788,
+    });
     expect(website.alternateName).toBe('Airlessdelta');
   });
 

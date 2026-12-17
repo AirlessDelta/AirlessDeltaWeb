@@ -36,11 +36,11 @@ describe('Renderizado de Componentes UI Nexthezia Hallmark', () => {
   it('renderiza el módulo en desarrollo con sus entregables y acciones', () => {
     const html = renderToString(
       <ModuloEnConstruccion
-        modulo={featureFlags.modulosEnDesarrollo.accesorios}
+        modulo={featureFlags.modulosEnDesarrollo.mantenimiento}
         setApartadoActivo={() => {}}
       />
     );
-    expect(html).toContain('ACCESORIOS ORIGINALES AIRLESS');
+    expect(html).toContain('TALLER &amp; MANTENIMIENTO PREVENTIVO');
     expect(html).not.toContain('FASE 2');
     expect(html).toContain('VOLVER AL CATÁLOGO DE MAQUINARIA');
   });

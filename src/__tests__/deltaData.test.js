@@ -150,6 +150,21 @@ describe('Integridad de Datos DELTA 2027 (Catálogo y Ficha Técnica)', () => {
     ]);
   });
 
+  it('incluye los 22 accesorios oficiales de la modificación 3', () => {
+    expect(deltaData.accesorios.map((seccion) => seccion.id)).toEqual([
+      'pistolas',
+      'boquillas',
+      'mangueras',
+      'extensiones',
+      'filtros',
+      'otros',
+    ]);
+    expect(deltaData.accesorios.reduce((total, seccion) => total + seccion.items.length, 0)).toBe(22);
+    const pistolas = deltaData.accesorios.find((seccion) => seccion.id === 'pistolas');
+    expect(pistolas.documento).toBe('/catalogos/pistola-airless-7200-psi.pdf');
+    expect(existsSync(resolve('public', pistolas.documento.slice(1)))).toBe(true);
+  });
+
   it('contiene el cronograma de mantenimiento oficial en 4 fases', () => {
     expect(deltaData.mantenimientoCronograma).toHaveLength(4);
     const frecuencias = deltaData.mantenimientoCronograma.map((f) => f.frecuencia);

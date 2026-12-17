@@ -9,16 +9,6 @@ export const featureFlags = {
 
   // Módulos del menú marcados temporalmente en desarrollo
   modulosEnDesarrollo: {
-    accesorios: {
-      titulo: 'ACCESORIOS ORIGINALES AIRLESS',
-      resumen:
-        'Estamos integrando el catálogo detallado de pistolas de alta presión, boquillas reversibles RAC X / FFLP y mangueras blindadas BlueShield con especificaciones y compatibilidad por equipo.',
-      entregables: [
-        'Catálogo completo de pistolas 3600 y 5000 PSI',
-        'Guía de compatibilidad de boquillas de carburo',
-        'Extensiones aeronáuticas y mangueras BlueShield',
-      ],
-    },
     mantenimiento: {
       titulo: 'TALLER & MANTENIMIENTO PREVENTIVO',
       resumen:

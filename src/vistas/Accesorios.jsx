@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Shield, Check, Phone, ArrowRight, Plus, ShoppingBag } from 'lucide-react';
+import { Wrench, Shield, Check, Phone, ArrowRight, Plus, ShoppingBag, Download } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 
@@ -49,6 +49,10 @@ export default function Accesorios({ setApartadoActivo }) {
                     alt={seccion.nombre}
                     loading="lazy"
                     className="max-h-full max-w-full object-contain filter drop-shadow group-hover:scale-105 transition-transform duration-300 relative z-10"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.style.display = 'none';
+                    }}
                   />
                 </div>
 
@@ -64,6 +68,16 @@ export default function Accesorios({ setApartadoActivo }) {
                   <p className="font-barlow text-sm text-muted leading-relaxed">
                     {seccion.descripcion}
                   </p>
+                  {seccion.documento && (
+                    <a
+                      href={seccion.documento}
+                      download
+                      className="mt-4 inline-flex items-center gap-2 self-center sm:self-start text-xs font-condensed font-bold uppercase text-blue border border-blue px-3 py-2 hover:bg-blue hover:text-white transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      Descargar catálogo de pistolas
+                    </a>
+                  )}
                 </div>
               </div>
 

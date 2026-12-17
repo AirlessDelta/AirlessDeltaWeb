@@ -137,7 +137,12 @@ export const buildStructuredData = (routeId) => {
       name: 'DELTA Industrial Spray Machines',
       alternateName: ['Airlessdelta', 'Airless DELTA', 'DELTA El Salvador'],
       url: `${siteOrigin}/`,
-      logo: `${siteOrigin}/img/logo-delta.png`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteOrigin}/img/logo-delta.png`,
+        width: 788,
+        height: 788,
+      },
       description: siteDescription,
       telephone: deltaData.empresa.telefonoFijo,
       email: deltaData.empresa.email,
