@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import ReproductorElegante from './ReproductorElegante';
 
 const videosTikTok = [
@@ -9,81 +9,53 @@ const videosTikTok = [
   '7692138656835964212',
 ];
 
+export function pauseOtherVideo(activeVideo, nextVideo) {
+  if (activeVideo && activeVideo !== nextVideo) {
+    activeVideo.pause();
+  }
+}
+
 export default function CarouselMaquinas() {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
+  const activeVideoRef = useRef(null);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return undefined;
-
-    let frameId = 0;
-
-    const updateHorizontalPosition = () => {
-      const sectionRect = section.getBoundingClientRect();
-      const containerWidth = track.parentElement?.clientWidth ?? 0;
-      const horizontalDistance = Math.max(0, track.scrollWidth - containerWidth);
-      const hasHorizontalOverflow = horizontalDistance > 0;
-
-      section.style.height = hasHorizontalOverflow ? '300vh' : '100vh';
-
-      const scrollDistance = section.offsetHeight - window.innerHeight;
-      const progress = scrollDistance > 0
-        ? Math.min(1, Math.max(0, -sectionRect.top / scrollDistance))
-        : 0;
-
-      track.style.transform = `translate3d(${-progress * horizontalDistance}px, 0, 0)`;
-      frameId = 0;
-    };
-
-    const requestUpdate = () => {
-      if (!frameId) frameId = window.requestAnimationFrame(updateHorizontalPosition);
-    };
-
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    requestUpdate();
-
-    return () => {
-      window.removeEventListener('scroll', requestUpdate);
-      window.removeEventListener('resize', requestUpdate);
-      if (frameId) window.cancelAnimationFrame(frameId);
-    };
-  }, []);
+  const handleVideoPlay = (video) => {
+    pauseOtherVideo(activeVideoRef.current, video);
+    activeVideoRef.current = video;
+  };
 
   return (
     <section
-      ref={sectionRef}
-      className="h-[300vh]"
+      className="pt-12 sm:pt-16 pb-0 bg-white"
       aria-label="Carrusel horizontal de videos de TikTok"
     >
-      <div className="sticky top-0 h-screen overflow-hidden flex items-center bg-white">
-        <div className="w-[95%] max-w-none mx-auto px-4 lg:px-8">
-          <div className="mb-8 pb-6 border-b border-line">
-            <h2 className="font-condensed font-bold text-3xl sm:text-4xl uppercase text-navy tracking-tight">
-              PULVERIZADORAS DE PINTURA AIRLESS
-            </h2>
-            <p className="font-barlow text-sm text-muted mt-1">
-              Aplicaciones reales, equipos y resultados de nuestros clientes.
-            </p>
-          </div>
+      <div className="w-[95%] max-w-none mx-auto px-4 lg:px-8">
+        <div className="mb-8 pb-6">
+          <h2 className="font-condensed font-bold text-3xl sm:text-4xl uppercase text-navy tracking-tight">
+            PULVERIZADORAS DE PINTURA AIRLESS
+          </h2>
+          <p className="font-barlow text-sm text-muted mt-1">
+            Aplicaciones reales, equipos y resultados de nuestros clientes.
+          </p>
+        </div>
 
-          <div className="overflow-hidden no-scrollbar" aria-label="Videos de TikTok de DELTA">
-            <div ref={trackRef} className="flex gap-4 w-max mx-auto will-change-transform">
-              {videosTikTok.map((videoId) => (
-                <div
-                  key={videoId}
-                  className="shrink-0 w-[280px] sm:w-[320px] overflow-hidden"
-                >
-                  <ReproductorElegante
-                    rutaVideo={`/videos/tiktok-${videoId}.mp4`}
-                    titulo={`Video de TikTok DELTA ${videoId}`}
-                    colorPrincipal="#3b82f6"
-                  />
-                </div>
-              ))}
-            </div>
+        <div
+          className="overflow-x-auto no-scrollbar snap-x snap-mandatory overscroll-x-contain"
+          aria-label="Videos de TikTok de DELTA"
+        >
+          <div className="flex gap-4 w-max mx-auto">
+            {videosTikTok.map((videoId) => (
+              <div
+                key={videoId}
+                className="shrink-0 w-[280px] sm:w-[320px] overflow-hidden snap-start"
+              >
+                <ReproductorElegante
+                  rutaVideo={`/videos/tiktok-${videoId}.mp4`}
+                  titulo={`Video de TikTok DELTA ${videoId}`}
+                  colorPrincipal="#3b82f6"
+                  onPlay={handleVideoPlay}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

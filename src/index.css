@@ -130,6 +130,12 @@ media-controller > .sutro-central-play {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
+media-controller video {
+  display: block;
+  height: calc(100% + 14px) !important;
+  clip-path: inset(0 0 14px 0);
+}
+
 media-controller:not([mediapaused]) > .sutro-central-play {
   opacity: 0;
   pointer-events: none;
@@ -157,6 +163,7 @@ media-controller:fullscreen video,
 media-controller:-webkit-full-screen video {
   width: 100% !important;
   height: 100% !important;
+  clip-path: none;
   object-fit: contain !important;
   object-position: center;
 }

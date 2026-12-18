@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server';
 import React from 'react';
 import { CartProvider } from '../context/CartContext';
 import Inicio from '../vistas/Inicio';
+import { pauseOtherVideo } from '../components/CarouselMaquinas';
 
 describe('carousel temporal', () => {
   it('renderiza el carrusel con los cinco videos de TikTok', () => {
@@ -22,9 +23,22 @@ describe('carousel temporal', () => {
     expect(html).not.toContain('muted=""');
     expect(html).toContain('loop=""');
     expect(html).toContain('no-scrollbar');
-    expect(html).toContain('sticky top-0');
-    expect(html).toContain('h-[300vh]');
+    expect(html).toContain('overflow-x-auto');
+    expect(html).not.toContain('sticky top-0');
+    expect(html).not.toContain('h-[300vh]');
     expect(html).toContain('w-[95%]');
     expect(html).toContain('w-max mx-auto');
+  });
+
+  it('pausa el video anterior al reproducir otro', () => {
+    const pauses = [];
+    const activeVideo = { pause: () => pauses.push('active') };
+    const nextVideo = { pause: () => pauses.push('next') };
+
+    pauseOtherVideo(activeVideo, nextVideo);
+    expect(pauses).toEqual(['active']);
+
+    pauseOtherVideo(nextVideo, nextVideo);
+    expect(pauses).toEqual(['active']);
   });
 });

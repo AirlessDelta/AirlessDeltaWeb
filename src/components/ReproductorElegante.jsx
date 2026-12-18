@@ -13,6 +13,7 @@ export default function ReproductorElegante({
   rutaVideo,
   titulo,
   colorPrincipal = '#ffffff',
+  onPlay,
 }) {
   const controllerRef = useRef(null);
 
@@ -61,8 +62,6 @@ export default function ReproductorElegante({
         aspectRatio: '9 / 16',
         borderRadius: '16px',
         overflow: 'hidden',
-        background: '#000000',
-        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.2)',
         '--media-primary-color': '#ffffff',
         '--media-accent-color': colorPrincipal,
         '--media-control-background': 'transparent',
@@ -71,15 +70,22 @@ export default function ReproductorElegante({
       }}
     >
       <video
-        slot="media"
-        src={rutaVideo}
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={titulo}
-      >
-        Tu navegador no admite la reproducción de video.
-      </video>
+  slot="media"
+  src={rutaVideo}
+  loop
+  playsInline
+  preload="metadata"
+  aria-label={titulo}
+  onPlay={(event) => onPlay?.(event.currentTarget)}
+  style={{
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    display: 'block',
+  }}
+>
+  Tu navegador no admite la reproducción de video.
+</video>
 
       <MediaPlayButton
         slot="centered-chrome"

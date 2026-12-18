@@ -320,7 +320,7 @@ export default function Inicio({ setApartadoActivo, onVerFicha, onCotizar }) {
       <CarouselMaquinas />
 
       {/* 4. EQUIPOS DESTACADOS DEL CATÁLOGO (Tarjetas proporcionadas sin cajas internas anidadas) */}
-      <section className="py-14 lg:py-20 bg-white border-y border-line">
+      <section className="py-14 lg:py-20 bg-white">
         <div className="max-w-[1240px] mx-auto px-4 lg:px-8">
           <div className="mb-8 pb-6 border-b border-line flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
