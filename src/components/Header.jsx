@@ -38,8 +38,8 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
     }
   };
 
-  // En el menú desktop excluimos 'contacto' porque ya tiene su botón primario 'ASESORÍA & VENTAS'
-  const navItemsDesktop = deltaData.apartados.filter((item) => item.id !== 'contacto');
+  // El menú desktop muestra todos los apartados, incluido Contacto / Distribuidor
+  const navItemsDesktop = deltaData.apartados;
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-line-soft shadow-sm">
@@ -83,7 +83,7 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
           })}
         </nav>
 
-        {/* Right Actions: Botón Carrito (si está activo) y Botón Primario de Asesoría */}
+        {/* Right Actions: Botón Carrito (si está activo) */}
         <div className="hidden lg:flex items-center gap-2 xl:gap-3 flex-shrink-0">
           {featureFlags.carritoCotizacion && (
             <button
@@ -103,16 +103,6 @@ export default function Header({ apartadoActivo, setApartadoActivo, onScrollToTo
               )}
             </button>
           )}
-
-          {/* Botón Primario: Asesoría Técnica & Ventas */}
-          <a
-            href={siteRoutes.contacto.path}
-            onClick={(event) => handleNavClick('contacto', event)}
-            className="btn-primary py-2 px-3 xl:px-4 text-xs xl:text-sm tracking-wider select-none outline-none focus:outline-none whitespace-nowrap min-h-[44px]"
-          >
-            <span className="hidden xl:inline">ASESORÍA & VENTAS</span>
-            <span className="xl:hidden">ASESORÍA</span>
-          </a>
         </div>
 
         {/* Mobile Right Icons (Carrito condicional + Menú Hamburguesa >= 44px) */}

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Check, Phone, Plus } from 'lucide-react';
+import { X, Check, Phone, Plus, FileDown } from 'lucide-react';
 import { deltaData } from '../data/deltaData';
 import { useCart } from '../context/CartContext';
 import { featureFlags } from '../config/featureFlags';
@@ -15,6 +15,12 @@ import { featureFlags } from '../config/featureFlags';
 export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
   if (!maquina) return null;
   const { agregarItem, abrirCarrito } = useCart();
+
+  // PDF de la ficha técnica: cada máquina define su archivo en `fichaPdf` (deltaData.js),
+  // ubicado en public/catalogos/fichas/. Si no lo define, se usa el nombre FT <nombre>.pdf.
+  const fichaPdfUrl = encodeURI(
+    maquina.fichaPdf || `/catalogos/fichas/FT ${maquina.nombre}.pdf`
+  );
 
   // WhatsApp no permite adjuntar archivos desde un enlace: se envía la URL pública de la foto,
   // que WhatsApp muestra como vista previa dentro del chat.
@@ -93,7 +99,7 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
 
         {/* Modal Body with smooth internal scroll */}
         <div data-lenis-prevent className="p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto overflow-x-hidden flex-1 overscroll-contain">
-          
+
           {/* Header Product Showcase with Real Extracted Image */}
           <div className="bg-panel p-4 sm:p-5 border border-line flex flex-col sm:flex-row items-center gap-5">
             <div className="w-36 h-36 sm:w-44 sm:h-44 studio-stage border border-line p-3 flex items-center justify-center flex-shrink-0 relative overflow-hidden">
@@ -228,13 +234,27 @@ export default function ModalFichaTecnica({ maquina, onClose, onCotizar }) {
 
         {/* Modal Footer Actions */}
         <div className="bg-paper p-4 sm:p-5 border-t border-line flex flex-col-reverse sm:flex-row items-center justify-between gap-3 flex-shrink-0">
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn-secondary py-2.5 px-4 text-xs w-full sm:w-auto text-center min-h-[44px]"
-          >
-            CERRAR
-          </button>
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-secondary py-2.5 px-4 text-xs flex-1 sm:flex-none text-center min-h-[44px]"
+            >
+              CERRAR
+            </button>
+
+            <a
+              href={fichaPdfUrl}
+              download={`FT ${maquina.nombre}.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-white border border-blue text-blue hover:bg-blue hover:text-white font-condensed font-bold text-xs uppercase tracking-wider transition-colors select-none cursor-pointer"
+            >
+              <FileDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+              <span>DESCARGAR PDF</span>
+              <span className="sr-only">(se abre en una pestaña nueva)</span>
+            </a>
+          </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
             {featureFlags.carritoCotizacion ? (
