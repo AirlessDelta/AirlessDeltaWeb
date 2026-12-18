@@ -270,7 +270,7 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
                     </p>
 
                     {/* Matriz de Telemetría (4 Cuadrantes de Especificaciones) */}
-                    <div className="grid grid-cols-2 gap-2 p-3 bg-panel border border-line mb-4 font-barlow text-xs">
+                    <div className="grid grid-cols-2 gap-2 p-3 bg-white border border-line mb-4 font-barlow text-xs">
                       <div className="border-r border-line pr-2 pb-1.5 border-b">
                         <span className="text-[10px] font-condensed font-bold uppercase text-muted block">MOTOR</span>
                         <strong className="text-navy font-condensed text-xs truncate block">{m.motor.split('(')[0]}</strong>
@@ -314,7 +314,7 @@ export default function Maquinaria({ onVerFicha, setApartadoActivo, onCotizar })
                 </div>
 
                 {/* Card Actions: Ficha y + Cotizar */}
-                <div className="p-4 bg-paper border-t border-line flex items-center justify-between gap-2.5">
+                <div className="p-4 bg-white border-t border-line flex items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => onVerFicha(m)}
