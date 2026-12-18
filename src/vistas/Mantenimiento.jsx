@@ -1,6 +1,91 @@
 import React from 'react';
-import { ShieldCheck, Wrench, Calendar, Clock, AlertTriangle, Phone, CheckCircle2 } from 'lucide-react';
+import {
+  Clock,
+  Phone,
+  Mail,
+  Wrench,
+  GraduationCap,
+  ClipboardCheck,
+  Settings,
+  Hammer,
+  PlayCircle,
+  Droplets,
+  MessageSquareText,
+} from 'lucide-react';
 import { deltaData } from '../data/deltaData';
+
+const serviciosMantenimiento = [
+  {
+    id: 'preventivo',
+    icon: ClipboardCheck,
+    titulo: 'Mantenimiento preventivo',
+    detalle:
+      'Realizamos mantenimiento preventivo para conservar tu equipo Airless en óptimas condiciones, prolongar su vida útil y evitar fallas durante tus trabajos de aplicación.',
+  },
+  {
+    id: 'correctivo',
+    icon: Settings,
+    titulo: 'Mantenimiento correctivo',
+    detalle:
+      'Diagnosticamos y reparamos fallas en equipos Airless, utilizando repuestos adecuados y personal técnico capacitado para recuperar su funcionamiento y rendimiento.',
+  },
+  {
+    id: 'reparacion',
+    icon: Hammer,
+    titulo: 'Reparación de equipos',
+    detalle:
+      'Ofrecemos servicio de reparación para equipos Airless, atendiendo problemas mecánicos, eléctricos y de presión para que puedas continuar tus proyectos con confianza.',
+  },
+];
+
+const serviciosFormacion = [
+  {
+    id: 'uso',
+    icon: PlayCircle,
+    titulo: 'Capacitación en uso de equipos Airless',
+    detalle:
+      'Enseñamos el manejo correcto de los equipos Airless, desde su preparación y puesta en marcha hasta su uso adecuado para lograr acabados profesionales.',
+  },
+  {
+    id: 'limpieza',
+    icon: Droplets,
+    titulo: 'Capacitación en limpieza y mantenimiento',
+    detalle:
+      'Brindamos orientación práctica sobre limpieza, cuidado y mantenimiento básico de los equipos, ayudándote a prevenir daños y prolongar su vida útil.',
+  },
+  {
+    id: 'asesoria',
+    icon: MessageSquareText,
+    titulo: 'Asesoría técnica especializada',
+    detalle:
+      'Te asesoramos en la selección, configuración y utilización de equipos Airless según las necesidades de cada proyecto, para obtener mejores resultados en tus aplicaciones.',
+  },
+];
+
+function ListaServicios({ items }) {
+  return (
+    <div className="divide-y divide-line border-t border-line">
+      {items.map((item) => {
+        const Icon = item.icon;
+        return (
+          <div key={item.id} className="flex items-start gap-4 py-5">
+            <div className="flex-shrink-0 w-11 h-11 bg-navy flex items-center justify-center">
+              <Icon className="w-5 h-5 text-blue-light" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 className="font-condensed font-bold text-lg sm:text-xl uppercase text-navy leading-tight">
+                {item.titulo}
+              </h3>
+              <p className="font-barlow text-sm text-muted leading-relaxed mt-1.5">
+                {item.detalle}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Mantenimiento({ setApartadoActivo }) {
   return (
@@ -16,7 +101,7 @@ export default function Mantenimiento({ setApartadoActivo }) {
                 TALLER Y SOPORTE OFICIAL GRUPO PARTES
               </span>
               <h1 className="font-condensed font-bold text-3xl sm:text-4xl lg:text-5xl uppercase text-navy tracking-tight">
-                SERVICIO TÉCNICO Y MANTENIMIENTO
+                MANTENIMIENTO / FORMACIÓN TÉCNICA
               </h1>
             </div>
             <a
@@ -30,8 +115,31 @@ export default function Mantenimiento({ setApartadoActivo }) {
             </a>
           </div>
           <p className="font-barlow text-sm sm:text-base text-muted mt-2 max-w-2xl">
-            Técnicos certificados para diagnósticos de motor brushless, reemplazo de empaquetaduras V-Packing, calibración de transductores y pruebas hidrostáticas hasta 3300 PSI.
+            Mantenimiento, reparación y capacitación para tu equipo Airless. Técnicos certificados para diagnósticos de motor brushless, reemplazo de empaquetaduras V-Packing, calibración de transductores y pruebas hidrostáticas hasta 3300 PSI.
           </p>
+        </div>
+
+        {/* Servicios: Mantenimiento y Formación técnica */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-12">
+          <section aria-labelledby="titulo-mantenimiento" className="bg-white border border-line shadow-sm p-6 sm:p-8">
+            <div className="flex items-center gap-3 mb-5">
+              <Wrench className="w-6 h-6 text-blue" aria-hidden="true" />
+              <h2 id="titulo-mantenimiento" className="font-condensed font-bold text-2xl sm:text-3xl uppercase text-navy">
+                Mantenimiento
+              </h2>
+            </div>
+            <ListaServicios items={serviciosMantenimiento} />
+          </section>
+
+          <section aria-labelledby="titulo-formacion" className="bg-white border border-line shadow-sm p-6 sm:p-8">
+            <div className="flex items-center gap-3 mb-5">
+              <GraduationCap className="w-6 h-6 text-blue" aria-hidden="true" />
+              <h2 id="titulo-formacion" className="font-condensed font-bold text-2xl sm:text-3xl uppercase text-navy">
+                Formación técnica
+              </h2>
+            </div>
+            <ListaServicios items={serviciosFormacion} />
+          </section>
         </div>
 
         {/* Beneficio Destacado Grupo Partes (Página 19 del Catálogo) */}
@@ -155,6 +263,38 @@ export default function Mantenimiento({ setApartadoActivo }) {
                 <strong>Lavado Inmediato:</strong> Nunca deje pintura secar dentro de la bomba. Al finalizar, recircule agua o solvente hasta que salga completamente cristalino.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Cierre con llamada a la acción */}
+        <div className="bg-navy text-white p-6 sm:p-10 lg:p-12 mt-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <h2 className="font-condensed font-bold text-3xl sm:text-4xl uppercase leading-tight mb-3">
+              ¡Tu equipo está en buenas manos!
+            </h2>
+            <p className="font-barlow text-sm sm:text-base text-slate-300 leading-relaxed">
+              En nuestra empresa no solo te ofrecemos equipos Airless de calidad, también te brindamos el respaldo técnico, mantenimiento y capacitación que necesitas para sacar el máximo provecho de tu inversión.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 flex-shrink-0">
+            <a
+              href={`https://wa.me/${deltaData.empresa.whatsappClean}?text=Hola%20Grupo%20Partes,%20deseo%20informaci%C3%B3n%20sobre%20mantenimiento%20o%20capacitaci%C3%B3n%20para%20mi%20equipo%20Airless%20DELTA`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary inline-flex items-center justify-center gap-2 min-h-[48px] px-5"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              <span>ESCRIBIR POR WHATSAPP</span>
+              <span className="sr-only">(se abre en una pestaña nueva)</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setApartadoActivo('contacto')}
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 border border-white/40 hover:bg-white hover:text-navy text-white font-condensed font-bold text-sm uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span>IR A CONTACTO</span>
+            </button>
           </div>
         </div>
 
